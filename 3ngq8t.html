@@ -572,6 +572,12 @@ async function rcSetupData(code) {
     const x2 = await FS.getDoc(FS.doc(db, 'restaurants/' + code + '/days', 'x2-meta'));
     if (x2.exists()) { const v = x2.data() || {}; if (v.print) out.print = v.print; if (v.stations) out.stations = v.stations; if (v.rest) out.rest = v.rest; }
   } catch (e) {}
+  /* مطعم لسه جديد: مفيش days/x2-meta، فبناخد الاسم وبيانات المطعم من meta/app
+     عشان الجهاز الجديد يفتح باسمه وهو أوفلاين. */
+  if (!out.rest) {
+    const mt = out.meta || {};
+    if (mt.name || mt.phone || mt.addr) out.rest = {name: String(mt.name || ''), phone: String(mt.phone || ''), addr: String(mt.addr || ''), footer: String(mt.footer || ''), logo: String(mt.logo || ''), color: String(mt.color || '')};
+  }
   try {
     const uSnap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/users'));
     uSnap.forEach(d => { const c = Object.assign({}, d.data() || {}); delete c._at; delete c._by; out.users[d.id] = c; });
@@ -693,6 +699,14 @@ async function rcRegistryMerge(code, name, user) {
 }
 async function rcCreateRestaurant(code, name, user) {
   const at = new Date().toISOString();
+  /* بيانات المطعم الأساسية على مساره: من غيرها الجهاز مش بيعرف يفتح المطعم
+     ولا لينك التشغيل بيتولد، فبنكتبها هنا مع التسجيل. */
+  let metaErr = '';
+  try {
+    await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'),
+      {name: name, user: user, _at: Date.now(), _by: 'panel', at: at}, {merge: true});
+  } catch (e) { metaErr = (e && (e.code || e.message)) || 'خطأ'; }
+  if (metaErr) return {ok: false, err: 'كتابة بيانات المطعم: ' + metaErr};
   const tries = [
     ['codes', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), {name: name, user: user, at: at}, {merge: true})],
     ['meta/registry', () => rcRegistryMerge(code, name, user)],
