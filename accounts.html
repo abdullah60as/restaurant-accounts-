@@ -4250,11 +4250,52 @@ function applyRestColor(hex) {
 function applyRest() {
   try {
     const r = ((S.x2 && S.x2['x2-meta']) || {}).rest || {};
-    const nm = String(r.name || '').trim();
+    const mt = (LOCAL && LOCAL.meta && LOCAL.meta.app) || {};
+    const nm = String(r.name || mt.name || '').trim();
     const b = document.querySelector('header .brand');
     if (b) b.textContent = nm ? ('حسابات ' + nm) : 'حسابات المطعم';
     document.title = nm ? ('حسابات ' + nm) : 'حسابات المطعم';
     applyRestColor(r.color);
+    applyBrand(nm, String(mt.icon192 || r.icon192 || ''), String(mt.icon512 || r.icon512 || mt.icon192 || r.icon192 || ''));
+  } catch (e) {}
+}
+/* ---------- اسم وأيقونة التطبيق لكل مطعم ----------
+   المانيفست الأصلي ثابت باسم واحد وأيقونة واحدة. هنا بنبني مانيفست جديد
+   من بيانات المطعم نفسه (اسم + أيقونة محفوظة في سجله) وبنركّبه على الصفحة،
+   فكروم بيثبت التطبيق بالاسم والأيقونة بتوع المطعم. البيانات محفوظة على
+   الجهاز، فبعد كده بتفضل زي ما هي أوفلاين. */
+let BRAND_SIG = '', BRAND_URL = '';
+function applyBrand(nm, i192, i512) {
+  try {
+    const sig = nm + '|' + (i192 ? i192.length : 0) + '|' + (i512 ? i512.length : 0);
+    if (sig === BRAND_SIG) return;
+    BRAND_SIG = sig;
+    const appName = nm || 'حسابات المطعم';
+    const shortName = nm ? (nm.length > 12 ? nm.slice(0, 12) : nm) : 'الحسابات';
+    document.querySelectorAll('meta[name="application-name"], meta[name="apple-mobile-web-app-title"]').forEach(m => { m.setAttribute('content', appName); });
+    const abs = p => { try { return new URL(p, location.href).href; } catch (e) { return p; } };
+    if (i192) {
+      document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]').forEach(l => { if (l.getAttribute('type') !== 'image/svg+xml') l.setAttribute('href', i192); });
+    }
+    const icons = [];
+    if (i512) icons.push({src: i512, sizes: '512x512', type: 'image/png', purpose: 'any'});
+    if (i192) icons.push({src: i192, sizes: '192x192', type: 'image/png', purpose: 'any'});
+    if (!icons.length) icons.push({src: abs('./icon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any'});
+    const mf = {
+      name: appName, short_name: shortName,
+      id: abs('./accounts.html'),
+      start_url: location.origin + location.pathname + location.search,
+      scope: location.origin + location.pathname.replace(/[^/]*$/, ''),
+      display: 'standalone', orientation: 'portrait', dir: 'rtl', lang: 'ar',
+      background_color: '#f4f1ec', theme_color: '#d9641a', icons: icons
+    };
+    const blob = new Blob([JSON.stringify(mf)], {type: 'application/manifest+json'});
+    const url = URL.createObjectURL(blob);
+    let l = document.querySelector('link[rel="manifest"]');
+    if (!l) { l = document.createElement('link'); l.rel = 'manifest'; document.head.appendChild(l); }
+    l.setAttribute('href', url);
+    if (BRAND_URL) { try { URL.revokeObjectURL(BRAND_URL); } catch (e) {} }
+    BRAND_URL = url;
   } catch (e) {}
 }
 

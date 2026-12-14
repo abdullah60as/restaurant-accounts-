@@ -478,6 +478,7 @@ async function rcInit() {
   } catch (e) { RC.busy = false; RC.err = (e && e.message) || 'تعذر تحميل فايربيز'; return false; }
 }
 async function rcAuto() {
+  try { rcBaseProbe(); } catch (e) {}
   if (RC.db || RC.busy) { if (RC.db && RC.user && !RC.loaded && !RC.busy) rcLoad(); return; }
   const ok = await rcInit();
   if (!ok) { RC.msg = RC.err ? ('محتاج نت عشان تفتح القايمة: ' + RC.err) : ''; if (ST.tab === 'rests' || ST.tab === 'design') render(); return; }
@@ -545,7 +546,38 @@ async function rcGz(str) {
 }
 function rcSalt() { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); }
 async function rcHash(pin, salt) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
-function rcAppBase() { let b = ''; try { b = localStorage.getItem('rf-app-base') || ''; } catch (e) {} return b || (location.origin + '/accounts.html'); }
+function rcAppBaseDefault() { try { return new URL('accounts.html', location.href).href; } catch (e) { return location.origin + '/accounts.html'; } }
+function rcAppBase() { let b = ''; try { b = localStorage.getItem('rf-app-base') || ''; } catch (e) {} return b || rcAppBaseDefault(); }
+/* التحقق من مكان برنامج الحسابات: لازم الصفحة تكون موجودة فعلاً وتبان صفحة البرنامج،
+   مش أي صفحة 404. من غير الفحص ده اللينكات بتطلع لعنوان مش موجود والعميل بيلاقي صفحة فاضية. */
+function rcBaseLooksLikeApp(t) {
+  const x = String(t || '');
+  return x.indexOf('refaay-offline-v1') >= 0 || x.indexOf('id="codeGate"') >= 0 || x.indexOf('codeForm') >= 0;
+}
+async function rcBaseCheck(url) {
+  const u = String(url || '').trim();
+  if (!u) return {ok: false, err: 'مفيش عنوان'};
+  try { new URL(u); } catch (e) { return {ok: false, err: 'العنوان مش صحيح'} }
+  try {
+    const r = await fetch(u, {method: 'GET', cache: 'no-store'});
+    if (!r.ok) return {ok: false, err: 'الصفحة مش موجودة (' + r.status + ')'};
+    const t = await r.text();
+    if (!rcBaseLooksLikeApp(t)) return {ok: false, err: 'الصفحة موجودة بس مش صفحة برنامج الحسابات'};
+    return {ok: true};
+  } catch (e) { return {ok: false, err: 'مش قادر أوصل للصفحة'}; }
+}
+/* أول مرة على جهاز جديد: بنجرب مسار الصفحة اللي جنب اللوحة، وبعده جذر الموقع،
+   وأول واحد يشتغل بيتحفظ. */
+let rcBaseProbed = false;
+async function rcBaseProbe() {
+  if (rcBaseProbed) return;
+  rcBaseProbed = true;
+  let stored = ''; try { stored = localStorage.getItem('rf-app-base') || ''; } catch (e) {}
+  if (stored) return;
+  const c1 = rcAppBaseDefault(), c2 = location.origin + '/accounts.html';
+  if ((await rcBaseCheck(c1)).ok) { rcAppBaseSet(c1); return; }
+  if (c2 !== c1 && (await rcBaseCheck(c2)).ok) { rcAppBaseSet(c2); }
+}
 function rcAppBaseSet(v) { const t = String(v || '').trim(); try { if (t) localStorage.setItem('rf-app-base', t); } catch (e) {} return rcAppBase(); }
 /* مكان برنامج الحسابات: إعداد مرة واحدة، بيتحفظ على الجهاز وبيتستخدم في كل اللينكات */
 function rcBaseSheet() {
@@ -554,9 +586,13 @@ function rcBaseSheet() {
     '<div class="full"><input id="rcBase" dir="ltr" value="' + esc(rcAppBase()) + '" placeholder="https://example.com/accounts.html"></div>' +
     '<div class="row" style="gap:8px;margin-top:8px"><button class="btn grow primary" type="button" id="rcBaseSave">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div>');
   const bs = document.getElementById('rcBaseSave');
-  if (bs) bs.onclick = () => {
+  if (bs) bs.onclick = async () => {
     const v = ((document.getElementById('rcBase') || {}).value || '').trim();
     if (!v) { toast('اكتب مكان برنامج الحسابات'); return; }
+    bs.disabled = true; toast('بنتأكد من العنوان…');
+    const c = await rcBaseCheck(v);
+    bs.disabled = false;
+    if (!c.ok) { toast('العنوان ده مش شغال: ' + c.err + ' — افتحه في المتصفح الأول'); return; }
     rcAppBaseSet(v); closeSheet(); toast('اتحفظ المسار'); render();
   };
 }
@@ -565,6 +601,7 @@ async function rcSetupData(code) {
   const out = {v: 1, code: code, user: '', meta: {}, menu: {}, users: {}, print: null, stations: null, at: new Date().toISOString()};
   const mSnap = await FS.getDoc(FS.doc(db, 'restaurants/' + code + '/meta', 'app'));
   if (mSnap.exists()) out.meta = mSnap.data() || {};
+  if (out.meta.icon512) delete out.meta.icon512;
   out.user = String(out.meta.user || '').trim();
   const menuSnap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/menu'));
   menuSnap.forEach(d => { const c = Object.assign({}, d.data() || {}); delete c._at; delete c._by; out.menu[d.id] = c; });
@@ -591,6 +628,9 @@ async function rcSetupData(code) {
 }
 async function rcSetup(code) {
   if (!RC.db || !RC.user) { toast('محتاج تدخل بحساب صاحب البرنامج الأول'); return; }
+  const base0 = rcAppBase();
+  const chk = await rcBaseCheck(base0);
+  if (!chk.ok) { rcBaseBrokenSheet(code, base0, chk.err); return; }
   openSheet('<h3>بنجهّز لينك التشغيل…</h3><p class="muted small">بنجيب منيو المطعم وإعداداته من فايربيز.</p>');
   let data = null, link = '', err = '';
   try {
@@ -599,6 +639,40 @@ async function rcSetup(code) {
     else link = rcAppBase() + '#setup=' + (await rcGz(JSON.stringify(data)));
   } catch (e) { err = 'تعذر تجهيز اللينك: ' + ((e && (e.code || e.message)) || 'خطأ'); }
   rcSetupSheet(code, data, link, err);
+}
+/* شاشة المسار الغلط: بتمنع توليد لينك لعنوان مش موجود */
+function rcBaseBrokenSheet(code, base, err) {
+  openSheet('<h3>مكان برنامج الحسابات مش شغال</h3>' +
+    '<p class="note" style="background:#fdecea;color:#8a1c1c;font-weight:700">مش هعمل لينك دلوقتي، لأن اللينك هيفتح على صفحة مش موجودة.</p>' +
+    '<div class="full"><label>العنوان الحالي</label><div class="muted small" dir="ltr" style="text-align:left;word-break:break-all">' + esc(base) + '</div>' +
+    '<div class="small" style="color:#a11;font-weight:700;margin-top:4px">' + esc(err) + '</div></div>' +
+    '<p class="muted small" style="margin:0">اكتب عنوان صفحة الحسابات اللي بتفتحها فعلاً على التليفون (لازم تنتهي بـ accounts.html)، أو دوس «جرّب تلقائي».</p>' +
+    '<div class="full"><input id="rbUrl" dir="ltr" value="' + esc(base) + '" placeholder="https://example.com/folder/accounts.html"></div>' +
+    '<div class="row" style="gap:8px"><button class="btn primary grow" type="button" id="rbSave">اختبر واحفظ</button>' +
+    '<button class="btn grow" type="button" id="rbAuto">جرّب تلقائي</button></div>' +
+    '<p class="small" id="rbMsg" style="margin:0;min-height:1.2em;font-weight:700"></p>' +
+    '<button class="btn full" type="button" data-act="close" style="margin-top:6px">قفل</button>');
+  const msg = t => { const el = document.getElementById('rbMsg'); if (el) el.textContent = t; };
+  const save = document.getElementById('rbSave');
+  if (save) save.onclick = async () => {
+    const v = ((document.getElementById('rbUrl') || {}).value || '').trim();
+    if (!v) { msg('اكتب العنوان'); return; }
+    save.disabled = true; msg('بنتأكد…');
+    const c = await rcBaseCheck(v);
+    save.disabled = false;
+    if (!c.ok) { msg('مش شغال: ' + c.err); return; }
+    rcAppBaseSet(v); msg(''); toast('اتحفظ المسار'); rcSetup(code);
+  };
+  const auto = document.getElementById('rbAuto');
+  if (auto) auto.onclick = async () => {
+    auto.disabled = true; msg('بندور على المسار الصح…');
+    const cands = [rcAppBaseDefault(), location.origin + '/accounts.html'];
+    for (const c of cands) {
+      const r = await rcBaseCheck(c);
+      if (r.ok) { rcAppBaseSet(c); auto.disabled = false; msg(''); toast('لقيت المسار'); rcSetup(code); return; }
+    }
+    auto.disabled = false; msg('مفيش مسار شغال تلقائي — اكتب عنوان صفحة الحسابات بإيدك');
+  };
 }
 function rcSetupSheet(code, data, link, err) {
   const n = data ? Object.keys(data.menu || {}).length : 0;
@@ -635,6 +709,8 @@ function rcSetupSheet(code, data, link, err) {
   if (bs) bs.onclick = async () => {
     const v = ((document.getElementById('rcBase') || {}).value || '').trim();
     if (!v) { toast('اكتب مكان برنامج الحسابات'); return; }
+    const chk0 = await rcBaseCheck(v);
+    if (!chk0.ok) { toast('العنوان ده مش شغال: ' + chk0.err); return; }
     rcAppBaseSet(v);
     let lk = '';
     try { if (data) lk = rcAppBase() + '#setup=' + (await rcGz(JSON.stringify(data))); } catch (e) {}
@@ -697,18 +773,61 @@ async function rcRegistryMerge(code, name, user) {
     tx.set(ref, {items: next, at: at}, {merge: true});
   });
 }
-async function rcCreateRestaurant(code, name, user) {
+/* ---------- أيقونة المطعم ----------
+   بنقصّ الصورة مربعة ونطلع نسختين: 192 للتليفون واللينك، و512 للتركيب. */
+function rcMakeIcons(file) {
+  return new Promise((resolve, reject) => {
+    try {
+      const fr = new FileReader();
+      fr.onerror = () => reject(new Error('تعذر قراءة الصورة'));
+      fr.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('الملف مش صورة'));
+        img.onload = () => {
+          const mk = sz => {
+            const c = document.createElement('canvas');
+            c.width = c.height = sz;
+            const x = c.getContext('2d');
+            x.fillStyle = '#ffffff'; x.fillRect(0, 0, sz, sz);
+            const r = Math.min(sz / img.width, sz / img.height);
+            const w = Math.round(img.width * r), h = Math.round(img.height * r);
+            x.drawImage(img, Math.round((sz - w) / 2), Math.round((sz - h) / 2), w, h);
+            return c.toDataURL('image/png');
+          };
+          try { resolve({icon192: mk(192), icon512: mk(512)}); } catch (e) { reject(new Error('تعذر تجهيز الأيقونة')); }
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    } catch (e) { reject(e); }
+  });
+}
+async function rcIconFile(inputId) {
+  const el = document.getElementById(inputId);
+  if (!el || !el.files || !el.files[0]) return null;
+  return await rcMakeIcons(el.files[0]);
+}
+async function rcCreateRestaurant(code, name, user, icons) {
   const at = new Date().toISOString();
+  try {
+    const ex = await RC.FS.getDoc(RC.FS.doc(RC.db, 'codes', code));
+    if (ex.exists()) return {ok: false, err: 'الكود ده مسجّل بالفعل على السيرفر — اختار كود تاني'};
+  } catch (e) {}
+  try {
+    const ex2 = await RC.FS.getDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'));
+    if (ex2.exists()) return {ok: false, err: 'الكود ده عليه بيانات مطعم على السيرفر — اختار كود تاني'};
+  } catch (e) {}
   /* بيانات المطعم الأساسية على مساره: من غيرها الجهاز مش بيعرف يفتح المطعم
      ولا لينك التشغيل بيتولد، فبنكتبها هنا مع التسجيل. */
   let metaErr = '';
   try {
-    await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'),
-      {name: name, user: user, _at: Date.now(), _by: 'panel', at: at}, {merge: true});
+    const rec = {name: name, user: user, _at: Date.now(), _by: 'panel', at: at};
+    if (icons && icons.icon192) { rec.icon192 = icons.icon192; rec.icon512 = icons.icon512 || icons.icon192; }
+    await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'), rec, {merge: true});
   } catch (e) { metaErr = (e && (e.code || e.message)) || 'خطأ'; }
   if (metaErr) return {ok: false, err: 'كتابة بيانات المطعم: ' + metaErr};
   const tries = [
-    ['codes', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), {name: name, user: user, at: at}, {merge: true})],
+    ['codes', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), Object.assign({name: name, user: user, at: at}, (icons && icons.icon192) ? {logo: icons.icon192} : {}), {merge: true})],
     ['meta/registry', () => rcRegistryMerge(code, name, user)],
     ['restaurants/meta', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta/registry'), {name: name, user: user, at: at}, {merge: true})]
   ];
@@ -758,10 +877,85 @@ function rcAddSheet() {
       <div class="full"><label for="raName">اسم المطعم</label><input id="raName" maxlength="40" placeholder="مثال: مطعم الأسماك" required></div>
       <div class="full"><label for="raUser">اسم المستخدم</label><input id="raUser" maxlength="30" dir="ltr" placeholder="refaay" required></div>
       <div class="full"><label for="raCode">كود المطعم — 6 حروف أو أرقام إنجليزي (كبير أو صغير مش فارق)</label><input id="raCode" maxlength="6" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="R7K2Q9" required style="text-transform:uppercase;letter-spacing:2px;text-align:center;font-weight:700"></div>
+      <div class="full"><label for="raIcon">أيقونة المطعم (اختياري — بتظهر على التليفون وفي التطبيق المثبت)</label><input id="raIcon" type="file" accept="image/*"><div id="raIconPrev" class="muted small" style="margin-top:6px">مفيش صورة مختارة</div></div>
       <p class="small" id="raMsg" style="margin:0;color:#a11;font-weight:700;min-height:1.2em"></p>
       <button class="btn primary full" type="submit">سجّل المطعم</button>
       <button class="btn full" type="button" data-act="close">إلغاء</button>
     </form>`);
+}
+/* ---------- حذف مطعم: تأكيدين + مسح كل بياناته ---------- */
+function rcDeleteSheet(code) {
+  if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
+  const r = (rcCached().list || []).find(x => x.code === code) || {code: code, name: ''};
+  openSheet('<h3>حذف ' + esc(r.name || code) + '</h3>' +
+    '<p class="note" style="background:#fdecea;color:#8a1c1c;font-weight:800">الحذف نهائي ومفيش رجوع. هيتشال المنيو والفواتير والمصروفات والمخزون والمستخدمين وكود المطعم من فايربيز.</p>' +
+    '<p class="muted small" style="margin:0">لو محتاج تحتفظ بحاجة، نزّل نسخة احتياطية من جهاز المطعم الأول.</p>' +
+    '<div class="full"><label for="rdCode">اكتب كود المطعم (' + esc(code) + ') عشان تأكد</label><input id="rdCode" dir="ltr" maxlength="6" placeholder="' + esc(code) + '" style="text-transform:uppercase;letter-spacing:2px;text-align:center;font-weight:700"></div>' +
+    '<p class="small" id="rdMsg" style="margin:0;color:#a11;font-weight:700;min-height:1.2em"></p>' +
+    '<button class="btn danger full" type="button" id="rdGo">احذف المطعم نهائياً</button>' +
+    '<button class="btn full" type="button" data-act="close" style="margin-top:8px">إلغاء</button>');
+  const msg = t => { const el = document.getElementById('rdMsg'); if (el) el.textContent = t; };
+  const go = document.getElementById('rdGo');
+  if (go) go.onclick = async () => {
+    const v = String((document.getElementById('rdCode') || {}).value || '').trim().toUpperCase();
+    if (v !== code) { msg('الكود مش مطابق'); return; }
+    if (!confirm('تأكيد أخير: حذف ' + (r.name || code) + ' نهائياً؟ مفيش رجوع بعد كده.')) return;
+    go.disabled = true; msg('بيحذف…');
+    try {
+      const n = await rcDeleteRestaurant(code);
+      closeSheet(); toast('اتحذف ' + (r.name || code) + ' (' + n + ' سجل)'); render(); rcLoad();
+    } catch (e) { msg('تعذر الحذف: ' + ((e && (e.code || e.message)) || 'خطأ')); go.disabled = false; }
+  };
+}
+async function rcDeleteRestaurant(code) {
+  const FS = RC.FS, db = RC.db;
+  let n = 0;
+  for (const col of RC_COLS) {
+    const snap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/' + col));
+    const ids = []; snap.forEach(d => ids.push(d.id));
+    for (let i = 0; i < ids.length; i += 400) {
+      const batch = FS.writeBatch(db);
+      ids.slice(i, i + 400).forEach(id => batch.delete(FS.doc(db, 'restaurants/' + code + '/' + col + '/' + id)));
+      await batch.commit();
+      n += Math.min(400, ids.length - i);
+    }
+  }
+  try { await FS.deleteDoc(FS.doc(db, 'codes', code)); } catch (e) {}
+  try {
+    await FS.runTransaction(db, async tx => {
+      const ref = FS.doc(db, 'meta', 'registry');
+      const sn = await tx.get(ref);
+      const items = sn.exists() ? ((sn.data() || {}).items || {}) : {};
+      if (items[code]) { const nx = Object.assign({}, items); delete nx[code]; tx.set(ref, {items: nx}, {merge: true}); }
+    });
+  } catch (e) {}
+  const c = rcCached(); c.list = (c.list || []).filter(x => x.code !== code); rcSaveCache(c.list);
+  return n;
+}
+function rcIconSheet(code) {
+  if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
+  const r = (rcCached().list || []).find(x => x.code === code) || {code: code, name: '', user: ''};
+  openSheet(`<h3>أيقونة ${esc(r.name || code)}</h3>
+    <p class="muted small" style="margin:0 0 10px">الصورة دي بتبقى أيقونة التطبيق على جهاز المطعم واسم التطبيق بيبقى «حسابات ${esc(r.name || 'المطعم')}». لو الجهاز مركّب التطبيق قبل كده، لازم يمسح الأيقونة ويثبتها تاني.</p>
+    <div class="row" style="gap:10px;align-items:center;margin-bottom:10px"><div class="rlogo" style="width:64px;height:64px">${r.logo ? `<img src="${esc(r.logo)}" alt="">` : '?'}</div><div class="muted small">الأيقونة الحالية</div></div>
+    <div class="full"><label for="riFile">صورة جديدة</label><input id="riFile" type="file" accept="image/*"></div>
+    <p class="small" id="riMsg" style="margin:0;color:#a11;font-weight:700;min-height:1.2em"></p>
+    <button class="btn primary full" type="button" id="riSave">حفظ الأيقونة</button>
+    <button class="btn full" type="button" data-act="close" style="margin-top:8px">إلغاء</button>`);
+  const btn = document.getElementById('riSave');
+  if (btn) btn.onclick = async () => {
+    const msg = t => { const el = document.getElementById('riMsg'); if (el) el.textContent = t; };
+    let icons = null;
+    try { icons = await rcIconFile('riFile'); } catch (e) { msg((e && e.message) || 'تعذر تجهيز الأيقونة'); return; }
+    if (!icons) { msg('اختار صورة الأول'); return; }
+    btn.disabled = true; msg('بيحفظ…');
+    try {
+      await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'), {icon192: icons.icon192, icon512: icons.icon512, _at: Date.now(), _by: 'panel'}, {merge: true});
+      try { await RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), {logo: icons.icon192}, {merge: true}); } catch (e2) {}
+      const c = rcCached(); c.list = (c.list || []).map(x => x.code === code ? Object.assign({}, x, {logo: icons.icon192}) : x); rcSaveCache(c.list);
+      closeSheet(); toast('اتحفظت الأيقونة'); render();
+    } catch (e) { msg('تعذر الحفظ: ' + ((e && (e.code || e.message)) || 'خطأ')); btn.disabled = false; }
+  };
 }
 function rcChangeSheet(code) {
   const r = (rcCached().list || []).find(x => x.code === code) || {code: code, name: '', user: ''};
@@ -961,9 +1155,11 @@ function viewRests() {
       <div class="rbtns">
         <button class="btn sm" type="button" data-act="rccopy" data-v="${esc(r.code)}">نسخ</button>
         <button class="btn sm" type="button" data-act="rcsetup" data-v="${esc(r.code)}">تشغيل على جهاز</button>
+        <button class="btn sm" type="button" data-act="rcicon" data-v="${esc(r.code)}">الأيقونة</button>
         <button class="btn sm" type="button" data-act="rcusers" data-v="${esc(r.code)}">المستخدمين</button>
         <button class="btn sm primary" type="button" data-act="rcchange" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>تغيير</button>
         <button class="btn sm ${r.suspended ? '' : 'danger'}" type="button" data-act="rcsusp" data-v="${esc(r.code)}" data-on="${r.suspended ? '0' : '1'}"${signed ? '' : ' disabled'}>${r.suspended ? 'تشغيل' : 'إيقاف'}</button>
+        <button class="btn sm danger" type="button" data-act="rcdelete" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>حذف</button>
       </div>
     </div>`;
   return `
@@ -1138,6 +1334,8 @@ document.addEventListener('click', async e => {
   if (act === 'rcsetup') { rcSetup(v); return; }
   if (act === 'rcchange') { if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; } rcChangeSheet(v); return; }
   if (act === 'rcadd') { rcAddSheet(); return; }
+  if (act === 'rcicon') { rcIconSheet(v); return; }
+  if (act === 'rcdelete') { rcDeleteSheet(v); return; }
   if (act === 'rcperm') { rcPermSheet(); return; }
   if (act === 'rcbase') { rcBaseSheet(); return; }
   if (act === 'rcusers') { rcUsersSheet(v); return; }
@@ -1337,7 +1535,8 @@ document.addEventListener('submit', e => {
     const btn = f.querySelector('button[type=submit]');
     if (btn) btn.disabled = true;
     say('بيسجّل…');
-    rcCreateRestaurant(code, name, user).then(r => {
+    rcIconFile('raIcon').then(function (icons) {
+    rcCreateRestaurant(code, name, user, icons).then(r => {
       if (!r.ok) {
         say('تعذر التسجيل: ' + r.err + ' — البيانات اللي كتبتها زي ما هي، جرب تاني أو ابعتلي الرسالة دي.');
         if (btn) btn.disabled = false;
@@ -1350,6 +1549,7 @@ document.addEventListener('submit', e => {
       else { RC.warn = 'اتسجل على مسار المطعم بس، والقايمة المشتركة رفضت الكتابة: ' + r.err + ' — دوس «اختبار» في تاب المطاعم عشان تشوف أنهي مسار شغال.'; toast('اتسجل ' + name); }
       render(); rcLoad();
     });
+    }).catch(function (e2) { say((e2 && e2.message) || 'تعذر تجهيز الأيقونة'); if (btn) btn.disabled = false; });
     return;
   }
   if (f.id === 'rcForm') {
@@ -1360,18 +1560,21 @@ document.addEventListener('submit', e => {
     if (!/^[A-Z0-9]{6}$/.test(nc)) { say('الكود لازم 6 حروف أو أرقام إنجليزي.'); return; }
     if (nc === oldCode) { say('ده نفس الكود الحالي.'); return; }
     if ((rcCached().list || []).some(r => r.code === nc)) { say('الكود ده مستخدم لمطعم تاني.'); return; }
-    if (!confirm('هيتم نسخ بيانات المطعم على الكود ' + nc + ' وتحديث القايمة. تكمل؟')) return;
-    const btn = f.querySelector('button[type=submit]');
-    if (btn) btn.disabled = true;
-    say('جاري النسخ…');
-    rcMove(oldCode, nc, say).then(n => {
-      closeSheet();
-      toast('اتغيّر الكود لـ ' + nc + ' (' + n + ' سجل)');
-      rcLoad();
-    }).catch(err => {
-      say('فشل: ' + ((err && err.message) || err) + ' — بيانات المطعم القديمة زي ما هي.');
-      if (btn) btn.disabled = false;
-    });
+    (async () => {
+      try { const s2 = await RC.FS.getDoc(RC.FS.doc(RC.db, 'codes', nc)); if (s2.exists()) { say('الكود ده مسجّل بالفعل على السيرفر — اختار كود تاني.'); return; } } catch (e) {}
+      if (!confirm('هيتم نسخ بيانات المطعم على الكود ' + nc + ' وتحديث القايمة. تكمل؟')) return;
+      const btn = f.querySelector('button[type=submit]');
+      if (btn) btn.disabled = true;
+      say('جاري النسخ…');
+      rcMove(oldCode, nc, say).then(n => {
+        closeSheet();
+        toast('اتغيّر الكود لـ ' + nc + ' (' + n + ' سجل)');
+        rcLoad();
+      }).catch(err => {
+        say('فشل: ' + ((err && err.message) || err) + ' — بيانات المطعم القديمة زي ما هي.');
+        if (btn) btn.disabled = false;
+      });
+    })();
     return;
   }
   if (f.id === 'ruUserForm') {
