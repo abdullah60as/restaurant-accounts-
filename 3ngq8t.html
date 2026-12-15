@@ -501,9 +501,10 @@ async function rcLoad() {
   if (ST.tab === 'rests' || ST.tab === 'design') render();
   try {
     const snap = await RC.FS.getDocs(RC.FS.collection(RC.db, 'codes'));
-    const list = [];
+    const list = [], deletedCodes = new Set();
     snap.forEach(d => {
       const v = d.data() || {};
+      if (v.deleted === true) { deletedCodes.add(d.id); return; }
       list.push({code: d.id, name: v.name || '', user: v.user || '', color: v.color || '', logo: v.logo || '', at: v.at || '', movedTo: v.movedTo || '', suspended: v.suspended === true});
     });
     try {
@@ -514,6 +515,7 @@ async function rcLoad() {
           const v = items[k] || {};
           if (k === 'TEST99') return;
           if (list.some(r => r.code === k)) return;
+          if (deletedCodes.has(k)) return;
           list.push({code: k, name: v.name || '', user: v.user || '', color: '', logo: '', at: v.at || '', movedTo: '', suspended: false});
         });
       }
@@ -809,14 +811,20 @@ async function rcIconFile(inputId) {
 }
 async function rcCreateRestaurant(code, name, user, icons) {
   const at = new Date().toISOString();
+  let tomb = false;
   try {
     const ex = await RC.FS.getDoc(RC.FS.doc(RC.db, 'codes', code));
-    if (ex.exists()) return {ok: false, err: 'الكود ده مسجّل بالفعل على السيرفر — اختار كود تاني'};
+    if (ex.exists()) {
+      if ((ex.data() || {}).deleted === true) tomb = true;
+      else return {ok: false, err: 'الكود ده مسجّل بالفعل على السيرفر — اختار كود تاني'};
+    }
   } catch (e) {}
-  try {
-    const ex2 = await RC.FS.getDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'));
-    if (ex2.exists()) return {ok: false, err: 'الكود ده عليه بيانات مطعم على السيرفر — اختار كود تاني'};
-  } catch (e) {}
+  if (!tomb) {
+    try {
+      const ex2 = await RC.FS.getDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'));
+      if (ex2.exists()) return {ok: false, err: 'الكود ده عليه بيانات مطعم على السيرفر — اختار كود تاني'};
+    } catch (e) {}
+  }
   /* بيانات المطعم الأساسية على مساره: من غيرها الجهاز مش بيعرف يفتح المطعم
      ولا لينك التشغيل بيتولد، فبنكتبها هنا مع التسجيل. */
   let metaErr = '';
@@ -827,7 +835,7 @@ async function rcCreateRestaurant(code, name, user, icons) {
   } catch (e) { metaErr = (e && (e.code || e.message)) || 'خطأ'; }
   if (metaErr) return {ok: false, err: 'كتابة بيانات المطعم: ' + metaErr};
   const tries = [
-    ['codes', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), Object.assign({name: name, user: user, at: at}, (icons && icons.icon192) ? {logo: icons.icon192} : {}), {merge: true})],
+    ['codes', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), Object.assign({name: name, user: user, at: at, deleted: false, deletedAt: ''}, (icons && icons.icon192) ? {logo: icons.icon192} : {}), {merge: true})],
     ['meta/registry', () => rcRegistryMerge(code, name, user)],
     ['restaurants/meta', () => RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta/registry'), {name: name, user: user, at: at}, {merge: true})]
   ];
@@ -912,7 +920,7 @@ function rcDeleteSheet(code) {
       } else {
         toast('اتحذف ' + (r.name || code) + ' نهائياً (' + res.n + ' سجل)');
       }
-      render(); rcLoad();
+      await rcLoad(); render();
     } catch (e) {
       go.disabled = false; go.textContent = 'جرّب الحذف تاني';
       msg('تعذر الحذف: ' + ((e && (e.code || e.message)) || 'خطأ') + ' — اتأكد إنك داخل بحساب صاحب البرنامج والنت شغال.');
@@ -921,40 +929,44 @@ function rcDeleteSheet(code) {
 }
 /* نتيجة الحذف: بتقول اتمسح إيه بالظبط وفضل إيه، بدل ما تسيب الشك */
 function rcResultSheet(name, res, left) {
+  const errs = res.errs || [];
   openSheet('<h3>نتيجة حذف ' + esc(name) + '</h3>' +
     '<div class="list"><div class="li"><div class="grow">سجلات اتمسحت</div><b>' + String(res.n || 0) + '</b></div>' +
-    '<div class="li"><div class="grow">كود المطعم في القايمة</div><b>' + (res.codesGone ? 'اتمسح' : 'لسه موجود') + '</b></div>' +
-    '<div class="li"><div class="grow">القايمة المشتركة</div><b>' + (res.regGone ? 'اتمسح' : 'لسه موجود') + '</b></div></div>' +
+    '<div class="li"><div class="grow">كود المطعم في القايمة</div><b>' + (res.codesGone ? 'اتعلّم محذوف' : 'لسه موجود') + '</b></div>' +
+    '<div class="li"><div class="grow">القايمة المشتركة</div><b>' + (res.regGone ? 'اتنضفت' : 'لسه موجودة') + '</b></div></div>' +
     (left.length ? '<p class="note" style="background:#fdecea;color:#8a1c1c;font-weight:700">فضل حاجات: ' + esc(left.join('، ')) + '</p>' : '<p class="note" style="background:#e8f5ec;color:#1d7a3c;font-weight:700">كل حاجة اتمسحت.</p>') +
+    (errs.length ? '<p class="note" style="background:#fff6e5;color:#8a5a1f;font-weight:700;word-break:break-word">نص الخطأ: ' + esc(errs.join(' · ')) + '</p>' : '') +
     '<button class="btn full" type="button" data-act="close" style="margin-top:8px">قفل</button>');
 }
 async function rcDeleteRestaurant(code) {
   const FS = RC.FS, db = RC.db;
   let n = 0;
-  const left = [];
+  const left = [], errs = [];
   for (const col of RC_COLS) {
     let ids = [];
     try {
       const snap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/' + col));
       snap.forEach(d => ids.push(d.id));
-    } catch (e) { left.push(col + ' (قراءة)'); continue; }
+    } catch (e) { left.push(col + ' (قراءة)'); errs.push(col + ': ' + ((e && (e.code || e.message)) || 'خطأ')); continue; }
     for (let i = 0; i < ids.length; i += 400) {
       const batch = FS.writeBatch(db);
       ids.slice(i, i + 400).forEach(id => batch.delete(FS.doc(db, 'restaurants/' + code + '/' + col + '/' + id)));
-      await batch.commit();
-      n += Math.min(400, ids.length - i);
+      try { await batch.commit(); n += Math.min(400, ids.length - i); }
+      catch (e) { errs.push(col + ': ' + ((e && (e.code || e.message)) || 'خطأ')); }
     }
-    /* تحقق إن المجموعة فضيت فعلاً */
     try {
       const chk = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/' + col));
       if (chk.size) left.push(col + ' (' + chk.size + ' سجل)');
     } catch (e) {}
   }
   let codesGone = false;
-  try { await FS.deleteDoc(FS.doc(db, 'codes', code)); } catch (e) {}
-  try { const c = await FS.getDoc(FS.doc(db, 'codes', code)); codesGone = !c.exists(); } catch (e) {}
+  try {
+    await FS.setDoc(FS.doc(db, 'codes', code), {deleted: true, deletedAt: new Date().toISOString(), name: '', user: '', logo: '', _at: Date.now()}, {merge: true});
+    const c = await FS.getDoc(FS.doc(db, 'codes', code));
+    codesGone = c.exists() && (c.data() || {}).deleted === true;
+  } catch (e) { errs.push('codes: ' + ((e && (e.code || e.message)) || 'خطأ')); }
   if (!codesGone) left.push('كود المطعم في codes');
-  let regGone = true;
+  let regGone = true, regErr = '';
   try {
     await FS.runTransaction(db, async tx => {
       const ref = FS.doc(db, 'meta', 'registry');
@@ -965,10 +977,10 @@ async function rcDeleteRestaurant(code) {
     const sn2 = await FS.getDoc(FS.doc(db, 'meta', 'registry'));
     const items2 = sn2.exists() ? ((sn2.data() || {}).items || {}) : {};
     regGone = !items2[code];
-  } catch (e) { regGone = false; }
-  if (!regGone) left.push('القايمة المشتركة meta/registry');
+  } catch (e) { regGone = false; regErr = (e && (e.code ? (e.code + ' — ' + (e.message || '')) : e.message)) || String(e); }
+  if (!regGone) { left.push('القايمة المشتركة meta/registry'); errs.push('meta/registry: ' + (regErr || 'الحقل لسه موجود بعد المحاولة — الكتابة على meta مرفوضة من القواعد أو المستند ما اتحدّثش')); }
   const c2 = rcCached(); c2.list = (c2.list || []).filter(x => x.code !== code); rcSaveCache(c2.list);
-  return {n: n, left: left, codesGone: codesGone, regGone: regGone};
+  return {n: n, left: left, errs: errs, codesGone: codesGone, regGone: regGone};
 }
 function rcIconSheet(code) {
   if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
