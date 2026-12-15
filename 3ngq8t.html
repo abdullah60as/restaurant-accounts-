@@ -972,7 +972,13 @@ async function rcDeleteRestaurant(code) {
       const ref = FS.doc(db, 'meta', 'registry');
       const sn = await tx.get(ref);
       const items = sn.exists() ? ((sn.data() || {}).items || {}) : {};
-      if (items[code]) { const nx = Object.assign({}, items); delete nx[code]; tx.set(ref, {items: nx}, {merge: true}); }
+      if (!items[code]) return;
+      /* merge مش بينفع يمسح مفتاح جوه map متداخل، فلازم حذف على المسار نفسه */
+      try {
+        if (FS.deleteField) { tx.update(ref, {['items.' + code]: FS.deleteField()}); return; }
+      } catch (e) {}
+      const nx = Object.assign({}, items); delete nx[code];
+      tx.set(ref, {items: nx});
     });
     const sn2 = await FS.getDoc(FS.doc(db, 'meta', 'registry'));
     const items2 = sn2.exists() ? ((sn2.data() || {}).items || {}) : {};
