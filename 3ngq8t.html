@@ -896,31 +896,65 @@ function rcDeleteSheet(code) {
     '<button class="btn full" type="button" data-act="close" style="margin-top:8px">إلغاء</button>');
   const msg = t => { const el = document.getElementById('rdMsg'); if (el) el.textContent = t; };
   const go = document.getElementById('rdGo');
+  let armed = false;
   if (go) go.onclick = async () => {
     const v = String((document.getElementById('rdCode') || {}).value || '').trim().toUpperCase();
-    if (v !== code) { msg('الكود مش مطابق'); return; }
-    if (!confirm('تأكيد أخير: حذف ' + (r.name || code) + ' نهائياً؟ مفيش رجوع بعد كده.')) return;
-    go.disabled = true; msg('بيحذف…');
+    if (v !== code) { armed = false; go.textContent = 'احذف المطعم نهائياً'; msg('الكود مش مطابق — اكتب ' + code); return; }
+    if (!armed) { armed = true; go.textContent = 'اضغط تاني للتأكيد النهائي'; go.classList.add('primary'); msg('ده تأكيد أول. اضغط الزرار تاني ومفيش رجوع.'); return; }
+    go.disabled = true; go.textContent = 'بيحذف…'; msg('');
     try {
-      const n = await rcDeleteRestaurant(code);
-      closeSheet(); toast('اتحذف ' + (r.name || code) + ' (' + n + ' سجل)'); render(); rcLoad();
-    } catch (e) { msg('تعذر الحذف: ' + ((e && (e.code || e.message)) || 'خطأ')); go.disabled = false; }
+      const res = await rcDeleteRestaurant(code);
+      const left = res.left || [];
+      closeSheet();
+      if (left.length) {
+        toast('اتمسح ' + res.n + ' سجل، بس فضل: ' + left.join('، '));
+        rcResultSheet(r.name || code, res, left);
+      } else {
+        toast('اتحذف ' + (r.name || code) + ' نهائياً (' + res.n + ' سجل)');
+      }
+      render(); rcLoad();
+    } catch (e) {
+      go.disabled = false; go.textContent = 'جرّب الحذف تاني';
+      msg('تعذر الحذف: ' + ((e && (e.code || e.message)) || 'خطأ') + ' — اتأكد إنك داخل بحساب صاحب البرنامج والنت شغال.');
+    }
   };
+}
+/* نتيجة الحذف: بتقول اتمسح إيه بالظبط وفضل إيه، بدل ما تسيب الشك */
+function rcResultSheet(name, res, left) {
+  openSheet('<h3>نتيجة حذف ' + esc(name) + '</h3>' +
+    '<div class="list"><div class="li"><div class="grow">سجلات اتمسحت</div><b>' + String(res.n || 0) + '</b></div>' +
+    '<div class="li"><div class="grow">كود المطعم في القايمة</div><b>' + (res.codesGone ? 'اتمسح' : 'لسه موجود') + '</b></div>' +
+    '<div class="li"><div class="grow">القايمة المشتركة</div><b>' + (res.regGone ? 'اتمسح' : 'لسه موجود') + '</b></div></div>' +
+    (left.length ? '<p class="note" style="background:#fdecea;color:#8a1c1c;font-weight:700">فضل حاجات: ' + esc(left.join('، ')) + '</p>' : '<p class="note" style="background:#e8f5ec;color:#1d7a3c;font-weight:700">كل حاجة اتمسحت.</p>') +
+    '<button class="btn full" type="button" data-act="close" style="margin-top:8px">قفل</button>');
 }
 async function rcDeleteRestaurant(code) {
   const FS = RC.FS, db = RC.db;
   let n = 0;
+  const left = [];
   for (const col of RC_COLS) {
-    const snap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/' + col));
-    const ids = []; snap.forEach(d => ids.push(d.id));
+    let ids = [];
+    try {
+      const snap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/' + col));
+      snap.forEach(d => ids.push(d.id));
+    } catch (e) { left.push(col + ' (قراءة)'); continue; }
     for (let i = 0; i < ids.length; i += 400) {
       const batch = FS.writeBatch(db);
       ids.slice(i, i + 400).forEach(id => batch.delete(FS.doc(db, 'restaurants/' + code + '/' + col + '/' + id)));
       await batch.commit();
       n += Math.min(400, ids.length - i);
     }
+    /* تحقق إن المجموعة فضيت فعلاً */
+    try {
+      const chk = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/' + col));
+      if (chk.size) left.push(col + ' (' + chk.size + ' سجل)');
+    } catch (e) {}
   }
+  let codesGone = false;
   try { await FS.deleteDoc(FS.doc(db, 'codes', code)); } catch (e) {}
+  try { const c = await FS.getDoc(FS.doc(db, 'codes', code)); codesGone = !c.exists(); } catch (e) {}
+  if (!codesGone) left.push('كود المطعم في codes');
+  let regGone = true;
   try {
     await FS.runTransaction(db, async tx => {
       const ref = FS.doc(db, 'meta', 'registry');
@@ -928,9 +962,13 @@ async function rcDeleteRestaurant(code) {
       const items = sn.exists() ? ((sn.data() || {}).items || {}) : {};
       if (items[code]) { const nx = Object.assign({}, items); delete nx[code]; tx.set(ref, {items: nx}, {merge: true}); }
     });
-  } catch (e) {}
-  const c = rcCached(); c.list = (c.list || []).filter(x => x.code !== code); rcSaveCache(c.list);
-  return n;
+    const sn2 = await FS.getDoc(FS.doc(db, 'meta', 'registry'));
+    const items2 = sn2.exists() ? ((sn2.data() || {}).items || {}) : {};
+    regGone = !items2[code];
+  } catch (e) { regGone = false; }
+  if (!regGone) left.push('القايمة المشتركة meta/registry');
+  const c2 = rcCached(); c2.list = (c2.list || []).filter(x => x.code !== code); rcSaveCache(c2.list);
+  return {n: n, left: left, codesGone: codesGone, regGone: regGone};
 }
 function rcIconSheet(code) {
   if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
