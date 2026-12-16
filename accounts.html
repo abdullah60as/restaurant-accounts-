@@ -193,6 +193,16 @@ nav button{position:relative}
 }
 </style>
 
+<style>
+/* تحديد النص واللمس: عناصر الواجهة التفاعلية ما بتتحددش بالضغط، والبيانات (أرقام الفواتير والتقارير) تفضل قابلة للتحديد والنسخ */
+nav,header,button,[role="tab"],[role="button"],[data-act],label,summary,.chip,.btn,.homecard,.ic{ -webkit-user-select:none; -ms-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent }
+button,[role="tab"],[role="button"],[data-act],.chip,.btn,.homecard{ -webkit-touch-callout:none }
+input,textarea,select,table,.tbl,.list,.num,#printArea,.rc,.report,pre,code,td,th{-webkit-user-select:text;user-select:text}
+input[data-act],textarea[data-act],select[data-act]{-webkit-user-select:text;user-select:text}
+::selection{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible),.chip:focus:not(:focus-visible),[data-act]:focus:not(:focus-visible){outline:none}
+</style>
 <header>
 
   <div><div class="brand">حسابات المطعم</div><div class="sub" id="today"></div></div>
@@ -413,6 +423,8 @@ const ST_DEF = {on: false, kitchen: '', grill: '', receipt: '', kip: '192.168.0.
 let ST_LOGO_IMG = null;
 const ST_PS1_B64 = 'cGFyYW0oW2ludF0kUG9ydCA9IDkxMDEpDQokRXJyb3JBY3Rpb25QcmVmZXJlbmNlID0gJ1N0b3AnDQokVkVSU0lPTiA9ICcxLjEnDQokT1JJR0lOUyA9IEAoJ2h0dHBzOi8vcmVhc3R1cmEud2ViLmFwcCcsICdodHRwczovL3JlYXN0dXJhLmZpcmViYXNlYXBwLmNvbScsICdodHRwczovL2FiZHVsbGFoNjBhcy5naXRodWIuaW8nLCAnaHR0cDovLzEyNy4wLjAuMTo4NzY1JywgJ2h0dHA6Ly9sb2NhbGhvc3Q6ODc2NScpDQoNCmZ1bmN0aW9uIExvZygkbSkgeyBXcml0ZS1Ib3N0ICgiW3swfV0gezF9IiAtZiAoR2V0LURhdGUpLlRvU3RyaW5nKCdISDptbTpzcycpLCAkbSkgfQ0KDQpmdW5jdGlvbiBTZW5kLVJlc3BvbnNlKCRzdHJlYW0sIFtpbnRdJGNvZGUsIFtzdHJpbmddJGJvZHksIFtzdHJpbmddJG9yaWdpbikgew0KICAkcmVhc29ucyA9IEB7MjAwID0gJ09LJzsgMjA0ID0gJ05vIENvbnRlbnQnOyA0MDAgPSAnQmFkIFJlcXVlc3QnOyA0MDMgPSAnRm9yYmlkZGVuJzsgNDA0ID0gJ05vdCBGb3VuZCc7IDUwMCA9ICdJbnRlcm5hbCBTZXJ2ZXIgRXJyb3InfQ0KICAkcmVhc29uID0gJHJlYXNvbnNbJGNvZGVdOyBpZiAoLW5vdCAkcmVhc29uKSB7ICRyZWFzb24gPSAnT0snIH0NCiAgJHNiID0gTmV3LU9iamVjdCBTeXN0ZW0uVGV4dC5TdHJpbmdCdWlsZGVyDQogIFt2b2lkXSRzYi5BcHBlbmQoIkhUVFAvMS4xICRjb2RlICRyZWFzb25gcmBuIikNCiAgW3ZvaWRdJHNiLkFwcGVuZCgiQWNjZXNzLUNvbnRyb2wtQWxsb3ctT3JpZ2luOiAkb3JpZ2luYHJgbiIpDQogIFt2b2lkXSRzYi5BcHBlbmQoIlZhcnk6IE9yaWdpbmByYG4iKQ0KICBbdm9pZF0kc2IuQXBwZW5kKCJBY2Nlc3MtQ29udHJvbC1BbGxvdy1NZXRob2RzOiBHRVQsUE9TVCxPUFRJT05TYHJgbiIpDQogIFt2b2lkXSRzYi5BcHBlbmQoIkFjY2Vzcy1Db250cm9sLUFsbG93LUhlYWRlcnM6IGNvbnRlbnQtdHlwZWByYG4iKQ0KICBbdm9pZF0kc2IuQXBwZW5kKCJBY2Nlc3MtQ29udHJvbC1BbGxvdy1Qcml2YXRlLU5ldHdvcms6IHRydWVgcmBuIikNCiAgW3ZvaWRdJHNiLkFwcGVuZCgiQWNjZXNzLUNvbnRyb2wtTWF4LUFnZTogNjAwYHJgbiIpDQogIFt2b2lkXSRzYi5BcHBlbmQoIkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOGByYG4iKQ0KICBbdm9pZF0kc2IuQXBwZW5kKCJDb250ZW50LUxlbmd0aDogJChbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4LkdldEJ5dGVDb3VudCgkYm9keSkpYHJgbiIpDQogIFt2b2lkXSRzYi5BcHBlbmQoIkNvbm5lY3Rpb246IGNsb3NlYHJgbmByYG4iKQ0KICBbdm9pZF0kc2IuQXBwZW5kKCRib2R5KQ0KICAkYnl0ZXMgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4LkdldEJ5dGVzKCRzYi5Ub1N0cmluZygpKQ0KICAkc3RyZWFtLldyaXRlKCRieXRlcywgMCwgJGJ5dGVzLkxlbmd0aCkNCiAgJHN0cmVhbS5GbHVzaCgpDQp9DQoNCmZ1bmN0aW9uIFRlc3QtUHJpdmF0ZUlwKFtzdHJpbmddJGlwKSB7DQogICRwYXJ0cyA9ICRpcC5TcGxpdCgnLicpDQogIGlmICgkcGFydHMuTGVuZ3RoIC1uZSA0KSB7IHJldHVybiAkZmFsc2UgfQ0KICBmb3JlYWNoICgkcCBpbiAkcGFydHMpIHsgaWYgKC1ub3QgKCRwIC1tYXRjaCAnXlxkezEsM30kJykpIHsgcmV0dXJuICRmYWxzZSB9OyBpZiAoW2ludF0kcCAtZ3QgMjU1KSB7IHJldHVybiAkZmFsc2UgfSB9DQogICRhID0gW2ludF0kcGFydHNbMF07ICRiID0gW2ludF0kcGFydHNbMV0NCiAgaWYgKCRhIC1lcSAxMCkgeyByZXR1cm4gJHRydWUgfQ0KICBpZiAoJGEgLWVxIDEyNykgeyByZXR1cm4gJHRydWUgfQ0KICBpZiAoJGEgLWVxIDE5MiAtYW5kICRiIC1lcSAxNjgpIHsgcmV0dXJuICR0cnVlIH0NCiAgaWYgKCRhIC1lcSAxNzIgLWFuZCAkYiAtZ2UgMTYgLWFuZCAkYiAtbGUgMzEpIHsgcmV0dXJuICR0cnVlIH0NCiAgcmV0dXJuICRmYWxzZQ0KfQ0KDQpMb2cgIlByaW50IGJyaWRnZSAtIHZlcnNpb24gJFZFUlNJT04iDQp0cnkgew0KICAkbGlzdGVuZXIgPSBOZXctT2JqZWN0IFN5c3RlbS5OZXQuU29ja2V0cy5UY3BMaXN0ZW5lcihbU3lzdGVtLk5ldC5JUEFkZHJlc3NdOjpMb29wYmFjaywgJFBvcnQpDQogICRsaXN0ZW5lci5TdGFydCgpDQp9IGNhdGNoIHsNCiAgTG9nICJDYW5ub3QgbGlzdGVuIG9uIHBvcnQgJFBvcnQgLiBBbm90aGVyIGJyaWRnZSB3aW5kb3cgaXMgcHJvYmFibHkgYWxyZWFkeSBvcGVuLiBDbG9zZSBpdCBhbmQgc3RhcnQgdGhpcyBvbmUgYWdhaW4uIg0KICBSZWFkLUhvc3QgIlByZXNzIEVudGVyIHRvIGNsb3NlIg0KICBleGl0IDENCn0NCkxvZyAiTGlzdGVuaW5nIG9uIGh0dHA6Ly8xMjcuMC4wLjE6JFBvcnQiDQpMb2cgIktlZXAgdGhpcyB3aW5kb3cgb3BlbiBhbGwgZGF5LiBNaW5pbWl6ZSBpdCwgZG8gbm90IGNsb3NlIGl0LiINCkxvZyAiLS0tIg0KDQp3aGlsZSAoJHRydWUpIHsNCiAgJGNsaWVudCA9ICRudWxsDQogIHRyeSB7DQogICAgJGNsaWVudCA9ICRsaXN0ZW5lci5BY2NlcHRUY3BDbGllbnQoKQ0KICAgICRzdHJlYW0gPSAkY2xpZW50LkdldFN0cmVhbSgpDQogICAgJHN0cmVhbS5SZWFkVGltZW91dCA9IDYwMDANCiAgICAkc3RyZWFtLldyaXRlVGltZW91dCA9IDYwMDANCg0KICAgICRtcyA9IE5ldy1PYmplY3QgU3lzdGVtLklPLk1lbW9yeVN0cmVhbQ0KICAgICRidWYgPSBOZXctT2JqZWN0IGJ5dGVbXSA4MTkyDQogICAgJGhkckVuZCA9IC0xDQogICAgd2hpbGUgKCRoZHJFbmQgLWx0IDApIHsNCiAgICAgICRuID0gJHN0cmVhbS5SZWFkKCRidWYsIDAsICRidWYuTGVuZ3RoKQ0KICAgICAgaWYgKCRuIC1sZSAwKSB7IGJyZWFrIH0NCiAgICAgICRtcy5Xcml0ZSgkYnVmLCAwLCAkbikNCiAgICAgICR0eHQgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpBU0NJSS5HZXRTdHJpbmcoJG1zLlRvQXJyYXkoKSkNCiAgICAgICRpID0gJHR4dC5JbmRleE9mKCJgcmBuYHJgbiIpDQogICAgICBpZiAoJGkgLWdlIDApIHsgJGhkckVuZCA9ICRpICsgNCB9DQogICAgICBpZiAoJG1zLkxlbmd0aCAtZ3QgMjAwMDAwMCkgeyBicmVhayB9DQogICAgfQ0KICAgIGlmICgkaGRyRW5kIC1sdCAwKSB7ICRjbGllbnQuQ2xvc2UoKTsgY29udGludWUgfQ0KDQogICAgJGFsbCA9ICRtcy5Ub0FycmF5KCkNCiAgICAkaGVhZFRleHQgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpBU0NJSS5HZXRTdHJpbmcoJGFsbCwgMCwgJGhkckVuZCkNCiAgICAkbGluZXMgPSAkaGVhZFRleHQgLXNwbGl0ICJgcmBuIg0KICAgICRyZXFMaW5lID0gJGxpbmVzWzBdLlRyaW0oKQ0KICAgICRiaXRzID0gJHJlcUxpbmUuU3BsaXQoJyAnKQ0KICAgICRtZXRob2QgPSAkYml0c1swXTsgJHBhdGggPSAkYml0c1sxXQ0KICAgICRoZWFkZXJzID0gQHt9DQogICAgZm9yICgkayA9IDE7ICRrIC1sdCAkbGluZXMuTGVuZ3RoOyAkaysrKSB7DQogICAgICAkbCA9ICRsaW5lc1ska10NCiAgICAgIGlmICgkbCAtbWF0Y2ggJ14oW146XSspOlxzKiguKikkJykgeyAkaGVhZGVyc1skbWF0Y2hlc1sxXS5Ub0xvd2VyKCkuVHJpbSgpXSA9ICRtYXRjaGVzWzJdLlRyaW0oKSB9DQogICAgfQ0KICAgICRvcmlnaW4gPSAnJw0KICAgIGlmICgkaGVhZGVycy5Db250YWluc0tleSgnb3JpZ2luJykpIHsgJG9yaWdpbiA9ICRoZWFkZXJzWydvcmlnaW4nXSB9DQogICAgJGFsbG93T3JpZ2luID0gJyonDQogICAgaWYgKCRvcmlnaW4gLW5lICcnKSB7DQogICAgICAkb2tPcmlnaW4gPSAkZmFsc2UNCiAgICAgIGlmICgkT1JJR0lOUyAtY29udGFpbnMgJG9yaWdpbikgeyAkb2tPcmlnaW4gPSAkdHJ1ZSB9DQogICAgICBpZiAoJG9yaWdpbiAtbWF0Y2ggJ15odHRwczovL1thLXowLTktXStbLl1naXRodWJbLl1pbyQnKSB7ICRva09yaWdpbiA9ICR0cnVlIH0NCiAgICAgIGlmICgkb3JpZ2luIC1tYXRjaCAnXmh0dHBzOi8vW2EtejAtOS1dK1suXXdlYlsuXWFwcCQnKSB7ICRva09yaWdpbiA9ICR0cnVlIH0NCiAgICAgIGlmICgkb3JpZ2luIC1tYXRjaCAnXmh0dHA6Ly8obG9jYWxob3N0fDEyN1suXTBbLl0wWy5dMSkoOlswLTldKyk/JCcpIHsgJG9rT3JpZ2luID0gJHRydWUgfQ0KICAgICAgaWYgKC1ub3QgJG9rT3JpZ2luKSB7DQogICAgICAgIFNlbmQtUmVzcG9uc2UgJHN0cmVhbSA0MDMgJ3sib2siOmZhbHNlLCJlcnJvciI6Im9yaWdpbiBub3QgYWxsb3dlZCJ9JyAkb3JpZ2luDQogICAgICAgICRjbGllbnQuQ2xvc2UoKTsgY29udGludWUNCiAgICAgIH0NCiAgICAgICRhbGxvd09yaWdpbiA9ICRvcmlnaW4NCiAgICB9DQoNCiAgICBpZiAoJG1ldGhvZCAtZXEgJ09QVElPTlMnKSB7DQogICAgICBTZW5kLVJlc3BvbnNlICRzdHJlYW0gMjA0ICcnICRhbGxvd09yaWdpbg0KICAgICAgJGNsaWVudC5DbG9zZSgpOyBjb250aW51ZQ0KICAgIH0NCg0KICAgIGlmICgkbWV0aG9kIC1lcSAnR0VUJyAtYW5kICRwYXRoIC1saWtlICcvcGluZyonKSB7DQogICAgICBTZW5kLVJlc3BvbnNlICRzdHJlYW0gMjAwICgneyJvayI6dHJ1ZSwidiI6IicgKyAkVkVSU0lPTiArICcifScpICRhbGxvd09yaWdpbg0KICAgICAgJGNsaWVudC5DbG9zZSgpOyBjb250aW51ZQ0KICAgIH0NCg0KICAgIGlmICgkbWV0aG9kIC1lcSAnUE9TVCcgLWFuZCAkcGF0aCAtbGlrZSAnL3ByaW50KicpIHsNCiAgICAgICRjbGVuID0gMA0KICAgICAgaWYgKCRoZWFkZXJzLkNvbnRhaW5zS2V5KCdjb250ZW50LWxlbmd0aCcpKSB7ICRjbGVuID0gW2ludF0kaGVhZGVyc1snY29udGVudC1sZW5ndGgnXSB9DQogICAgICBpZiAoJGNsZW4gLWxlIDAgLW9yICRjbGVuIC1ndCA0MDAwMDAwKSB7DQogICAgICAgIFNlbmQtUmVzcG9uc2UgJHN0cmVhbSA0MDAgJ3sib2siOmZhbHNlLCJlcnJvciI6ImJhZCBsZW5ndGgifScgJGFsbG93T3JpZ2luDQogICAgICAgICRjbGllbnQuQ2xvc2UoKTsgY29udGludWUNCiAgICAgIH0NCiAgICAgICRib2R5Qnl0ZXMgPSBOZXctT2JqZWN0IGJ5dGVbXSAkY2xlbg0KICAgICAgJGhhdmUgPSAkYWxsLkxlbmd0aCAtICRoZHJFbmQNCiAgICAgIGlmICgkaGF2ZSAtbHQgMCkgeyAkaGF2ZSA9IDAgfQ0KICAgICAgJGdvdCA9IFtNYXRoXTo6TWluKCRoYXZlLCAkY2xlbikNCiAgICAgIGlmICgkZ290IC1ndCAwKSB7IFtBcnJheV06OkNvcHkoJGFsbCwgJGhkckVuZCwgJGJvZHlCeXRlcywgMCwgJGdvdCkgfQ0KICAgICAgd2hpbGUgKCRnb3QgLWx0ICRjbGVuKSB7DQogICAgICAgICRuID0gJHN0cmVhbS5SZWFkKCRib2R5Qnl0ZXMsICRnb3QsICRjbGVuIC0gJGdvdCkNCiAgICAgICAgaWYgKCRuIC1sZSAwKSB7IGJyZWFrIH0NCiAgICAgICAgJGdvdCArPSAkbg0KICAgICAgfQ0KICAgICAgJGJvZHlUZXh0ID0gW1N5c3RlbS5UZXh0LkVuY29kaW5nXTo6VVRGOC5HZXRTdHJpbmcoJGJvZHlCeXRlcywgMCwgJGdvdCkNCiAgICAgICRvayA9ICR0cnVlOyAkZXJyID0gJycNCiAgICAgIHRyeSB7DQogICAgICAgICRqb2IgPSAkYm9keVRleHQgfCBDb252ZXJ0RnJvbS1Kc29uDQogICAgICAgICRpcCA9IFtzdHJpbmddJGpvYi5pcA0KICAgICAgICAkcHBvcnQgPSA5MTAwDQogICAgICAgIGlmICgkam9iLnBvcnQpIHsgJHBwb3J0ID0gW2ludF0kam9iLnBvcnQgfQ0KICAgICAgICBpZiAoLW5vdCAoVGVzdC1Qcml2YXRlSXAgJGlwKSkgeyB0aHJvdyAiQmxvY2tlZCBJUCBhZGRyZXNzOiAkaXAiIH0NCiAgICAgICAgaWYgKCRwcG9ydCAtbHQgMSAtb3IgJHBwb3J0IC1ndCA2NTUzNSkgeyB0aHJvdyAiQmFkIHBvcnQgbnVtYmVyIiB9DQogICAgICAgICRkYXRhID0gW0NvbnZlcnRdOjpGcm9tQmFzZTY0U3RyaW5nKFtzdHJpbmddJGpvYi5kYXRhKQ0KICAgICAgICBpZiAoJGRhdGEuTGVuZ3RoIC1sdCA4KSB7IHRocm93ICJFbXB0eSB0aWNrZXQgZGF0YSIgfQ0KICAgICAgICAkdGNwID0gTmV3LU9iamVjdCBTeXN0ZW0uTmV0LlNvY2tldHMuVGNwQ2xpZW50DQogICAgICAgICR0YXNrID0gJHRjcC5Db25uZWN0QXN5bmMoJGlwLCAkcHBvcnQpDQogICAgICAgIGlmICgtbm90ICR0YXNrLldhaXQoMzAwMCkpIHsgJHRjcC5DbG9zZSgpOyB0aHJvdyAiVGltZW91dCBjb25uZWN0aW5nIHRvICRpcGA6JHBwb3J0IiB9DQogICAgICAgICRucyA9ICR0Y3AuR2V0U3RyZWFtKCkNCiAgICAgICAgJG5zLldyaXRlKCRkYXRhLCAwLCAkZGF0YS5MZW5ndGgpDQogICAgICAgICRucy5GbHVzaCgpDQogICAgICAgIFN0YXJ0LVNsZWVwIC1NaWxsaXNlY29uZHMgMjAwDQogICAgICAgICR0Y3AuQ2xvc2UoKQ0KICAgICAgICBMb2cgKCJTZW50IHswfSBieXRlcyB0byB7MX06ezJ9IiAtZiAkZGF0YS5MZW5ndGgsICRpcCwgJHBwb3J0KQ0KICAgICAgfSBjYXRjaCB7DQogICAgICAgICRvayA9ICRmYWxzZTsgJGVyciA9ICRfLkV4Y2VwdGlvbi5NZXNzYWdlDQogICAgICAgIExvZyAiRmFpbGVkOiAkZXJyIg0KICAgICAgfQ0KICAgICAgaWYgKCRvaykgeyBTZW5kLVJlc3BvbnNlICRzdHJlYW0gMjAwICd7Im9rIjp0cnVlfScgJGFsbG93T3JpZ2luIH0NCiAgICAgIGVsc2UgeyAkZXNjID0gJGVyci5SZXBsYWNlKCdcJywgJ1xcJykuUmVwbGFjZSgnIicsICdcIicpOyBTZW5kLVJlc3BvbnNlICRzdHJlYW0gNTAwICgneyJvayI6ZmFsc2UsImVycm9yIjoiJyArICRlc2MgKyAnIn0nKSAkYWxsb3dPcmlnaW4gfQ0KICAgICAgJGNsaWVudC5DbG9zZSgpOyBjb250aW51ZQ0KICAgIH0NCg0KICAgIFNlbmQtUmVzcG9uc2UgJHN0cmVhbSA0MDQgJ3sib2siOmZhbHNlLCJlcnJvciI6Im5vdCBmb3VuZCJ9JyAkYWxsb3dPcmlnaW4NCiAgICAkY2xpZW50LkNsb3NlKCkNCiAgfSBjYXRjaCB7DQogICAgTG9nICgiRXJyb3I6ICIgKyAkXy5FeGNlcHRpb24uTWVzc2FnZSkNCiAgICBpZiAoJGNsaWVudCkgeyB0cnkgeyAkY2xpZW50LkNsb3NlKCkgfSBjYXRjaCB7fSB9DQogIH0NCn0NCg==';
 const ST_BAT_B64 = 'QGVjaG8gb2ZmDQp0aXRsZSBLaXRjaGVuIFByaW50IEJyaWRnZQ0KY2QgL2QgIiV+ZHAwIg0KZWNobyBTdGFydGluZyB0aGUgcHJpbnQgYnJpZGdlLi4uDQpwb3dlcnNoZWxsIC1Ob1Byb2ZpbGUgLUV4ZWN1dGlvblBvbGljeSBCeXBhc3MgLUNvbW1hbmQgIlVuYmxvY2stRmlsZSAtTGl0ZXJhbFBhdGggJyV+ZHAwYnJpZGdlLnBzMScgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWU7ICYgJyV+ZHAwYnJpZGdlLnBzMSciDQplY2hvLg0KZWNobyBCcmlkZ2Ugc3RvcHBlZC4gUHJlc3MgYW55IGtleSB0byBjbG9zZS4NCnBhdXNlID5udWwNCg==';
+const ST_VBS_B64 = 'JyBLaXRjaGVuIFByaW50IEJyaWRnZSAtIHJ1bnMgaGlkZGVuLCBubyBjb25zb2xlIHdpbmRvdw0KT3B0aW9uIEV4cGxpY2l0DQpEaW0gZnNvLCBzaCwgZGlyLCBjbWQNClNldCBmc28gPSBDcmVhdGVPYmplY3QoIlNjcmlwdGluZy5GaWxlU3lzdGVtT2JqZWN0IikNClNldCBzaCA9IENyZWF0ZU9iamVjdCgiV1NjcmlwdC5TaGVsbCIpDQpkaXIgPSBmc28uR2V0UGFyZW50Rm9sZGVyTmFtZShXU2NyaXB0LlNjcmlwdEZ1bGxOYW1lKQ0KY21kID0gInBvd2Vyc2hlbGwuZXhlIC1Ob1Byb2ZpbGUgLUV4ZWN1dGlvblBvbGljeSBCeXBhc3MgLVdpbmRvd1N0eWxlIEhpZGRlbiAtRmlsZSAiIiIgJiBkaXIgJiAiXGJyaWRnZS5wczEiIiINCnNoLkN1cnJlbnREaXJlY3RvcnkgPSBkaXINCnNoLlJ1biBjbWQsIDAsIEZhbHNlDQo=';
+const ST_INST_B64 = 'QGVjaG8gb2ZmDQpyZW0gTWFrZXMgdGhlIHByaW50IGJyaWRnZSBzdGFydCBhdXRvbWF0aWNhbGx5IHdpdGggV2luZG93cyAoaGlkZGVuKS4NCnNldCAiRFNUPSVBUFBEQVRBJVxNaWNyb3NvZnRcV2luZG93c1xTdGFydCBNZW51XFByb2dyYW1zXFN0YXJ0dXBcc3RhcnQtYnJpZGdlLWhpZGRlbi52YnMiDQpjb3B5IC95ICIlfmRwMHN0YXJ0LWJyaWRnZS1oaWRkZW4udmJzIiAiJURTVCUiID5udWwNCmlmIGVycm9ybGV2ZWwgMSAoZWNobyBDb3VsZCBub3QgaW5zdGFsbCBzdGFydHVwIHNob3J0Y3V0LiAmIHBhdXNlICYgZXhpdCAvYiAxKQ0KZWNobyBJbnN0YWxsZWQuIFRoZSBicmlkZ2Ugd2lsbCBzdGFydCBoaWRkZW4gZXZlcnkgdGltZSBXaW5kb3dzIHN0YXJ0cy4NCmVjaG8gU3RhcnRpbmcgaXQgbm93Li4uDQpzdGFydCAiIiB3c2NyaXB0LmV4ZSAiJX5kcDBzdGFydC1icmlkZ2UtaGlkZGVuLnZicyINCmVjaG8gRG9uZS4gUHJlc3MgYW55IGtleSB0byBjbG9zZS4NCnBhdXNlID5udWwNCg==';
 let ST_BRIDGE = {ok: false, at: 0};
 
 function stNorm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -481,7 +493,9 @@ function stDownload(name, b64, type) {
 function stDownloadBridge() {
   stDownload('bridge.ps1', ST_PS1_B64, 'text/plain');
   setTimeout(() => stDownload('start-bridge.bat', ST_BAT_B64, 'text/plain'), 700);
-  toast('نزّل الملفين في مجلد واحد، ثم انقر نقرًا مزدوجًا على start-bridge.bat');
+  setTimeout(() => stDownload('start-bridge-hidden.vbs', ST_VBS_B64, 'text/plain'), 1400);
+  setTimeout(() => stDownload('install-startup.bat', ST_INST_B64, 'text/plain'), 2100);
+  toast('نزّل الأربعة في مجلد واحد. للتشغيل المخفي: install-startup.bat');
 }
 function stSaveShared(patch) {
   try {
@@ -2049,13 +2063,22 @@ function applyRestMeta(m) {
      فلو أخدنا الذاكرة بس (فاضية) بنمسح مناطق التوصيل والإعدادات اللي نزلت من السحابة. */
   const cur = Object.assign({}, ((LOCAL && LOCAL.days && LOCAL.days['x2-meta']) || {}), (S.x2 && S.x2['x2-meta']) || {});
   const old = cur.rest || {};
+  /* meta/app مستند مختصر (الاسم والدخول) وممكن يكون قديم أو ناقص،
+     فماينفعش يمسح بيانات المطعم المحفوظة على الجهاز: القيمة اللي جاية فاضية
+     معناها «مش موجودة هنا» مش «امسحها». المسح الحقيقي بيجي من شاشة بيانات المطعم
+     اللي بتكتب في days/x2-meta و meta/app مع بعض. */
+  const keep = (k) => {
+    const mv = (m[k] === undefined || m[k] === null) ? '' : String(m[k]);
+    if (mv !== '') return mv;
+    return (old[k] === undefined || old[k] === null) ? '' : String(old[k]);
+  };
   cur.rest = Object.assign({}, old, {
-    name: m.name !== undefined ? String(m.name || '') : (old.name || ''),
-    phone: m.phone !== undefined ? String(m.phone || '') : (old.phone || ''),
-    addr: m.addr !== undefined ? String(m.addr || '') : (old.addr || ''),
-    footer: m.footer !== undefined ? String(m.footer || '') : (old.footer || ''),
-    logo: String(m.logo || old.logo || ''),
-    color: m.color !== undefined ? String(m.color || '') : String(old.color || '')
+    name: keep('name'),
+    phone: keep('phone'),
+    addr: keep('addr'),
+    footer: keep('footer'),
+    logo: keep('logo'),
+    color: keep('color')
   });
   S.x2 = S.x2 || {}; S.x2['x2-meta'] = cur;
   LOCAL.days = LOCAL.days || {}; LOCAL.days['x2-meta'] = cur;
@@ -2307,10 +2330,27 @@ async function receiptV2(o, D, ctx) {
   const showLogo = !!B.logo && !(D && D.logo && D.logo.show === false);
   if (logo && showLogo && window.RD && RD.monoLogo) {
     const lg = RD.monoLogo(logo, 34, Math.min(CW, 200));
-    if (lg) { x.drawImage(lg, Math.round((W - lg.width) / 2), y); y += lg.height + 6; }
+    /* لو التحويل طلع مربع أسود (شعار خلفيته غامقة أو صورة) مانطبعوش: بيحرق الورق
+       ومش بيبان فيه أي حاجة. نفس الكلام لو طلع فاضي تمامًا. */
+    let keepLogo = !!lg;
+    if (lg) {
+      try {
+        const ld = lg.getContext('2d').getImageData(0, 0, lg.width, lg.height).data;
+        let dark = 0; for (let i = 0; i < ld.length; i += 4) if (ld[i] < 100) dark++;
+        const ratio = dark / (lg.width * lg.height);
+        if (ratio > 0.5 || ratio < 0.004) keepLogo = false;
+      } catch (e) {}
+    }
+    if (keepLogo) { x.drawImage(lg, Math.round((W - lg.width) / 2), y); y += lg.height + 6; }
   }
   const nm = String(rest.name || '').trim();
-  if (B.name && nm) { T(nm, W / 2, y + 24, '800 28px Cairo', 'center'); y += 32; }
+  if (B.name && nm) {
+    const nmLs = wrapW(nm, CW, '800 32px Cairo').slice(0, 2);
+    nmLs.forEach((ln, k) => T(ln, W / 2, y + 28 + k * 34, '800 32px Cairo', 'center'));
+    y += nmLs.length * 34 + 4;
+  }
+  if (rest.phone) { T('هاتف ' + '\u2066' + wn(rest.phone) + '\u2069', W / 2, y + 14, '700 19px Cairo', 'center'); y += 22; }
+  rule(y + 2, 3); rule(y + 7, 1); y += 12;
 
   /* الهيدر: النوع في جنب، ورقم الفاتورة هو الكبير */
   const typTxt = String(ctx.typeLabel ? ctx.typeLabel(o.type) : (o.type || ''));
@@ -2369,12 +2409,14 @@ async function receiptV2(o, D, ctx) {
   T('صنف', W / 2, y + 15, '700 16px Cairo', 'center');
   T('سعر', P, y + 15, '700 16px Cairo', 'left');
   y += 21; rule(y, 2); y += 7;
+  if (!items.length) { T('لا توجد أصناف في الفاتورة', W / 2, y + 22, '700 20px Cairo', 'center'); y += 34; }
   items.forEach(it => {
     const ls = wrapW(it.n, CW - qw - 78, '700 ' + fsI + 'px Cairo');
     T(wn(n0(it.q)), W - P, y + 24, '800 29px Cairo', 'right');
     T(wn(n0(it.q * it.p)), P, y + 23, '700 25px Cairo', 'left');
     ls.forEach((ln, k) => T(ln, W - P - qw - 12, y + 24 + k * lh, '700 ' + fsI + 'px Cairo', 'right'));
     y += Math.max(34, (ls.length - 1) * lh + 34);
+    x.fillStyle = '#000'; x.fillRect(P + 54, y - 8, CW - 108, 1);
   });
 
   /* الملاحظة: إطار رفيع، كلمة «ملاحظة» والكلام بخط عريض، لحد ٣ سطور */
@@ -2396,8 +2438,9 @@ async function receiptV2(o, D, ctx) {
   const bh = 62;
   x.strokeStyle = '#000'; x.lineWidth = 3;
   x.strokeRect(P + 1.5, y + 1.5, CW - 3, bh - 1.5);
-  T('الإجمالي', W - P - 12, y + 38, '800 24px Cairo', 'right');
-  T(wn(money(o.total)), P + 12, y + 44, '800 42px Cairo', 'left');
+  T('الإجمالي', W - P - 12, y + 33, '800 22px Cairo', 'right');
+  if (items.length) T('(' + wn(n0(items.length)) + ' صنف)', W - P - 12, y + 54, '600 15px Cairo', 'right');
+  T(wn(money(o.total)), P + 12, y + 47, '800 46px Cairo', 'left');
   y += bh + 8;
 
   /* الدفع */
@@ -2411,7 +2454,7 @@ async function receiptV2(o, D, ctx) {
 
   /* الفوتر: اسم المطعم وتليفونه سطر واحد، والعنوان سطر، والحقوق سطر صغير */
   rule(y, 2); y += 8;
-  const phoneTxt = rest.phone ? ('ت: ' + rest.phone) : '';
+  const phoneTxt = rest.phone ? ('هاتف ' + '\u2066' + wn(rest.phone) + '\u2069') : '';
   if (nm || phoneTxt) {
     if (nm && phoneTxt) {
       T(nm, W - P, y + 18, '700 19px Cairo', 'right');
@@ -2426,6 +2469,10 @@ async function receiptV2(o, D, ctx) {
     y += 19;
   }
 
+  y += 6;
+  x.fillStyle = '#000';
+  for (let dx = P; dx < W - P; dx += 16) x.fillRect(dx, y, 8, 2);
+  y += 10;
   const H = Math.max(120, Math.round(y + 8));
   const out = document.createElement('canvas'); out.width = W; out.height = H;
   const ox = out.getContext('2d'); ox.fillStyle = '#fff'; ox.fillRect(0, 0, W, H);
@@ -2515,10 +2562,29 @@ function renderCust() {
     <div class="card" style="margin-bottom:10px"><div class="row" style="gap:8px;align-items:flex-end"><div class="grow"><input id="custQ" type="text" placeholder="ابحث بالاسم أو الرقم" value="${esc(S.custQ)}"></div><button class="btn primary" data-act="custsearch">بحث</button></div></div>
     ${list.length ? list.map(c => `<div class="card" style="margin-bottom:8px"><div class="row"><b class="grow">${esc(c.n)}</b><span class="pill">${n0(c.n_orders)} طلب</span></div>${c.p ? `<div class="small"><bdi>${esc(c.p)}</bdi></div>` : '<div class="small muted">بدون رقم هاتف</div>'}${c.a ? `<div class="small muted">${esc(c.a)}</div>` : ''}<div class="small muted">آخر طلب ${esc(dayLabel(c.last))} · إجمالي ${money(c.total)}</div></div>`).join('') : '<div class="card empty">لا يوجد عملاء مسجلون بعد.</div>'}`;
 }
+/* مسودة شاشة بيانات المطعم: أي إعادة رسم (رفع اللوجو أو تحديث من السيرفر) كانت
+   بتعيد بناء الفورم من القيم المحفوظة فتفقد اللي المستخدم كتبه قبل ما يحفظ.
+   بنحتفظ بالمكتوب ونرجّعه بعد كل رسم، وبنمسحه بعد الحفظ. */
+let REST_DRAFT = null;
+function restDraftSave(el) {
+  if (!el || !el.id || el.type === 'file') return;
+  REST_DRAFT = REST_DRAFT || {};
+  REST_DRAFT[el.id] = (el.type === 'checkbox') ? !!el.checked : el.value;
+}
+function restoreRestDraft() {
+  if (!REST_DRAFT) return;
+  Object.keys(REST_DRAFT).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || el.type === 'file') return;
+    if (el.type === 'checkbox') el.checked = !!REST_DRAFT[id];
+    else el.value = REST_DRAFT[id];
+  });
+}
 function renderMore() {
   if (S.tab !== 'more') return;
   const extra = can('admin') ? [['users', '👥', 'المستخدمين والصلاحيات', 'أسماء وأرقام سرية وصلاحيات']] : [];
   $('#moreBox').innerHTML = restCard() + syncCard() + [...[['shift', '🧮', 'الوردية', 'فتح وإقفال وردية وفرق الدرج'], ['pl', '📈', 'الأرباح والخسائر', 'صافي الشهر وهامش الربح'], ['exp', '💸', 'المصروفات', 'مشتريات وغاز وإيجار'], ['stock', '📦', 'المخزون', 'الخامات وتنبيه النواقص'], ['count', '🧮', 'الجرد', 'عدّ الخامات وتطبيق الفرق'], ['sup', '🚚', 'الموردين', 'توريد ومشتريات'], ['work', '👨‍🍳', 'العمال', 'مرتبات وسلف وخصومات']], ...extra].filter(([t]) => tabAllowed(t)).map(([t, ic, tt, d]) => `<button class="moreli" data-act="gotab" data-v="${t}"><span class="hic">${ic}</span><span class="grow" style="text-align:right"><b>${tt}</b><div class="muted small">${d}</div></span><span class="muted">‹</span></button>`).join('') + `<button class="moreli" data-act="rfadmin"><span class="hic">🗂</span><span class="grow" style="text-align:right"><b>لوحة التحكم</b><div class="muted small">المنيو والأسعار والأقسام والطابعات</div></span><span class="muted">‹</span></button>`;
+  restoreRestDraft();
 }
 function renderOpen() {
   if (S.tab !== 'open') return;
@@ -2756,7 +2822,7 @@ function shiftReceiptHTML(x) {
     ['المبلغ المعدود', money(x.counted || 0)],
     ['الفرق', d === 0 ? 'مطابق' : (d < 0 ? 'عجز ' + money(-d) : 'زيادة ' + money(d))]
   ];
-  return `<div class="rc"><img class="rc-logo" src="${stCfg().logo || './icon-512.png'}" alt="">
+  return `<div class="rc">${stCfg().logo ? `<img class="rc-logo" src="${stCfg().logo}" alt="">` : ''}
     <div class="rc-name">${esc(restName())}</div>
     <div class="rc-tag">إقفال وردية</div>
     <div class="rc-box">${head.map(r => `<div class="rc-row"><span class="k">${esc(r[0])}</span><b class="num">${esc(r[1])}</b></div>`).join('')}</div>
@@ -3654,6 +3720,14 @@ document.addEventListener('change', e => { if (e.target.id === 'cArea') { S.cust
 document.addEventListener('change', e => { if (e.target.id === 'uR' && PRESETS[e.target.value]) document.querySelectorAll('.uperm').forEach(c => c.checked = PRESETS[e.target.value].includes(c.value)); });
 document.addEventListener('change', e => { if (e.target && e.target.id === 'prMode') { prSaveCfg({mode: e.target.value}); toast('تم اختيار ' + (e.target.value === 'tspl' ? 'TSPL' : 'ESC/POS')); } });
 
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t && t.closest && t.closest('#restForm')) restDraftSave(t);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t && t.closest && t.closest('#restForm')) restDraftSave(t);
+});
 document.addEventListener('click', async e => {
   if (e.target.closest('#logoutBtn')) { doLogout(); return; }
   const nav = e.target.closest('nav button'); if (nav) { if (!tabAllowed(nav.dataset.tab)) { toast('مش عندك صلاحية للقسم ده'); return; } S.tab = nav.dataset.tab; render(); window.scrollTo(0, 0); return; }
@@ -3684,7 +3758,8 @@ document.addEventListener('click', async e => {
     case 'stbttest': await stBtTest(v); stBtRefreshUi(); break;
     case 'stbtoff': stBtForget(v); stBtRefreshUi(); toast('تم فك اقتران طابعة ' + ST_NAMES[v]); break;
     case 'stdl': stDownloadBridge(); break;
-    case 'stlogodel': stSaveShared({logo: ''}); stLoadLogo(); stationSettingsSheet(); toast('تم حذف الشعار'); break;
+    case 'stlogodel': stSaveShared({logo: ''}); try { restSave({logo: ''}); } catch (e) {} stLoadLogo(); stationSettingsSheet(); toast('تم حذف الشعار'); break;
+    case 'rflogodel': restSave({logo: ''}); try { stSaveShared({logo: ''}); stLoadLogo(); } catch (e) {} toast('اتمسح اللوجو'); render(); break;
     case 'stping': stPing(1500).then(ok => { toast(ok ? 'الجسر متصل' : 'الجسر غير متصل'); stationSettingsSheet(); }); break;
     case 'prset': prSheet(); break;
     case 'prusb': await prUsbConnect(false); prSheet(); break;
@@ -3846,6 +3921,7 @@ async function seedMenu() {
 
 document.addEventListener('change', async e => {
   if (e.target && e.target.id === 'rfLogo') {
+    if (!can('admin')) { toast('مش عندك صلاحية تعديل بيانات المطعم'); e.target.value = ''; return; }
     const f = e.target.files && e.target.files[0]; if (!f) return;
     try {
       const url = await new Promise((res, rej) => {
@@ -3875,8 +3951,10 @@ document.addEventListener('submit', e => {
   if (!db) { toast('لا يوجد اتصال بقاعدة البيانات'); return; }
   if (f === 'userLoginForm') { doUserLogin(); return; }
   if (f === 'restForm') {
+    if (!can('admin')) { toast('مش عندك صلاحية تعديل بيانات المطعم'); return; }
     const g = id => (($('#' + id) || {}).value || '').trim();
     restSave({name: g('rfName'), phone: g('rfPhone'), addr: g('rfAddr'), footer: g('rfFoot'), auto: !!(($('#rfAuto') || {}).checked)});
+    REST_DRAFT = null;
     toast('اتحفظت بيانات المطعم والفاتورة'); render(); return;
   }
   if (f === 'userForm') { if (!can('admin')) { toast('مش عندك صلاحية'); return; } saveUserForm(e); return; }
@@ -4192,10 +4270,12 @@ function restSave(patch) {
   cur.rest = Object.assign({}, cur.rest || {}, patch);
   try { fbRegisterCode(true); } catch (e) {}
   S.x2 = S.x2 || {}; S.x2['x2-meta'] = cur;
+  try { LOCAL = LOCAL || {}; LOCAL.days = LOCAL.days || {}; LOCAL.days['x2-meta'] = JSON.parse(JSON.stringify(cur)); dbPersist(); } catch (e) {}
   if (db) save(() => db.doc('days/x2-meta').set(cur));
   const r = cur.rest || {};
   if (db) save(() => db.doc('meta/app').set({name: r.name || '', user: REST_USER || '', phone: r.phone || '', addr: r.addr || '', footer: r.footer || '', logo: r.logo || '', color: r.color || '', at: new Date().toISOString()}));
   if (r.logo) { try { stSaveShared({logo: r.logo}); } catch (e) {} }
+  else if (patch && Object.prototype.hasOwnProperty.call(patch, 'logo')) { try { stSaveShared({logo: ''}); } catch (e) {} }
   applyRest();
 }
 function syncCard() {
@@ -4223,7 +4303,8 @@ function restCard() {
       '<div class="full"><label for="rfAddr">العنوان</label><input id="rfAddr" maxlength="80" value="' + esc(r.addr) + '"></div>' +
       '<div class="full"><label for="rfFoot">سطر آخر الفاتورة</label><input id="rfFoot" maxlength="60" value="' + esc(r.footer) + '"></div>' +
       '<div class="full"><label for="rfLogo">لوجو المطعم (بيطبع على الفاتورة)</label><input id="rfLogo" type="file" accept="image/*"></div>' +
-      (r.logo ? '<div class="full"><img src="' + esc(r.logo) + '" alt="logo" style="max-height:64px;border-radius:8px"></div>' : '') +
+      (r.logo ? '<div class="full"><img src="' + esc(r.logo) + '" alt="logo" style="max-height:64px;border-radius:8px"></div>' +
+        '<div class="full"><button class="btn danger" type="button" data-act="rflogodel">مسح اللوجو</button></div>' : '') +
       '<div class="full row"><input id="rfAuto" type="checkbox" style="width:auto"' + (r.auto ? ' checked' : '') + '><label for="rfAuto" style="margin:0">طباعة الفاتورة تلقائي عند الحفظ</label></div>' +
       '<button class="btn primary" type="submit">حفظ</button>' +
     '</form></div>';
