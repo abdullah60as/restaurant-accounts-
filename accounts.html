@@ -194,6 +194,147 @@ nav button{position:relative}
 </style>
 
 <style>
+/* ===== تحسين تباين الوضع النهاري: خط أوضح وبرتقالي أغمق يبان على البيج ===== */
+:root{
+  --bg:#efe9df; --card:#ffffff; --ink:#171b21; --muted:#59616b; --line:#cfc7b9;
+  --accent:#c2551b; --accent-ink:#ffffff; --soft:#fbe4d2;
+}
+/* ===== شاشة الكاشير: توزيع زي برامج الكاشير ===== */
+.posx{background:var(--pos-bg,#171c23);border-radius:18px;padding:12px;display:grid;gap:10px;
+  grid-template-columns:158px 1fr 310px 140px;
+  grid-template-areas:"top top top top" "cats items cart side" "cats tot orders side";
+  grid-template-rows:auto 1fr auto;color:#fff;height:calc(100vh - 236px);min-height:470px;overflow:hidden}
+.posCart{grid-area:cart;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;max-height:230px}
+.pcHead{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.pcHead b{font-size:15px}
+.pcHead span{opacity:.8;font-size:12px;margin-inline-start:auto}
+.pcCols{display:grid;grid-template-columns:1fr 108px 82px 92px 34px;gap:6px;font-size:11px;opacity:.7;padding:0 2px 4px;border-bottom:1px solid rgba(255,255,255,.15)}
+.pcList{overflow:auto;flex:1;min-height:0}
+.pcline{display:grid;grid-template-columns:1fr 108px 82px 92px 34px;gap:6px;align-items:center;padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.pcline .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.pcline .cq{display:flex;align-items:center;gap:4px;justify-content:center}
+.pcline .cq button{width:26px;height:26px;border:0;border-radius:7px;background:rgba(255,255,255,.9);color:#111;font-weight:800;padding:0;font-size:15px;line-height:1}
+.pcline .cq b{min-width:20px;text-align:center;font-size:14px}
+.pcline .cp,.pcline .ct{text-align:center;font-variant-numeric:tabular-nums}
+.pcline .ct{font-weight:800}
+.pcline .cx{width:28px;height:28px;border:0;border-radius:7px;background:#f3d9d6;color:#8a1c1c;font-weight:800;padding:0}
+.pcEmpty{padding:14px 4px;opacity:.75;font-size:13px}
+.pcFoot{margin-top:6px;display:flex}
+.pcFoot .btn{background:var(--accent);color:var(--accent-ink,#fff);border:0}
+.posViews{display:flex;gap:6px;margin-inline-start:8px}
+.posOrders{grid-area:orders;background:rgba(255,255,255,.07);border-radius:12px;padding:6px 8px;max-height:160px;overflow:auto;min-height:0}
+.posOrdersBig{width:100%;border-collapse:collapse;font-size:12.5px;color:#fff}
+.posOrdersBig th{opacity:.7;text-align:right;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.25);font-size:11px;position:sticky;top:0;background:rgba(0,0,0,.25)}
+.posOrdersBig td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.1)}
+.posOrdersBig tbody tr{cursor:pointer}
+.posOrdersBig tbody tr:hover td{background:rgba(255,255,255,.08)}
+.posTop{grid-area:top;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px}
+.posCats{grid-area:cats;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.posMain{grid-area:items;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;position:relative}
+.posMain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(to top,var(--pos-bg,#171c23) 25%,rgba(0,0,0,0));pointer-events:none}
+.posx .item{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
+.posx .item .itop{display:flex;align-items:flex-start;gap:6px;width:100%}
+.posx .item .itop b{flex:1 1 auto;min-width:0}
+.posx .item .qbadge{flex:none;display:flex;align-items:center;gap:2px;background:var(--accent);color:var(--accent-ink,#fff);border-radius:999px;padding:1px 3px;font-weight:800;font-size:12px;line-height:1}
+.posx .item .qbadge b{font-size:13px;padding:0 1px}
+.posx .item .qbtn{width:20px;height:20px;border:0;border-radius:999px;background:rgba(255,255,255,.3);color:inherit;font-weight:800;font-size:13px;line-height:1;padding:0;display:grid;place-items:center}
+.posSide{grid-area:side;display:flex;flex-direction:column;gap:8px;min-height:0}
+.posOrders{grid-area:orders;background:rgba(255,255,255,.07);border-radius:12px;padding:8px;min-height:96px}
+.posTotals{grid-area:tot;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px}
+.posx .posCats .chips{flex-direction:column;overflow:visible;gap:8px;padding:0}
+.posx .posCats .chip{width:100%;text-align:right;background:rgba(255,255,255,.10);color:#fff;border:0;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:800}
+.posx .posCats .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink,#fff)}
+.posx .posTools{margin:0 !important;justify-content:flex-start}
+.posx .linklike{color:#fff;opacity:.9}
+.posHead{display:flex;align-items:center;gap:10px}
+.posHead b{font-size:18px;color:#fff}
+.posSearch{margin-inline-start:auto;max-width:220px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
+.posSearch::placeholder{color:rgba(255,255,255,.7)}
+.posx #items{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-content:start;max-height:none;overflow:auto;min-height:0;padding-bottom:26px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 26px);mask-image:linear-gradient(to top,transparent 0,#000 26px)}
+.posx .item{background:rgba(255,255,255,.95);border:1px solid rgba(0,0,0,.06);min-height:64px;padding:8px 10px;border-radius:10px;gap:4px}
+.posx .item b{font-size:15px;line-height:1.25}
+.posx .item .p{font-size:16px;padding:2px 10px;background:var(--soft)}
+.posx .item.sel{outline:3px solid var(--accent);outline-offset:-1px}
+#t-pos.posx #items .item{min-height:0;padding:9px 11px;gap:5px;border-radius:12px;align-items:stretch}
+#t-pos.posx #items .item .itop b{font-size:15px;line-height:1.2}
+#t-pos.posx #items .item .p{font-size:16px;font-weight:800;padding:2px 11px;margin-top:auto;align-self:flex-start;line-height:1.5}
+#t-pos.posx #items .item .qbadge{font-size:11px;padding:1px 3px}
+#t-pos.posx #items .item .qbtn{width:17px;height:17px;font-size:11px}
+.posPt{display:flex;flex-direction:column;line-height:1.25}
+.posPt span{font-size:11px;opacity:.75}
+.posPt b{font-size:15px}
+.posTypes{display:flex;gap:6px}
+.posType{border:0;border-radius:9px;padding:7px 12px;font-weight:800;font-size:13px;background:rgba(255,255,255,.14);color:#fff}
+.posType[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink,#fff)}
+.posPad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.07);border-radius:12px;padding:8px}
+.posPad button{border:0;border-radius:9px;background:rgba(255,255,255,.92);color:#111;font-weight:800;font-size:17px;padding:11px 0}
+.posPad button[data-v="C"]{background:#f3d9d6;color:#8a1c1c}
+.posPad button[data-v="x"]{background:var(--accent);color:var(--accent-ink,#fff)}
+.posQty{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.posQty b{font-size:20px}
+.posOrdTable{width:100%;border-collapse:collapse;font-size:12.5px;color:#fff}
+.posOrdTable th{opacity:.7;font-weight:700;text-align:right;padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.2)}
+.posOrdTable td{padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.posTotals .tbox{display:flex;flex-direction:column;line-height:1.2;min-width:76px}
+.posTotals .tbox span{font-size:11px;opacity:.75}
+.posTotals .tbox b{font-size:17px}
+.posTotals .btn{background:var(--accent);color:var(--accent-ink,#fff);border:0;margin-inline-start:auto}
+/* كثافة الأصناف في التوزيع الجديد (بتبقى فوق قواعد الشاشة الكبيرة القديمة) */
+#t-pos.posx #items{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));grid-auto-rows:auto;min-height:0;gap:8px}
+@media (max-width: 900px){
+  .posx{grid-template-columns:1fr;grid-template-areas:"top" "cats" "items" "cart" "orders" "tot";height:auto;min-height:0;padding:10px;overflow:visible}
+  .posOrders{max-height:34vh}
+  .posCart{max-height:42vh}
+  .posx #items{max-height:46vh}
+  .pcline,.pcCols{grid-template-columns:1fr 96px 70px 80px 30px}
+  .posx .posCats .chips{flex-direction:row;overflow-x:auto}
+  .posx .posCats .chip{width:auto}
+  .posSide{display:none}
+  .posx #items{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+/* ===== شاشة الكاشير: كروت كبيرة وأقسام واضحة ===== */
+.brand,.pill,.linklike[aria-pressed="true"]{color:var(--accent-text,var(--accent))}
+#t-pos #items{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+#t-pos .item{min-height:92px;padding:12px 14px;border-radius:15px;border-width:2px;gap:8px}
+#t-pos .item b{font-size:18px;line-height:1.3;color:var(--ink)}
+#t-pos .item .p{font-size:19px;font-weight:800;padding:5px 16px;background:var(--soft);border:1px solid rgba(0,0,0,.10);color:var(--accent-text,var(--accent));white-space:nowrap}
+@media (max-width: 520px){
+  #t-pos .item{min-height:86px;padding:10px 12px;gap:6px}
+  #t-pos .item b{font-size:16px}
+  #t-pos .item .p{font-size:16px;padding:3px 10px}
+  #t-pos .item .mini .dec{width:26px;height:26px;font-size:16px}
+  #t-pos .item .q{min-width:26px;height:26px;font-size:13px}
+}
+#t-pos .item:hover{border-color:var(--accent)}
+#t-pos .item:active{transform:scale(.985)}
+#t-pos .item .q{min-width:30px;height:30px;font-size:15px}
+#t-pos .item .mini .dec{width:30px;height:30px;font-size:18px}
+/* الأقسام: المفتوح واضح تمامًا، والباقي مقروء مش باهت */
+#t-pos .chip{padding:12px 20px;font-size:16px;font-weight:800;min-height:48px;border-width:2px;color:var(--ink);background:var(--card);border-color:var(--line);opacity:1}
+#t-pos .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff);box-shadow:0 3px 12px rgba(0,0,0,.22)}
+#t-pos .chip[aria-pressed="true"]::after{content:""}
+/* شريط التبويبات السفلي: المفتوح بلون صريح والباقي مقروء */
+nav button{color:var(--ink);opacity:1}
+nav button .ic{filter:none;opacity:.8}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink,#fff)}
+nav button[aria-selected="true"] .ic{opacity:1;filter:none}
+@media (min-width: 900px){
+  /* شاشة المحل: البرنامج ياخد عرض الشاشة، والناف بار يبقى شريط كامل تحت */
+  body{max-width:1600px !important;margin:0 auto !important;padding-inline:20px}
+  nav{left:0 !important;right:0 !important;transform:none !important;width:auto !important;border-radius:14px 14px 0 0;padding-inline:16px}
+  nav button{font-size:13px}
+}
+@media (min-width: 1200px){
+  #t-pos.posx #items{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+@media (min-width: 1200px){
+  #t-pos #items{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  #t-pos .item{min-height:118px}
+  #t-pos .item b{font-size:22px}
+  #t-pos .item .p{font-size:24px}
+}
+</style>
+<style>
 /* تحديد النص واللمس: عناصر الواجهة التفاعلية ما بتتحددش بالضغط، والبيانات (أرقام الفواتير والتقارير) تفضل قابلة للتحديد والنسخ */
 nav,header,button,[role="tab"],[role="button"],[data-act],label,summary,.chip,.btn,.homecard,.ic{ -webkit-user-select:none; -ms-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent }
 button,[role="tab"],[role="button"],[data-act],.chip,.btn,.homecard{ -webkit-touch-callout:none }
@@ -212,14 +353,14 @@ button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="b
 
 <main id="main">
   <div id="blocked" class="note" hidden>
-    <p>مفيش بيانات محمّلة على الجهاز. افتح الصفحة تاني، ولو المشكلة فضلت امسح بيانات الموقع من إعدادات المتصفح وأعد التحميل.</p>
+    <p>لا توجد بيانات محمّلة على هذا الجهاز. أعد تحميل الصفحة، وإذا استمرت المشكلة فامسح بيانات الموقع من إعدادات المتصفح ثم أعد التحميل.</p>
     <p><button class="btn primary" id="loginBtn" type="button">دخول بحساب جوجل</button></p>
     <p class="muted small" id="loginMsg"></p>
   </div>
 
   <div id="codeGate" class="card" hidden>
-    <h3 style="margin-bottom:8px">دخول المطعم</h3>
-    <p class="muted small" style="margin:0 0 10px">اكتب اسم المستخدم وكود المطعم اللي جالك من صاحب البرنامج عشان تفتح بيانات مطعمك.</p>
+    <h3 style="margin-bottom:8px">الدخول إلى المطعم</h3>
+    <p class="muted small" style="margin:0 0 10px">أدخل اسم المستخدم وكود المطعم الذي حصلت عليه من مالك البرنامج لفتح بيانات المطعم.</p>
     <form class="form" id="codeForm">
       <div class="full"><label for="userInput">اسم المستخدم</label><input id="userInput" maxlength="20" autocapitalize="none" autocomplete="username" spellcheck="false" required placeholder="مثال: elamir"></div>
       <div class="full"><label for="codeInput">كود المطعم — 6 حروف أو أرقام إنجليزي (كبير أو صغير مش فارق)</label><input id="codeInput" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" required placeholder="مثال: R7K2Q9" dir="ltr" style="text-transform:uppercase;letter-spacing:2px;text-align:center;font-weight:700"></div>
@@ -229,7 +370,7 @@ button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="b
   </div>
 
   <div id="userGate" class="card" hidden>
-    <h3 style="margin-bottom:8px">مين اللي شغال؟</h3>
+    <h3 style="margin-bottom:8px">تسجيل الدخول</h3>
     <form class="form" id="userLoginForm">
       <div class="full"><label for="lgUser">المستخدم</label><select id="lgUser"></select></div>
       <div class="full"><label for="lgPin">الرقم السري</label><input id="lgPin" type="password" inputmode="numeric" autocomplete="off" required></div>
@@ -245,13 +386,22 @@ button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="b
   <section class="tab" id="t-users" hidden><div id="usersBox"></div></section>
 
   <section class="tab" id="t-print" hidden><div id="printBox"></div></section>
-  <section class="tab" id="t-pos" hidden>
-    <div class="chips" id="cats" role="group" aria-label="أقسام المنيو"></div>
-    <div class="row" style="margin:10px 0">
-      <button class="linklike" data-act="editmenu" id="editBtn" aria-pressed="false">⚙ تعديل المنيو</button>
-      <button class="btn sm primary" data-act="newitem" id="newItemBtn" hidden>+ صنف جديد</button>
+  <section class="tab posx" id="t-pos" hidden>
+    <div class="posTop" id="posTop"></div>
+    <div class="posCats">
+      <div class="chips" id="cats" role="group" aria-label="أقسام المنيو"></div>
     </div>
-    <div class="grid" id="items"></div>
+    <div class="posMain">
+      <div class="posHead">
+        <b id="posCatTitle"></b>
+        <input id="posQ" class="posSearch" type="search" placeholder="بحث عن صنف…" autocomplete="off">
+      </div>
+      <div class="grid" id="items"></div>
+    </div>
+    <div class="posCart" id="posCart"></div>
+    <div class="posTotals" id="posTotals"></div>
+    <div class="posOrders" id="posOrders"></div>
+    <aside class="posSide" id="posSide"></aside>
   </section>
 
   <section class="tab" id="t-shift" hidden><div id="shiftBox"></div></section>
@@ -1704,7 +1854,7 @@ function syncPendingCount() { return Object.keys(syncState().pending || {}).leng
 /* الجهاز اللي مش داخل بحساب صاحب المطعم مش بيقدر يرفع للسحابة،
    فبنقول الحقيقة بدل ما الحالة تفضل «جاري المزامنة» على طول */
 function syncCanWrite() { return !!FB_GOOGLE; }
-function syncDeviceLine(n) { return 'شغال على الجهاز ده' + (n ? (' · ' + n0(n) + ' تعديل محفوظ هنا') : ''); }
+function syncDeviceLine(n) { const u = (S.me && S.me.name) || (typeof meName === 'function' ? (meName() || '') : ''); return 'المستخدم الحالي' + (u ? (': ' + u) : '') + (n ? (' · ' + n0(n) + ' تعديل بانتظار المزامنة') : ''); }
 function syncStatus() {
   const n = syncPendingCount();
   if (!REST_CODE) { setSync('جاهز للدخول'); return; }
@@ -2203,13 +2353,14 @@ async function loadAreas() { /* رسوم التوصيل بتتكتب بإيد ا
 /* ---------- render ---------- */
 function render() {
   applyNavPerms();
-  $('#today').textContent = dayLabel(bizDay()) + (S.me ? ' · ' + S.me.name : '');
+  $('#today').textContent = dayLabel(bizDay());
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab || (b.dataset.tab === 'more' && ['more', 'exp', 'stock', 'work'].includes(S.tab)))));
   document.querySelectorAll('.tab').forEach(t => t.hidden = t.id !== 't-' + S.tab);
   renderPOS(); renderRep(); renderShift(); renderOpen(); renderPl(); renderSup(); renderCount(); renderExp(); renderStock(); renderWork(); renderCartBar(); renderHome(); renderRiders(); renderMore(); renderCust(); renderUsers(); renderPrint(); applyRest();
   const mb = $('#moreBox'); if (S.tab === 'more' && mb && !mb.querySelector('#diag')) mb.insertAdjacentHTML('beforeend', `<div class="note" id="diag" style="background:var(--soft);color:var(--muted);margin-top:10px">${esc(diagText())}</div>`);
   const nb = $('#openNb'); if (nb) { const n = dueOrders(allLive()).length; nb.textContent = n ? n0(n) : ''; nb.hidden = !n; }
   const ac = $('#appCredit'); if (ac) ac.hidden = S.tab !== 'home';
+  if (!syncCanWrite()) { const sy = $('#sync'); if (sy) sy.textContent = syncDeviceLine(syncPendingCount()); }
 }
 
 function cats() { return [...new Set(S.menu.map(i => i.cat))]; }
@@ -2218,13 +2369,69 @@ function renderPOS() {
   const cs = cats(); if (!cs.includes(S.cat)) S.cat = cs[0] || '';
   const seedEl = $('#seedBox'); if (seedEl) seedEl.hidden = true;
   $('#cats').innerHTML = cs.map(c => `<button class="chip" data-act="cat" data-v="${esc(c)}" aria-pressed="${c === S.cat}">${esc(c)}</button>`).join('');
-  $('#editBtn').setAttribute('aria-pressed', String(S.edit)); $('#editBtn').textContent = S.edit ? 'انتهى التعديل' : 'تعديل المنيو';
-  $('#newItemBtn').hidden = !S.edit;
-  const items = S.menu.filter(i => i.cat === S.cat && (S.edit || !i.off));
+  const q = String(POS_Q || '').trim();
+  const items = S.menu.filter(i => i.cat === S.cat && !i.off && (!q || String(i.name).indexOf(q) >= 0));
+  const catTitle = $('#posCatTitle');
+  if (catTitle) catTitle.textContent = S.cat ? (S.cat + ' · ' + n0(items.length) + ' صنف') : '';
   $('#items').innerHTML = items.map(i => {
-    const q = S.cart[i.id] ? S.cart[i.id].q : 0;
-    return `<div class="item${i.off ? ' off' : ''}" role="button" tabindex="0" data-act="${S.edit ? 'edititem' : 'add'}" data-id="${esc(i.id)}"><b>${esc(i.name)}</b><span class="itemfoot"><span class="p num">${money(i.price)}</span>${q && !S.edit ? `<span class="mini"><b class="qn num">${n0(q)}</b><button class="dec" data-act="quickdec" data-id="${esc(i.id)}" aria-label="نقص واحد">−</button></span>` : ''}</span></div>`;
+    const q2 = S.cart[i.id] ? S.cart[i.id].q : 0;
+    return `<div class="item${i.off ? ' off' : ''}${POS_SEL === i.id ? ' sel' : ''}" role="button" tabindex="0" data-act="add" data-id="${esc(i.id)}"><div class="itop"><b>${esc(i.name)}</b>${q2 ? `<span class="qbadge"><button type="button" class="qbtn" data-act="quickdec" data-id="${esc(i.id)}" aria-label="نقص واحد">−</button><b class="num">×${n0(q2)}</b><button type="button" class="qbtn" data-act="inc" data-id="${esc(i.id)}" aria-label="زيادة واحد">+</button></span>` : ''}</div><span class="itemfoot"><span class="p num">${money(i.price)}</span></span></div>`;
   }).join('');
+  renderPosChrome(items);
+}
+let POS_Q = '', POS_SEL = null, POS_QTY = '';
+function posNextNo() {
+  try { return dayOrders(bizDay()).reduce((m, o) => Math.max(m, +o.no || 0), 0) + 1; } catch (e) { return 1; }
+}
+function posOrdersHTML() {
+  const TYP = { takeaway: 'تيك أواي', delivery: 'دليفري', dine: 'صالة' };
+  const rows = dayOrders(bizDay()).slice().sort((a, b) => String(b.t).localeCompare(String(a.t)));
+  return '<div class="pcHead"><b>الطلبات المفتوحة</b><span>' + n0(rows.length) + ' طلب النهاردة</span></div>' +
+    '<table class="posOrdersBig"><thead><tr><th>#</th><th>الوقت</th><th>القيمة</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>' +
+    (rows.length ? rows.map(o => '<tr data-act="editopen" data-d="' + esc(bizDay()) + '" data-no="' + o.no + '"><td class="num">' + n0(o.no) + '</td><td class="num">' + esc(timeLabel(o.t)) + '</td><td class="num">' + esc(money(o.total)) + '</td><td>' + esc(TYP[o.type] || o.type || '') + '</td><td>' + (o.x ? 'ملغي' : (isPaid(o) ? 'محصل' : 'مستحق')) + '</td></tr>').join('')
+      : '<tr><td colspan="5" style="opacity:.7">لا يوجد طلبات النهاردة</td></tr>') +
+    '</tbody></table>';
+}
+function renderPosChrome(items) {
+  const top = $('#posTop');
+  const cust = S.cust || {};
+  const openN = dayOrders(bizDay()).filter(o => !o.x).length;
+  const TYPES = [['takeaway', 'تيك أواي'], ['delivery', 'دليفري'], ['dine', 'صالة']];
+  if (top) top.innerHTML =
+    '<div class="posPt"><span>طلب رقم</span><b class="num">' + n0(posNextNo()) + '</b></div>' +
+    '<div class="posPt"><span>التاريخ</span><b>' + esc(dateLabel(bizDay())) + '</b></div>' +
+    '<div class="posPt"><span>العميل</span><b>' + esc(cust.n || 'بدون اسم') + '</b></div>' +
+    '<div class="posPt"><span>تليفون</span><b class="num">' + esc(cust.p || '—') + '</b></div>' +
+    '<div class="posTypes">' + TYPES.map(t => '<button class="posType" type="button" data-act="otype" data-v="' + t[0] + '" aria-pressed="' + (S.type === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
+    '<div class="posPt" style="margin-inline-start:auto"><span>المطعم</span><b>' + esc(restName() || '') + '</b></div>';
+  const side = $('#posSide');
+  if (side) side.innerHTML =
+    '<div class="posQty"><span>الكمية</span><b class="num">' + (POS_QTY || '0') + '</b></div>' +
+    '<div class="posPad">' + ['7','8','9','4','5','6','1','2','3','C','0','x'].map(k =>
+      '<button type="button" data-act="padkey" data-v="' + k + '">' + (k === 'x' ? '×' : k) + '</button>').join('') + '</div>';
+  const ord = $('#posOrders');
+  if (ord) ord.innerHTML = posOrdersHTML();
+  const cart = $('#posCart');
+  if (cart) {
+    const lines = Object.entries(S.cart);
+    const tt = cartTotals();
+    cart.innerHTML = '<div class="pcHead"><b>الطلب الحالي</b></div>' +
+      (lines.length ? '<div class="pcCols"><span>الصنف</span><span style="text-align:center">الكمية</span><span style="text-align:center">السعر</span><span style="text-align:center">الإجمالي</span><span></span></div><div class="pcList">' +
+        lines.map(([id, l]) => '<div class="pcline"><span class="cn">' + esc(l.n) + '</span>' +
+          '<span class="cq"><button type="button" data-act="dec" data-id="' + esc(id) + '" aria-label="نقص">−</button><b class="num">' + n0(l.q) + '</b><button type="button" data-act="inc" data-id="' + esc(id) + '" aria-label="زيادة">+</button></span>' +
+          '<span class="cp num">' + money(l.p) + '</span>' +
+          '<span class="ct num">' + money(l.q * l.p) + '</span>' +
+          '<button type="button" class="cx" data-act="rmline" data-id="' + esc(id) + '" aria-label="مسح السطر">✕</button></div>').join('') + '</div>'
+        : '<div class="pcEmpty">مفيش أصناف في الطلب — دوس على أي صنف فوق وهيظهر هنا سطر سطر.</div>') +
+      '';
+  }
+  const tot = $('#posTotals');
+  if (tot) {
+    const t = cartTotals();
+    tot.innerHTML =
+      '<div class="tbox"><span>المجموع</span><b class="num">' + esc(money(t.total)) + '</b></div>' +
+      '<div class="tbox"><span>الكمية المكتوبة</span><b class="num">' + (POS_QTY || '—') + '</b></div>';
+  }
 }
 function payLaterNow() { return S.payLater === null || S.payLater === undefined ? (S.type === 'delivery' || S.type === 'dine') : !!S.payLater; }
 function cartTotals() { const l = Object.values(S.cart); return {count: sum(l, x => x.q), total: sum(l, x => x.q * x.p)}; }
@@ -2512,7 +2719,7 @@ function renderHome() {
   const q = S.invQ.trim();
   const hit = q ? findOrder(q) : null;
   $('#homeBox').innerHTML = `
-    ${(S.ready && !S.menu.length) ? `<div class="note" style="margin-bottom:10px">المنيو لسه فاضي. ${can('menu') ? 'ضيف الأصناف من <b>لوحة التحكم</b> (في «المزيد») أو من <b>تعديل المنيو</b> في الكاشير.' : 'اطلب من المدير يضيف الأصناف.'}</div>` : ''}
+    ${(S.ready && !S.menu.length) ? `<div class="note" style="margin-bottom:10px">المنيو لسه فاضي. ${can('menu') ? 'ضيف الأصناف من <b>لوحة التحكم</b> (في «المزيد»).' : 'اطلب من المدير يضيف الأصناف.'}</div>` : ''}
     <div class="card" style="margin-bottom:10px"><div class="muted small">مبيعات اليوم المحصلة</div><div class="num" style="font:400 30px/1.2 var(--display)">${money(total)}</div><div class="muted small">${n0(paid.length)} فاتورة محصلة · ${esc(dayLabel(bizDay()))}</div></div>
     <div class="card" style="margin-bottom:10px${dueTot ? ';border-color:var(--warn)' : ''}"><div class="row"><div class="grow"><div class="muted small">مستحق غير محصل</div><div class="num warn" style="font:400 26px/1.2 var(--display)">${money(dueTot)}</div><div class="muted small">${n0(due.length)} فاتورة لسه ما اتحصلتش</div></div>${due.length ? `<button class="btn sm primary" data-act="gotab" data-v="open">تحصيل وإنهاء</button>` : ''}</div></div>
     <div class="card" style="margin-bottom:10px"><h3 style="margin-bottom:6px">بحث عن فاتورة</h3>
@@ -3723,6 +3930,7 @@ document.addEventListener('change', e => { if (e.target && e.target.id === 'prMo
 document.addEventListener('input', e => {
   const t = e.target;
   if (t && t.closest && t.closest('#restForm')) restDraftSave(t);
+  if (t && t.id === 'posQ') { POS_Q = t.value || ''; renderPOS(); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -3730,6 +3938,8 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', async e => {
   if (e.target.closest('#logoutBtn')) { doLogout(); return; }
+  const posItem = e.target.closest && e.target.closest('#items .item');
+  if (posItem && posItem.dataset.id) { POS_SEL = posItem.dataset.id; POS_QTY = ''; renderPosChrome(); }
   const nav = e.target.closest('nav button'); if (nav) { if (!tabAllowed(nav.dataset.tab)) { toast('مش عندك صلاحية للقسم ده'); return; } S.tab = nav.dataset.tab; render(); window.scrollTo(0, 0); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const id = b.dataset.id, v = b.dataset.v, act = b.dataset.act;
@@ -3858,15 +4068,26 @@ document.addEventListener('click', async e => {
     case 'addrider': openSheet(`<div class="row"><h3 class="grow">طيار جديد</h3><button class="btn sm" data-act="close">إغلاق</button></div><div><label for="rName">اسم الطيار</label><input id="rName" type="text" maxlength="30"></div><button class="btn primary" data-act="ridersave" style="margin-top:10px;width:100%">إضافة</button>`); break;
     case 'ridersave': { const n = ($('#rName') || {}).value || ''; if (n.trim()) { const r = {id: uid(), name: n.trim()}; S.riders.push(r); if (db) save(() => db.doc('riders/' + r.id).set({name: r.name})); } closeSheet(); render(); break; }
     case 'cat': S.cat = v; render(); break;
-    case 'editmenu': S.edit = !S.edit; render(); break;
-    case 'newitem': itemSheet(''); break;
-    case 'edititem': itemSheet(id); break;
+    case 'rmline': { delete S.cart[id]; render(); toast('اتشال من الطلب'); break; }
     case 'add': { const i = S.menu.find(x => x.id === id); if (!i) break; const c = S.cart[id] || {n: i.name, p: i.price, q: 0}; c.q++; S.cart[id] = c; render(); break; }
     case 'cart': openCart(); break;
     case 'quickdec': { const c = S.cart[id]; if (c) { c.q--; if (c.q <= 0) delete S.cart[id]; } render(); break; }
     case 'inc': S.cart[id].q++; render(); openCart(); break;
     case 'dec': S.cart[id].q--; if (S.cart[id].q <= 0) delete S.cart[id]; render(); openCart(); break;
     case 'otype': S.type = v; S.payLater = null; S.note = ($('#oNote') || {}).value || ''; openCart(); break;
+    case 'padkey': {
+      if (v === 'C') POS_QTY = '';
+      else if (v === 'x') {
+        const n = parseInt(POS_QTY, 10);
+        if (!POS_SEL || !S.cart[POS_SEL]) { toast('اختار صنف الأول'); }
+        else if (!n || n < 1) { toast('اكتب كمية أكبر من صفر'); }
+        else { S.cart[POS_SEL].q = n; toast('الكمية بقت ' + n0(n)); }
+        POS_QTY = '';
+      } else if (POS_QTY.length < 3) POS_QTY += v;
+      renderPosChrome();
+      if (v === 'x' && POS_SEL && S.cart[POS_SEL]) render();
+      return;
+    }
     case 'opay': S.payM = v; S.note = ($('#oNote') || {}).value || ''; openCart(); break;
     case 'clearcart': S.cart = {}; closeSheet(); render(); break;
     case 'saveorder': saveOrder(); break;
@@ -3891,7 +4112,6 @@ document.addEventListener('click', async e => {
     case 'cancel': { const no = +b.dataset.no; if (arm('x' + no)) cancelOrder(no); break; }
     case 'delexp': if (arm('e' + id)) delExpense(id); break;
     case 'delmove': if (arm('p' + id)) delMove(id); break;
-    case 'delitem': if (armed === 'i' + id) { armed = null; delItem(id); } else { armed = 'i' + id; itemSheet(id); } break;
     case 'stin': adjustSheet(id, 1); break;
     case 'stout': adjustSheet(id, -1); break;
     case 'delstock': if (armed === 's' + id) { armed = null; closeSheet(); save(() => db.doc('stock/' + id).delete()); } else { armed = 's' + id; adjustSheet(id, 1); } break;
@@ -4324,8 +4544,28 @@ function applyRestColor(hex) {
   const [r, g, b] = rgb;
   const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   root.style.setProperty('--accent', '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join(''));
-  root.style.setProperty('--accent-ink', lum > 0.62 ? '#14161a' : '#ffffff');
+  /* لون النص على اللون: نختار الأوضح من الأبيض والغامق حسب التباين الفعلي */
+  const _rel = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const _L = (a, b2, c2) => 0.2126 * _rel(a) + 0.7152 * _rel(b2) + 0.0722 * _rel(c2);
+  const _Lacc = _L(r, g, b);
+  const _cw = 1.05 / (_Lacc + 0.05);
+  const _cd = (_Lacc + 0.05) / (_L(20, 22, 26) + 0.05);
+  root.style.setProperty('--accent-ink', _cd > _cw ? '#14161a' : '#ffffff');
+  /* لو اللون فاتح، النص بيه على الأبيض بيبقى باهت: بنغمّقه للنص بس */
+  const rel = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const Lc = (r1, g1, b1) => 0.2126 * rel(r1) + 0.7152 * rel(g1) + 0.0722 * rel(b1);
+  let tr = r, tg = g, tb = b;
+  for (let k = 0; k < 24; k++) {
+    const L = Lc(tr, tg, tb);
+    if ((1.05) / (L + 0.05) >= 7) break;
+    tr = Math.round(tr * 0.86); tg = Math.round(tg * 0.86); tb = Math.round(tb * 0.86);
+  }
+  root.style.setProperty('--accent-text', '#' + [tr, tg, tb].map(x => x.toString(16).padStart(2, '0')).join(''));
+  /* خلفية شاشة الكاشير: نسخة غامقة من نفس لون المطعم */
+  const dk = [r, g, b].map(v => Math.max(8, Math.round(v * 0.30)));
+  root.style.setProperty('--pos-bg', '#' + dk.map(x => x.toString(16).padStart(2, '0')).join(''));
   root.style.setProperty('--soft', 'rgba(' + r + ',' + g + ',' + b + ',0.14)');
+  try { const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join('')); } catch (e) {}
   return true;
 }
 function applyRest() {

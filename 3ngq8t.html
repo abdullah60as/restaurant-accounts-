@@ -63,6 +63,9 @@ main{padding-top:14px;display:flex;flex-direction:column;gap:14px}
 .btn.danger.armed{background:var(--bad);color:#fff}
 .btn.sm{padding:5px 10px;font-size:13px;border-radius:9px}
 .btn:disabled{opacity:.5}
+.swrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.sw{width:46px;height:46px;border-radius:13px;border:3px solid transparent;box-shadow:0 0 0 1px #0003 inset;cursor:pointer;padding:0}
+.sw.on{border-color:#111;box-shadow:0 0 0 3px #fff inset,0 0 0 1px #0003}
 .linklike{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:4px;cursor:pointer}
 .linklike[aria-pressed="true"]{color:var(--accent);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -134,7 +137,20 @@ nav button[aria-selected="true"] .ic{filter:none}
 .sheet-card.split .sbody{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-top:12px;overscroll-behavior:contain}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:18px;font-weight:800}
-.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;max-width:90%;text-align:center}
+/* شاشة ترتيب المنيو */
+.ordcat{border:1px solid var(--line);background:var(--card);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.ordhead{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--soft);border-bottom:1px solid var(--line)}
+.ordhead b{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ordhead .cnt{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;white-space:nowrap}
+.orditems{padding:8px 10px 10px 20px}
+.ordit{display:flex;align-items:center;gap:8px;padding:7px 9px;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.ordit .nm{flex:1;min-width:0}
+.ordit .pr{color:var(--muted);font-size:12px;margin-inline-start:6px}
+.ordarrow{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1;flex:none}
+.ordarrow:disabled{opacity:.35}
+.ordtoggle{width:32px;height:32px;padding:0;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:13px;flex:none}
+.ordnone{padding:10px 12px;color:var(--muted);font-size:13px}
+.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;max-width:90%;text-align:center}
 .empty{color:var(--muted);text-align:center;padding:22px 8px}
 .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mnav b{font-size:17px}
@@ -214,6 +230,16 @@ body{padding-bottom:40px}
   .rcard .rbtns{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:8px}
   .rcard .rbtns .btn{flex:1 1 calc(50% - 4px);min-width:0;width:auto;padding:8px 6px;font-size:15px;min-height:40px}
 </style>
+<style>
+/* تحديد النص واللمس: عناصر الواجهة التفاعلية ما بتتحددش بالضغط، والبيانات (أرقام الفواتير والتقارير) تفضل قابلة للتحديد والنسخ */
+nav,header,button,[role="tab"],[role="button"],[data-act],label,summary,.chip,.btn,.homecard,.ic{ -webkit-user-select:none; -ms-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent }
+button,[role="tab"],[role="button"],[data-act],.chip,.btn,.homecard{ -webkit-touch-callout:none }
+input,textarea,select,table,.tbl,.list,.num,#printArea,.rc,.report,pre,code,td,th{-webkit-user-select:text;user-select:text}
+input[data-act],textarea[data-act],select[data-act]{-webkit-user-select:text;user-select:text}
+::selection{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible),.chip:focus:not(:focus-visible),[data-act]:focus:not(:focus-visible){outline:none}
+</style>
 </head>
 <body>
 <header>
@@ -248,7 +274,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const money = n => Number(n || 0).toLocaleString('en-US') + ' ج';
 const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
-const ST = {tab: 'menu', q: '', rq: '', cat: 'all', armed: null};
+const ST = {tab: 'menu', q: '', rq: '', cat: 'all', armed: null, orderCode: '', orderMenu: null, orderBusy: false, orderOpen: {}, orderGate: null, orderUser: null};
 let DB = {}, STATIONS = {}, PRINT = {}, ME = null;
 
 /* ---------- تخزين ---------- */
@@ -320,6 +346,7 @@ function render() {
   document.querySelectorAll('#tabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === ST.tab)));
   const v = $('#view');
   if (ST.tab === 'design') { v.innerHTML = viewDesign(); dsDraw(); rcAuto(); }
+  else if (ST.tab === 'order') { v.innerHTML = viewOrder(); }
   else { ST.tab = 'rests'; v.innerHTML = viewRests(); rcAuto(); }
 }
 
@@ -346,6 +373,126 @@ function viewMenu() {
           <button class="btn sm" type="button" data-act="edititem" data-id="${esc(i.id)}">تعديل</button></div>`;
       }).join('') || '<div class="empty">مفيش أصناف بالبحث ده</div>'}</div>
     </div>`;
+}
+
+function ordTreeP() {
+  const list = (ST.orderMenu || []).slice().sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0));
+  const map = new Map();
+  list.forEach(i => { const k = i.cat || 'بدون قسم'; if (!map.has(k)) map.set(k, []); map.get(k).push(i); });
+  return [...map.entries()].map(([cat, items]) => ({cat, items}));
+}
+function ordCan() {
+  if (RC.user) return true; /* صاحب البرنامج داخل بجوجل = أدمن */
+  const u = ST.orderUser;
+  if (!u) return false;
+  const p = u.perms || [];
+  return p.indexOf('menu') >= 0 || p.indexOf('admin') >= 0;
+}
+async function ordFetchMenu() {
+  ST.orderBusy = true; render();
+  try {
+    const FS = RC.FS, db = RC.db;
+    const snap = await FS.getDocs(FS.collection(db, 'restaurants/' + ST.orderCode + '/menu'));
+    ST.orderMenu = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+  } catch (e) { toast('تعذر تحميل المنيو: ' + ((e && e.message) || '')); ST.orderMenu = []; }
+  ST.orderBusy = false; render();
+}
+async function ordLoad(code) {
+  if (!RC.db) { toast('محتاج نت ودخول بحساب صاحب البرنامج'); return; }
+  ST.orderCode = code; ST.orderMenu = null; ST.orderGate = null; ST.orderUser = null; ST.orderBusy = true;
+  ST.tab = 'order'; render(); window.scrollTo(0, 0);
+  if (RC.user) { ordFetchMenu(); return; }
+  try {
+    const FS = RC.FS, db = RC.db;
+    const snap = await FS.getDocs(FS.collection(db, 'restaurants/' + code + '/users'));
+    ST.orderGate = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+  } catch (e) { toast('تعذر تحميل المستخدمين: ' + ((e && e.message) || '')); ST.orderGate = []; }
+  ST.orderBusy = false; render();
+}
+async function ordSignIn() {
+  const sel = $('#ordPick'), pinEl = $('#ordPin');
+  const id = sel ? sel.value : '';
+  const u = (ST.orderGate || []).find(x => x.id === id);
+  const pin = pinEl ? String(pinEl.value || '').trim() : '';
+  if (!u) { toast('اختار المستخدم الأول'); return; }
+  if (!pin) { toast('اكتب الرقم السري'); return; }
+  let hex = '';
+  try { hex = await rcHash(pin, u.salt || ''); } catch (e) { hex = ''; }
+  if (hex !== String(u.pinHash || '')) { toast('الرقم السري غلط'); return; }
+  const perms = u.perms || [];
+  if (perms.indexOf('menu') < 0 && perms.indexOf('admin') < 0) { toast('مش عندك صلاحية «منيو وأسعار» — الترتيب مقفول عليك'); return; }
+  ST.orderUser = {id: u.id, name: u.name || 'مستخدم', perms: perms};
+  toast('أهلًا ' + (u.name || '') + ' — الترتيب مفتوح');
+  ordFetchMenu();
+}
+async function ordSaveP(tree) {
+  if (!ordCan()) { toast('مش عندك صلاحية «منيو وأسعار» — مفيش حفظ'); return; }
+  const upd = []; let n = 0;
+  tree.forEach(g => g.items.forEach(it => { n += 10; if ((it.ord ?? -1) !== n) upd.push({id: it.id, ord: n}); }));
+  if (!upd.length) return;
+  upd.forEach(u => { const it = (ST.orderMenu || []).find(x => x.id === u.id); if (it) it.ord = u.ord; });
+  ST.orderMenu.sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0));
+  render();
+  try {
+    const FS = RC.FS, db = RC.db;
+    for (const u of upd) await FS.updateDoc(FS.doc(db, 'restaurants/' + ST.orderCode + '/menu/' + u.id), {ord: u.ord});
+    toast('اتحفظ الترتيب — ' + upd.length + ' صنف اتغيّر');
+  } catch (e) { toast('تعذر حفظ الترتيب: ' + ((e && e.message) || '')); }
+}
+function ordMoveP(kind, key, dir) {
+  const t = ordTreeP();
+  if (kind === 'cat') {
+    const i = t.findIndex(g => g.cat === key), j = i + dir;
+    if (i < 0 || j < 0 || j >= t.length) return;
+    const x = t[i]; t[i] = t[j]; t[j] = x;
+  } else {
+    const g = t.find(x => x.items.some(it => it.id === key)); if (!g) return;
+    const i = g.items.findIndex(it => it.id === key), j = i + dir;
+    if (j < 0 || j >= g.items.length) return;
+    const x = g.items[i]; g.items[i] = g.items[j]; g.items[j] = x;
+  }
+  ordSaveP(t);
+}
+function viewOrder() {
+  const code = ST.orderCode;
+  const head = `<div class="row" style="gap:8px;margin-bottom:10px">
+      <button class="btn sm" type="button" data-act="ordback">‹ رجوع</button>
+      <b class="grow" style="text-align:right">ترتيب المنيو · كود ${esc(code)}</b>
+    </div>`;
+  if (!ordCan()) {
+    if (ST.orderBusy) return head + '<div class="card empty">بيحمّل…</div>';
+    if (!ST.orderGate) return head + '<div class="card empty">اضغط رجوع واختار مطعم.</div>';
+    if (!ST.orderGate.length) return head + '<div class="card empty">المطعم ده مفيهوش مستخدمين — اعمل مستخدم من «المستخدمين» الأول.</div>';
+    return head + `<div class="card">
+        <b>مين اللي هيعدّل المنيو؟</b>
+        <p class="muted small" style="margin:6px 0 10px">شاشة الترتيب مربوطة بصلاحية «منيو وأسعار». اختار المستخدم واكتب الرقم السري.</p>
+        <div class="full"><label for="ordPick">المستخدم</label><select id="ordPick">${ST.orderGate.map(u => `<option value="${esc(u.id)}">${esc(u.name || 'مستخدم')} — ${esc((u.perms || []).includes('admin') ? 'مدير' : ((u.perms || []).includes('menu') ? 'منيو وأسعار' : 'من غير منيو'))}</option>`).join('')}</select></div>
+        <div class="full"><label for="ordPin">الرقم السري</label><input id="ordPin" type="password" inputmode="numeric" autocomplete="off"></div>
+        <button class="btn primary full" type="button" data-act="ordsignin">دخول</button>
+      </div>`;
+  }
+  if (ST.orderBusy) return head + '<div class="card empty">بيحمّل المنيو…</div>';
+  if (!ST.orderMenu) return head + '<div class="card empty">اضغط رجوع واختار مطعم.</div>';
+  if (!ST.orderMenu.length) return head + '<div class="card empty">المطعم ده مفيهوش أصناف في السيرفر.</div>';
+  const t = ordTreeP();
+  const open = k => ST.orderOpen[k] !== false;
+  return head + `
+    <div class="card"><b>الأقسام والأصناف</b>${ST.orderUser ? `<span class="pill">باسم ${esc(ST.orderUser.name)}</span>` : ''}
+      <p class="muted small" style="margin:6px 0 0">كل قسم في بلوك لوحده، والأصناف تحته. ▲ بيطلّع و▼ بينزّل، ودوس على القسم نفسه عشان تطويه أو تفتحه. الترتيب بيتحفظ لوحده مع كل حركة.</p></div>
+    ${t.map((g, gi) => `<div class="ordcat">
+      <div class="ordhead">
+        <button class="ordtoggle" type="button" data-act="ordtog" data-v="${esc(g.cat)}" aria-label="طي أو فتح القسم">${open(g.cat) ? '▾' : '▸'}</button>
+        <b class="grow" data-act="ordtog" data-v="${esc(g.cat)}" role="button" tabindex="0">${gi + 1}. ${esc(g.cat)}</b>
+        <span class="cnt">${g.items.length} صنف</span>
+        <button class="ordarrow" type="button" data-act="ordpup" data-v="${esc(g.cat)}" ${gi === 0 ? 'disabled' : ''} aria-label="القسم لفوق">▲</button>
+        <button class="ordarrow" type="button" data-act="ordpdn" data-v="${esc(g.cat)}" ${gi === t.length - 1 ? 'disabled' : ''} aria-label="القسم لتحت">▼</button>
+      </div>
+      ${open(g.cat) ? `<div class="orditems">${g.items.map((it, ii) => `<div class="ordit">
+        <span class="nm"><b>${esc(it.name || '')}</b><span class="pr">${it.price != null ? esc(String(it.price)) + ' ج' : ''}${it.off ? ' · متوقف' : ''}</span></span>
+        <button class="ordarrow" type="button" data-act="ordiup" data-id="${esc(it.id)}" ${ii === 0 ? 'disabled' : ''} aria-label="الصنف لفوق">▲</button>
+        <button class="ordarrow" type="button" data-act="ordidn" data-id="${esc(it.id)}" ${ii === g.items.length - 1 ? 'disabled' : ''} aria-label="الصنف لتحت">▼</button>
+      </div>`).join('')}</div>` : `<div class="ordnone">${g.items.length} صنف مخفيين — دوس على اسم القسم عشان تفتحه</div>`}
+    </div>`).join('')}`;
 }
 
 function viewStations() {
@@ -809,7 +956,7 @@ async function rcIconFile(inputId) {
   if (!el || !el.files || !el.files[0]) return null;
   return await rcMakeIcons(el.files[0]);
 }
-async function rcCreateRestaurant(code, name, user, icons) {
+async function rcCreateRestaurant(code, name, user, icons, color) {
   const at = new Date().toISOString();
   let tomb = false;
   try {
@@ -830,6 +977,7 @@ async function rcCreateRestaurant(code, name, user, icons) {
   let metaErr = '';
   try {
     const rec = {name: name, user: user, _at: Date.now(), _by: 'panel', at: at};
+    if (color && /^#[0-9a-f]{6}$/i.test(color)) rec.color = color;
     if (icons && icons.icon192) { rec.icon192 = icons.icon192; rec.icon512 = icons.icon512 || icons.icon192; }
     await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'), rec, {merge: true});
   } catch (e) { metaErr = (e && (e.code || e.message)) || 'خطأ'; }
@@ -877,6 +1025,39 @@ function rcCacheAdd(code, name, user) {
   list.sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
   rcSaveCache(list);
 }
+/* ---------- لون المطعم ---------- */
+const RC_COLORS = ['#c2551b', '#b02a1f', '#1f7a4a', '#1f4e8c', '#6a3d9a', '#0f7a7a', '#a8791b', '#7a4a1f', '#b03a6a', '#23262b'];
+function rcSwatches(sel) {
+  const cur = String(sel || '').toLowerCase();
+  return '<div class="swrow">' + RC_COLORS.map(c =>
+    '<button type="button" class="sw' + (c === cur ? ' on' : '') + '" data-act="rcswatch" data-v="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>').join('') + '</div>';
+}
+function rcColorSheet(code) {
+  if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
+  const r = (rcCached().list || []).find(x => x.code === code) || {code: code, name: ''};
+  const cur = String(r.color || '');
+  openSheet('<h3>لون ' + esc(r.name || code) + '</h3>' +
+    '<p class="muted small" style="margin:0 0 10px">اللون ده بيظهر في هيدر البرنامج والتبويب المفتوح والأزرار والأسعار على أجهزة المطعم. لو مفيش لون، البرنامج بيفضل برتقالي.</p>' +
+    '<form class="form" id="rcColorForm" data-code="' + esc(code) + '">' +
+      '<div class="full"><label>ألوان جاهزة</label>' + rcSwatches(cur) + '</div>' +
+      '<div class="full"><label for="rcCustom">أو لون مخصص</label><input id="rcCustom" type="color" value="' + (cur || '#c2551b') + '" style="height:52px;padding:4px"></div>' +
+      '<p class="small" id="rcColorMsg" style="margin:0;color:#a11;font-weight:700;min-height:1.2em"></p>' +
+      '<button class="btn primary full" type="submit">حفظ اللون</button>' +
+      '<button class="btn full" type="button" data-act="close">إلغاء</button>' +
+    '</form>');
+}
+async function rcSaveColor(code, hex) {
+  const c = String(hex || '').trim();
+  if (!/^#[0-9a-f]{6}$/i.test(c)) return {ok: false, err: 'اللون لازم يكون زي #c2551b'};
+  try {
+    await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'), {color: c, _at: Date.now(), _by: 'panel'}, {merge: true});
+    const l = rcCached().list || [];
+    const it = l.find(x => x.code === code);
+    if (it) it.color = c;
+    rcSaveCache(l);
+    return {ok: true};
+  } catch (e) { return {ok: false, err: (e && (e.code || e.message)) || 'خطأ'}; }
+}
 function rcAddSheet() {
   if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
   openSheet(`<h3>مطعم جديد في القايمة</h3>
@@ -886,6 +1067,7 @@ function rcAddSheet() {
       <div class="full"><label for="raUser">اسم المستخدم</label><input id="raUser" maxlength="30" dir="ltr" placeholder="refaay" required></div>
       <div class="full"><label for="raCode">كود المطعم — 6 حروف أو أرقام إنجليزي (كبير أو صغير مش فارق)</label><input id="raCode" maxlength="6" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="R7K2Q9" required style="text-transform:uppercase;letter-spacing:2px;text-align:center;font-weight:700"></div>
       <div class="full"><label for="raIcon">أيقونة المطعم (اختياري — بتظهر على التليفون وفي التطبيق المثبت)</label><input id="raIcon" type="file" accept="image/*"><div id="raIconPrev" class="muted small" style="margin-top:6px">مفيش صورة مختارة</div></div>
+      <div class="full"><label>لون المطعم</label>' + rcSwatches('') + '<input id="raColor" type="color" value="#c2551b" style="height:46px;padding:4px;margin-top:8px"></div>
       <p class="small" id="raMsg" style="margin:0;color:#a11;font-weight:700;min-height:1.2em"></p>
       <button class="btn primary full" type="submit">سجّل المطعم</button>
       <button class="btn full" type="button" data-act="close">إلغاء</button>
@@ -1212,6 +1394,8 @@ function viewRests() {
         <button class="btn sm" type="button" data-act="rccopy" data-v="${esc(r.code)}">نسخ</button>
         <button class="btn sm" type="button" data-act="rcsetup" data-v="${esc(r.code)}">تشغيل على جهاز</button>
         <button class="btn sm" type="button" data-act="rcicon" data-v="${esc(r.code)}">الأيقونة</button>
+        <button class="btn sm" type="button" data-act="rccolor" data-v="${esc(r.code)}">اللون</button>
+        <button class="btn sm" type="button" data-act="rcorder" data-v="${esc(r.code)}">ترتيب المنيو</button>
         <button class="btn sm" type="button" data-act="rcusers" data-v="${esc(r.code)}">المستخدمين</button>
         <button class="btn sm primary" type="button" data-act="rcchange" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>تغيير</button>
         <button class="btn sm ${r.suspended ? '' : 'danger'}" type="button" data-act="rcsusp" data-v="${esc(r.code)}" data-on="${r.suspended ? '0' : '1'}"${signed ? '' : ' disabled'}>${r.suspended ? 'تشغيل' : 'إيقاف'}</button>
@@ -1391,10 +1575,25 @@ document.addEventListener('click', async e => {
   if (act === 'rcchange') { if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; } rcChangeSheet(v); return; }
   if (act === 'rcadd') { rcAddSheet(); return; }
   if (act === 'rcicon') { rcIconSheet(v); return; }
+  if (act === 'rccolor') { rcColorSheet(v); return; }
+  if (act === 'rcswatch') {
+    const inp = document.getElementById('rcCustom');
+    if (inp) inp.value = String(v || '');
+    document.querySelectorAll('#sheetCard .sw').forEach(b => b.classList.toggle('on', b.dataset.v === String(v || '')));
+    return;
+  }
   if (act === 'rcdelete') { rcDeleteSheet(v); return; }
   if (act === 'rcperm') { rcPermSheet(); return; }
   if (act === 'rcbase') { rcBaseSheet(); return; }
   if (act === 'rcusers') { rcUsersSheet(v); return; }
+  if (act === 'rcorder') { ordLoad(v); return; }
+  if (act === 'ordback') { ST.tab = 'rests'; ST.orderMenu = null; ST.orderCode = ''; render(); window.scrollTo(0, 0); return; }
+  if (act === 'ordpup') { ordMoveP('cat', v, -1); return; }
+  if (act === 'ordpdn') { ordMoveP('cat', v, +1); return; }
+  if (act === 'ordsignin') { ordSignIn(); return; }
+  if (act === 'ordtog') { ST.orderOpen[v] = (ST.orderOpen[v] === false); render(); return; }
+  if (act === 'ordiup') { ordMoveP('item', id, -1); return; }
+  if (act === 'ordidn') { ordMoveP('item', id, +1); return; }
   if (act === 'rupin') { ruPinSheet(b.dataset.code, b.dataset.id, b.dataset.name); return; }
   if (act === 'ruadd') { ruUserSheet(b.dataset.code, '', b.dataset.preset || ''); return; }
   if (act === 'ruedit') { ruUserSheet(b.dataset.code, b.dataset.id, ''); return; }
@@ -1579,6 +1778,20 @@ document.addEventListener('submit', e => {
     }).catch(err => { say('تعذر الحفظ: ' + ((err && err.message) || 'خطأ')); if (btn) btn.disabled = false; });
     return;
   }
+  if (f.id === 'rcColorForm') {
+    e.preventDefault();
+    const code = String(f.dataset.code || '');
+    const hex = String(($('#rcCustom') || {}).value || '').trim();
+    const say = t => { const el = $('#rcColorMsg'); if (el) el.textContent = t; };
+    const btn = f.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    say('بيحفظ…');
+    rcSaveColor(code, hex).then(r => {
+      if (!r.ok) { say('تعذر الحفظ: ' + r.err); if (btn) btn.disabled = false; return; }
+      closeSheet(); toast('اتحفظ لون المطعم'); render();
+    });
+    return;
+  }
   if (f.id === 'rcAddForm') {
     e.preventDefault();
     const say = t => { const el = $('#raMsg'); if (el) el.textContent = t; };
@@ -1592,7 +1805,8 @@ document.addEventListener('submit', e => {
     if (btn) btn.disabled = true;
     say('بيسجّل…');
     rcIconFile('raIcon').then(function (icons) {
-    rcCreateRestaurant(code, name, user, icons).then(r => {
+    const color = String(($('#raColor') || {}).value || '').trim();
+    rcCreateRestaurant(code, name, user, icons, color).then(r => {
       if (!r.ok) {
         say('تعذر التسجيل: ' + r.err + ' — البيانات اللي كتبتها زي ما هي، جرب تاني أو ابعتلي الرسالة دي.');
         if (btn) btn.disabled = false;
