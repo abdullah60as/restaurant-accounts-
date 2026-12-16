@@ -142,7 +142,7 @@ nav button{border:0;background:none;padding:6px 2px;font-weight:700;font-size:12
 nav button .ic{font-size:19px;line-height:1;filter:grayscale(1) opacity(.55)}
 nav button[aria-selected="true"]{color:var(--accent);background:var(--soft)}
 nav button[aria-selected="true"] .ic{filter:none}
-.cartbar{position:fixed;inset:auto 0 calc(66px + env(safe-area-inset-bottom,0px)) 0;z-index:6;padding:0 max(14px,env(safe-area-inset-left,0px)) 0 max(14px,env(safe-area-inset-right,0px))}
+.cartbar{position:fixed;inset:auto 0 calc(84px + env(safe-area-inset-bottom,0px)) 0;z-index:6;padding:0 max(14px,env(safe-area-inset-left,0px)) 0 max(14px,env(safe-area-inset-right,0px))}
 .cartbar button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);padding:12px 16px;font-weight:800;box-shadow:0 6px 24px #0004}
 .sheet{position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
@@ -202,8 +202,8 @@ nav button{position:relative}
 /* ===== شاشة الكاشير: توزيع زي برامج الكاشير ===== */
 .posx{background:var(--pos-bg,#171c23);border-radius:18px;padding:12px;display:grid;gap:10px;
   grid-template-columns:158px 1fr 310px 140px;
-  grid-template-areas:"top top top top" "cats items items side" "cats cart orders side" "cats tot tot side";
-  grid-template-rows:auto auto minmax(0,1fr) auto;color:var(--ink);height:calc(100vh - 236px);min-height:470px;overflow:hidden}
+  grid-template-areas:"top top top" "cats items items" "pad cart orders" "pad tot tot";
+  grid-template-rows:max-content max-content minmax(0,1fr) max-content!important;color:var(--ink);height:calc(100vh - 236px);min-height:470px;overflow:hidden}
 .posCart{grid-area:cart;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;max-height:230px}
 .pcHead{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
 .pcHead b{font-size:15px}
@@ -351,7 +351,7 @@ button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="b
 body{background:var(--app-bg)!important;max-width:2400px!important;padding-inline:max(14px,env(safe-area-inset-left,0px))}
 header{border-bottom:3px solid var(--accent)}
 .posx{background:var(--pos-bg,#eef1f5)!important;color:var(--ink)!important;border:1px solid var(--app-line);
-  grid-template-columns:clamp(140px,8vw,200px) minmax(0,1fr) minmax(0,1fr) clamp(110px,6vw,170px)!important;
+  grid-template-columns:clamp(150px,9vw,230px) minmax(0,1fr) minmax(0,1fr)!important;
   gap:clamp(8px,0.7vw,14px)!important}
 .posTop{background:#fff!important;border:1px solid var(--app-line);border-radius:14px}
 .posPt span{color:var(--muted)!important;opacity:1!important;font-size:clamp(11px,0.8vw,13px)}
@@ -448,6 +448,39 @@ body.has-cartbar main{padding-bottom:76px}
   .pcline .cp{grid-area:cp;text-align:start;color:var(--muted)}
   .pcline .ct{grid-area:ct}
   .pcline .cx{grid-area:cx;align-self:center}
+}
+
+/* ===== توزيع الكاشير: المنيو أكبر جزء، الكيباد تحت يمين، الطلب الحالي والطلبات المفتوحة بالنص ===== */
+.posSide{gap:6px!important}
+.posPad{padding:6px!important;gap:5px!important}
+.posPad button{padding:clamp(5px,0.75vh,13px) 0!important;font-size:clamp(14px,0.95vw,19px)!important}
+.posQty{padding:5px 8px!important;font-size:13px!important}
+.posQty b{font-size:17px!important}
+body.pos-tab{padding-bottom:0!important}
+.posx{grid-template-rows:max-content minmax(0,1fr) max-content max-content!important}
+.posCart,.posOrders{height:clamp(150px,20vh,240px)!important;max-height:none!important}
+.posCart .pcList,.posOrders{overflow:auto}
+#t-pos.posx #items{padding-bottom:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.posMain::after{display:none!important}
+.posCats{grid-area:cats!important;min-height:0;overflow:auto}
+.posSide{grid-area:pad!important;min-height:0;overflow:auto;align-self:end;justify-content:flex-end}
+.posMain{grid-area:items!important;min-height:0}
+.posCart{grid-area:cart!important}
+.posOrders{grid-area:orders!important}
+.posTotals{grid-area:tot!important}
+/* أزرار الأصناف أصغر، ومفيش تكبير عند الاختيار */
+.item:active,.item.sel{transform:none!important}
+#t-pos.posx #items .item{padding:8px 10px!important;min-height:0!important}
+#t-pos.posx #items .item .itop b{font-size:clamp(14px,0.95vw,19px)!important}
+#t-pos.posx #items .item .p{font-size:clamp(13px,0.9vw,17px)!important;padding:2px 9px!important}
+#t-pos.posx #items .item.sel{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent) inset!important;background:#fff!important}
+#t-pos.posx #items{grid-template-columns:repeat(auto-fill,minmax(clamp(150px,10vw,205px),1fr))!important}
+/* زرار الحفظ: صغير وفي النص، مش شريط عريض */
+.cartbar{background:transparent!important;display:flex!important;justify-content:center!important;pointer-events:none}
+.cartbar button{pointer-events:auto;width:auto!important;min-width:190px;max-width:320px;justify-content:center!important;gap:10px;border-radius:999px!important;padding:10px 26px!important;font-size:16px;box-shadow:0 8px 24px #0003!important}
+@media (max-width:900px){
+  .posx{grid-template-columns:1fr!important;grid-template-areas:"top" "cats" "items" "cart" "orders" "pad" "tot"!important}
+  .cartbar button{min-width:150px;padding:9px 18px!important;font-size:15px}
 }
 </style>
 <header>
@@ -572,7 +605,7 @@ body.has-cartbar main{padding-bottom:76px}
 <p class="muted small" id="appCredit" hidden style="text-align:center;margin:16px 0 0">تم تصميم البرنامج بواسطة عبدالله أشرف · <a href="https://wa.me/201066305338" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700"><bdi>01066305338</bdi> واتساب</a></p>
 </main>
 
-<div class="cartbar" id="cartbar" hidden><button data-act="cart"><span id="cartTxt"></span><span>راجع الطلب ◂</span></button></div>
+<div class="cartbar" id="cartbar" hidden><button data-act="cart"><span id="cartTxt"></span><span>حفظ</span></button></div>
 
 <nav role="tablist" aria-label="الأقسام">
   <button role="tab" data-tab="home" aria-selected="true"><span class="ic">🏠</span>رئيسية</button>
@@ -2479,6 +2512,7 @@ function render() {
   const mb = $('#moreBox'); if (S.tab === 'more' && mb && !mb.querySelector('#diag')) mb.insertAdjacentHTML('beforeend', `<div class="note" id="diag" style="background:var(--soft);color:var(--muted);margin-top:10px">${esc(diagText())}</div>`);
   const nb = $('#openNb'); if (nb) { const n = dueOrders(allLive()).length; nb.textContent = n ? n0(n) : ''; nb.hidden = !n; }
   const ac = $('#appCredit'); if (ac) ac.hidden = S.tab !== 'home';
+  document.body.classList.toggle('pos-tab', S.tab === 'pos');
   if (!syncCanWrite()) { const sy = $('#sync'); if (sy) sy.textContent = syncDeviceLine(syncPendingCount()); }
 }
 
@@ -2550,7 +2584,7 @@ function renderPosChrome(items) {
     tot.innerHTML =
       '<div class="tbox"><span>المجموع</span><b class="num">' + esc(money(t.total)) + '</b></div>' +
       '<div class="tbox"><span>الكمية المكتوبة</span><b class="num">' + (POS_QTY || '—') + '</b></div>' +
-      (t.count ? '<button type="button" class="btn primary posGo" data-act="cart">راجع الطلب ◂</button>' : '');
+      '';
   }
 }
 function payLaterNow() { return S.payLater === null || S.payLater === undefined ? (S.type === 'delivery' || S.type === 'dine') : !!S.payLater; }
@@ -3864,7 +3898,7 @@ function openCart() {
       : `<div class="row" style="gap:8px"><div class="grow"><label for="cName">اسم العميل (اختياري)</label><input id="cName" type="text" maxlength="50" placeholder="للتمييز فقط"></div><div class="grow"><label for="cPhone">رقم الهاتف (اختياري)</label><input id="cPhone" type="tel" inputmode="tel" maxlength="15" dir="ltr" style="text-align:right" placeholder="للحجز بالتليفون"></div></div>`}
     <div><label for="oNote">ملاحظة (اختياري)</label><input id="oNote" type="text" maxlength="100" value="${esc(S.note)}"></div>
     ${(() => { const ar = S.areas.find(a => a.name === S.custArea); const fee = S.type === 'delivery' ? (ar ? ar.fee : (+S.custFee || 0)) : 0; return `<div class="row"><b class="grow" id="cartTotalLbl">الإجمالي${fee ? ` + توصيل ${money(fee)}` : ``}</b><b class="num" id="cartTotalNum" style="font-size:22px">${money(t.total + fee)}</b></div>`; })()}
-    <div class="row"><button class="btn primary grow" data-act="saveorder">حفظ الفاتورة</button><button class="btn danger" data-act="clearcart">مسح</button></div>
+    <div class="row"><button class="btn primary grow" data-act="saveorder">تأكيد</button><button class="btn danger" data-act="clearcart">مسح</button></div>
   </div>`, true);
 }
 function openOrderForEdit(d, no) {
