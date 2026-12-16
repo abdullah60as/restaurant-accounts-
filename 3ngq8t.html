@@ -268,7 +268,20 @@ button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="b
 
 <script src="./receipt-design.js"></script>
 <script>
-const DB_KEY = 'refaay-offline-v1', ST_KEY = 'refaay-print-v1', ST_STATIONS_KEY = 'refaay-stations-v1';
+
+(function () {
+  /* ترحيل مرة واحدة: إعدادات الجهاز المحفوظة بالمفاتيح القديمة تتنقل للمفاتيح الجديدة */
+  try {
+    var M = {'refaay-tenant-v1':'rest-tenant-v1','refaay-print-v1':'rest-print-v1','refaay-stations-v1':'rest-stations-v1','refaay-invoice-printer-v1':'rest-invoice-printer-v1','refaay-station-bt-v1':'rest-station-bt-v1','refaay-offline-v1':'rest-offline-v1','refaay-gate-lock-v1':'rest-gate-lock-v1','refaay-sync-v1':'rest-sync-v1','refaay-restaurants-v1':'rest-restaurants-v1','refaay-rest-users-v1':'rest-rest-users-v1','refaay-accounts':'rest-accounts','refaay-receipt-design':'rest-receipt-design','refaay-backup-':'rest-backup-'};
+    for (var o in M) { try { var v = localStorage.getItem(o); if (v !== null && localStorage.getItem(M[o]) === null) localStorage.setItem(M[o], v); } catch (e) {} }
+    var keys = []; for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    keys.forEach(function (k) {
+      if (!k) return;
+      try { if (k.indexOf('refaay-backup-') === 0) { var nk = 'rest-backup-' + k.slice(14); if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k)); } } catch (e) {}
+    });
+  } catch (e) {}
+})();
+const DB_KEY = 'rest-offline-v1', ST_KEY = 'rest-print-v1', ST_STATIONS_KEY = 'rest-stations-v1';
 const ST_NAMES = {kitchen: 'المطبخ', grill: 'الشواية'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -588,7 +601,7 @@ function viewBackup() {
 /* ---------- مطاعم البرنامج: قايمة الأكواد ----------
    نفس قايمة codes.html (مجموعة codes في فايربيز)، بس من جوه لوحة التحكم.
    آخر نسخة بتتحفظ على الجهاز عشان تفتح أوفلاين وتشوف الكود، والتعديل محتاج نت. */
-const RC_KEY = 'refaay-restaurants-v1';
+const RC_KEY = 'rest-restaurants-v1';
 const RC_OWNER = 'abdo169saf@gmail.com';
 const RC_CFG = {apiKey: 'AIzaSyCqupMRfrCvWpF2re2WuUTADwT_U5LwZ-E', authDomain: 'reastura.firebaseapp.com', projectId: 'reastura'};
 const RC_COLS = ['meta', 'menu', 'days', 'expenses', 'stock', 'workers', 'payroll', 'riders', 'users'];
@@ -701,7 +714,7 @@ function rcAppBase() { let b = ''; try { b = localStorage.getItem('rf-app-base')
    مش أي صفحة 404. من غير الفحص ده اللينكات بتطلع لعنوان مش موجود والعميل بيلاقي صفحة فاضية. */
 function rcBaseLooksLikeApp(t) {
   const x = String(t || '');
-  return x.indexOf('refaay-offline-v1') >= 0 || x.indexOf('id="codeGate"') >= 0 || x.indexOf('codeForm') >= 0;
+  return x.indexOf('rest-offline-v1') >= 0 || x.indexOf('id="codeGate"') >= 0 || x.indexOf('codeForm') >= 0;
 }
 async function rcBaseCheck(url) {
   const u = String(url || '').trim();
@@ -1210,7 +1223,7 @@ function rcChangeSheet(code) {
 }
 
 /* ---------- مستخدمين المطعم ---------- */
-const RU_KEY = 'refaay-rest-users-v1';
+const RU_KEY = 'rest-rest-users-v1';
 const PERM_LABEL = {pos: 'كاشير', menu: 'منيو وأسعار', cancel: 'إلغاء فواتير', rep: 'تقارير', riders: 'طيارين', cust: 'عملاء', exp: 'مصروفات', stock: 'مخزون', work: 'عمال ومرتبات', shift: 'وردية', pl: 'أرباح', sup: 'موردين', count: 'جرد', admin: 'إدارة'};
 function ruCache() { try { return JSON.parse(localStorage.getItem(RU_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function ruGet(code) { const c = ruCache()[code]; return c ? (c.list || []) : null; }
@@ -1625,11 +1638,11 @@ document.addEventListener('click', async e => {
   if (act === 'dslogopos') { const D = RD.load(); D.logo.pos = v === 'top' ? 'top' : 'bottom'; RD.save(D); render(); return; }
   if (act === 'dsreset') { if (!confirm('هيرجع التصميم للشكل الافتراضي. تكمل؟')) return; RD.save(RD.preset('classic', RD.load())); render(); toast('رجع للتصميم الافتراضي'); return; }
   if (act === 'dsexport') {
-    const data = {app: 'refaay-receipt-design', v: 1, at: new Date().toISOString(), design: RD.load()};
+    const data = {app: 'rest-receipt-design', v: 1, at: new Date().toISOString(), design: RD.load()};
     const blob = new Blob([JSON.stringify(data, null, 1)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'refaay-receipt-design.json';
+    a.download = 'rest-receipt-design.json';
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
     toast('اتنزل ملف التصميم'); return;
@@ -1648,11 +1661,11 @@ document.addEventListener('click', async e => {
     return;
   }
   if (act === 'bakdl') {
-    const data = {app: 'refaay-accounts', v: 1, at: new Date().toISOString(), db: DB, stations: STATIONS, print: PRINT};
+    const data = {app: 'rest-accounts', v: 1, at: new Date().toISOString(), db: DB, stations: STATIONS, print: PRINT};
     const blob = new Blob([JSON.stringify(data, null, 1)], {type: 'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'refaay-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'rest-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
     toast('اتنزلت النسخة الاحتياطية'); return;

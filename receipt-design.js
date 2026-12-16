@@ -225,10 +225,10 @@
     /* 2) رقم الفاتورة */
     if (B.invoice && fr !== 'tight') {
       if (fr === 'bars') {
-        const bh = Math.round(H0 * 1.9);
+        const bh = Math.round(H0 * 2.05);
         rr(P, y, CW, bh, 14);
         T('رقم الفاتورة', W / 2, y + Math.round(H0 * 0.57), '600 ' + Math.round(H0 * 0.43) + 'px Cairo', 'center', '#000');
-        T(noTxt, W / 2, y + Math.round(H0 * 1.91), '800 ' + Math.round(H0 * 1.26) + 'px Cairo', 'center');
+        T(noTxt, W / 2, y + Math.round(H0 * 1.8), '800 ' + Math.round(H0 * 1.26) + 'px Cairo', 'center');
         y += bh + GP(8);
       } else {
         const npx = Math.round(H0 * 1.3);
