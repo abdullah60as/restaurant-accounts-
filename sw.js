@@ -1,11 +1,9 @@
-/* نظام حسابات المطاعم — أوفلاين: كل الصفحات والملفات متخزنة على الجهاز
+/* لوحة التحكم — أوفلاين: كل الصفحات والملفات متخزنة على الجهاز
    1: أي تحديث بيوصل فورًا — الصفحات والملفات بتيجي من الشبكة الأول، والكاش احتياطي وقت انقطاع النت فقط */
-const CACHE = 'rest-shell-v2';
+const CACHE = 'rest-admin-v1';
 const SHELL = [
-  './', './index.html', './accounts.html', './receipt-design.js',
-  './manifest.webmanifest',
-  './icon-192.png', './icon-512.png', './icon-maskable-512.png',
-  './apple-touch-icon.png', './favicon.ico'
+  './', './3ngq8t.html', './receipt-design.js', './manifest-admin.webmanifest',
+  './icon-admin-192.png', './icon-admin-512.png', './icon-admin-maskable-512.png'
 ];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -17,8 +15,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    /* بنمسح كاش الحسابات القديم بس — كاش لوحة التحكم ليه اسمه ومايتمسحش من هنا */
-    await Promise.all(keys.filter(k => k !== CACHE && /^(rest-shell-|refaay-offline-)/.test(k)).map(k => caches.delete(k)));
+    /* بنمسح كاش اللوحة القديم بس — كاش برنامج الحسابات ليه اسمه ومايتمسحش من هنا */
+    await Promise.all(keys.filter(k => k !== CACHE && /^(rest-admin-|refaay-admin-)/.test(k)).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -36,7 +34,7 @@ self.addEventListener('fetch', e => {
       return r;
     } catch (err) {
       const hit = (await c.match(req, {ignoreSearch: true}))
-        || (req.mode === 'navigate' ? await c.match('./accounts.html') : null);
+        || (req.mode === 'navigate' ? await c.match('./3ngq8t.html') : null);
       if (hit) return hit;
       throw err;
     }

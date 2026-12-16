@@ -708,7 +708,14 @@ async function rcGz(str) {
 }
 function rcSalt() { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); }
 async function rcHash(pin, salt) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
-function rcAppBaseDefault() { try { return new URL('accounts.html', location.href).href; } catch (e) { return location.origin + '/accounts.html'; } }
+/* اللوحة في مجلد فرعي، فصفحة الحسابات غالبًا في المجلد الأب: بنجرب الأب، وبعده نفس المجلد، وبعده جذر الموقع */
+function rcBaseCands() {
+  const out = [];
+  ['../accounts.html', 'accounts.html'].forEach(r => { try { out.push(new URL(r, location.href).href); } catch (e) {} });
+  out.push(location.origin + '/accounts.html');
+  return out.filter((v, i, a) => a.indexOf(v) === i);
+}
+function rcAppBaseDefault() { return rcBaseCands()[0]; }
 function rcAppBase() { let b = ''; try { b = localStorage.getItem('rf-app-base') || ''; } catch (e) {} return b || rcAppBaseDefault(); }
 /* التحقق من مكان برنامج الحسابات: لازم الصفحة تكون موجودة فعلاً وتبان صفحة البرنامج،
    مش أي صفحة 404. من غير الفحص ده اللينكات بتطلع لعنوان مش موجود والعميل بيلاقي صفحة فاضية. */
@@ -728,7 +735,7 @@ async function rcBaseCheck(url) {
     return {ok: true};
   } catch (e) { return {ok: false, err: 'مش قادر أوصل للصفحة'}; }
 }
-/* أول مرة على جهاز جديد: بنجرب مسار الصفحة اللي جنب اللوحة، وبعده جذر الموقع،
+/* أول مرة على جهاز جديد: بنجرب المجلد الأب ونفس المجلد وجذر الموقع،
    وأول واحد يشتغل بيتحفظ. */
 let rcBaseProbed = false;
 async function rcBaseProbe() {
@@ -736,9 +743,7 @@ async function rcBaseProbe() {
   rcBaseProbed = true;
   let stored = ''; try { stored = localStorage.getItem('rf-app-base') || ''; } catch (e) {}
   if (stored) return;
-  const c1 = rcAppBaseDefault(), c2 = location.origin + '/accounts.html';
-  if ((await rcBaseCheck(c1)).ok) { rcAppBaseSet(c1); return; }
-  if (c2 !== c1 && (await rcBaseCheck(c2)).ok) { rcAppBaseSet(c2); }
+  for (const c of rcBaseCands()) { if ((await rcBaseCheck(c)).ok) { rcAppBaseSet(c); return; } }
 }
 function rcAppBaseSet(v) { const t = String(v || '').trim(); try { if (t) localStorage.setItem('rf-app-base', t); } catch (e) {} return rcAppBase(); }
 /* مكان برنامج الحسابات: إعداد مرة واحدة، بيتحفظ على الجهاز وبيتستخدم في كل اللينكات */
@@ -828,7 +833,7 @@ function rcBaseBrokenSheet(code, base, err) {
   const auto = document.getElementById('rbAuto');
   if (auto) auto.onclick = async () => {
     auto.disabled = true; msg('بندور على المسار الصح…');
-    const cands = [rcAppBaseDefault(), location.origin + '/accounts.html'];
+    const cands = rcBaseCands();
     for (const c of cands) {
       const r = await rcBaseCheck(c);
       if (r.ok) { rcAppBaseSet(c); auto.disabled = false; msg(''); toast('لقيت المسار'); rcSetup(code); return; }
