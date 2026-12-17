@@ -498,7 +498,7 @@ body.pos-tab{padding-bottom:0!important}
 .posCart{grid-area:cart!important}
 .posOrders{grid-area:orders!important}
 .posTotals{grid-area:tot!important}
-.posCart,.posOrders{height:var(--cartH,clamp(150px,19vh,212px))!important;max-height:none!important;min-height:0!important}
+.posCart,.posOrders{height:var(--cartH,clamp(160px,26vh,250px))!important;max-height:none!important;min-height:0!important}
 .posCart .pcList{max-height:none!important;padding-bottom:10px!important;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 12px);mask-image:linear-gradient(to top,transparent 0,#000 12px)}
 /* كروت ثابتة: نفس الحجم بالظبط قبل وبعد الاختيار */
 #t-pos.posx #items{flex:1 1 auto!important;height:auto!important;grid-auto-rows:clamp(62px,8vh,86px)!important;align-content:start!important;gap:clamp(5px,0.45vw,9px)!important}
@@ -735,10 +735,81 @@ body.dz-nav-top.pos-tab{padding-bottom:0!important}
 :root[data-dz] .posx .posCats .chip[aria-pressed="true"],
 :root[data-dz] .posPad button[data-v="x"]{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}
 </style>
-<header>
+<style id="posHeader2">
+/* ===== هيدر الكاشير: نوع الطلب في نص سطر اسم المطعم، ورقم الطلب والتاريخ في الزاوية ===== */
+header{gap:10px}
+.hBrand{min-width:0;flex:0 1 auto}
+.hPos{flex:1 1 auto;display:flex;justify-content:center;align-items:center;min-width:0}
+.hPos[hidden]{display:none}
+.hRight{display:flex;align-items:center;gap:8px;flex:none}
+.hPos .posTypes{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.hPos .posType{border:0;border-radius:999px;padding:7px 20px;font-weight:800;font-size:14px;background:transparent;color:var(--ink);white-space:nowrap}
+.hPos .posType[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.posCorner{display:flex;align-items:center;gap:8px;padding-inline-end:10px;border-inline-end:1px solid var(--line);line-height:1.15}
+.posCorner[hidden]{display:none}
+.posCorner .pcNo{display:flex;align-items:baseline;gap:4px}
+.posCorner .pcNo span{font-size:11px;color:var(--muted);font-weight:700}
+.posCorner .pcNo b{font-size:17px;font-weight:900}
+.posCorner .pcDt{font-size:12px;color:var(--muted)}
+body.pos-tab #today{display:none}
+body.pos-tab header{padding:7px 0}
+body.pos-tab .brand{white-space:nowrap}
+@media (max-width:900px){
+  body.pos-tab .brand{font-size:21px}
+  .hPos .posType{padding:6px 13px;font-size:13px}
+  .hPos .posTypes{padding:2px}
+  body.pos-tab #sync{display:none}
+  .posCorner .pcDt{display:none}
+}
+@media (max-width:820px){
+  .posOrdersBig th:nth-child(5),.posOrdersBig td:nth-child(5){display:none}
+}
 
-  <div><div class="brand">حسابات المطعم</div><div class="sub" id="today"></div></div>
-  <div class="row" style="gap:8px;align-items:center"><div class="sub" id="sync">جاري التحميل…</div><button class="btn sm" id="logoutBtn" type="button" hidden>خروج</button></div>
+/* ===== بيانات العميل تحت الهيدر مباشرة ===== */
+#t-pos .posTop{display:block;background:transparent;border:0;border-radius:0;padding:0;margin:0}
+#t-pos .posCust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n p";gap:4px 8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px;max-width:none;margin:0}
+#t-pos .posCust[data-mode="d"]{grid-template-columns:minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"p n a ar"}
+#t-pos .posCust .pf{display:flex;flex-direction:row;align-items:center;gap:4px;min-width:0}
+#t-pos .posCust .pf.n{grid-area:n}
+#t-pos .posCust .pf.p{grid-area:p}
+#t-pos .posCust .pf.a{grid-area:a}
+#t-pos .posCust .pf.ar{grid-area:ar}
+#t-pos .posCust .pf label{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.1;white-space:nowrap;flex:none}
+#t-pos .posCust .pf input,#t-pos .posCust .pf select{border:1px solid var(--line);border-radius:8px;height:28px;padding:0 7px;font-size:12.5px;background:var(--card);color:var(--ink);width:100%;min-width:0}
+#t-pos .posCust .pf input:focus,#t-pos .posCust .pf select:focus{outline:2px solid var(--accent);outline-offset:0}
+@media (max-width:700px){
+  #t-pos .posCust,#t-pos .posCust[data-mode="d"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "p" "a" "ar"}
+}
+
+/* ===== الطلبات المفتوحة: نفس جدول برنامج الكاشير القديم ===== */
+#posOrders{padding:5px 8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#posOrders .pcHead{margin-bottom:3px}
+.posOrdF{display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap}
+.posOrdF .pof{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;line-height:1.5}
+.posOrdF .pof[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.poWrap{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.posOrdersBig{table-layout:fixed}
+.posOrdersBig th,.posOrdersBig td{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;padding:3px 5px!important;font-size:clamp(11px,0.8vw,13.5px)!important}
+.posOrdersBig th:nth-child(1),.posOrdersBig td:nth-child(1){width:34px}
+.posOrdersBig th:nth-child(2),.posOrdersBig td:nth-child(2){width:15%}
+.posOrdersBig th:nth-child(3),.posOrdersBig td:nth-child(3){width:17%}
+.posOrdersBig th:nth-child(4),.posOrdersBig td:nth-child(4){width:22%}
+.posOrdersBig th:nth-child(5),.posOrdersBig td:nth-child(5){width:23%}
+.posOrdersBig th:nth-child(6),.posOrdersBig td:nth-child(6){width:44px}
+.posOrdersBig td.dur{font-weight:800}
+.posOrdersBig td.poEmpty{text-align:center;opacity:.75;white-space:normal!important;padding:10px 6px!important}
+.posOrdersBig tbody tr:active td{background:var(--soft)}
+
+/* أقسام المنيو أقصر شوية عشان الأقسام كلها تبان من غير سكرول */
+#t-pos.posx .posCats .chip{padding:9px 12px;font-size:15px}
+
+/* الإجمالي في الشريط السفلي */
+.posTotals .tbox.tgrand b{font-size:clamp(18px,1.4vw,26px);color:var(--accent-text,var(--accent))}
+</style>
+<header>
+  <div class="hBrand"><div class="brand">حسابات المطعم</div><div class="sub" id="today"></div></div>
+  <div class="hPos" id="hdrPos" hidden></div>
+  <div class="hRight"><div class="posCorner" id="posCorner" hidden></div><div class="sub" id="sync">جاري التحميل…</div><button class="btn sm" id="logoutBtn" type="button" hidden>خروج</button></div>
 </header>
 <div id="netBanner" class="note" hidden><div class="grow" id="netMsg"></div><button class="btn sm" id="netRetry" type="button">إعادة المحاولة</button></div>
 
@@ -778,7 +849,7 @@ body.dz-nav-top.pos-tab{padding-bottom:0!important}
 
   <section class="tab" id="t-print" hidden><div id="printBox"></div></section>
   <section class="tab posx" id="t-pos" hidden>
-    <div class="posTop" id="posTop"><div class="posTopIn" id="posTopIn"></div><div class="posCust" id="posCust" hidden></div></div>
+    <div class="posTop" id="posTop"><div class="posCust" id="posCust"></div></div>
     <div class="posCats">
       <div class="chips" id="cats" role="group" aria-label="أقسام المنيو"></div>
     </div>
@@ -2216,6 +2287,8 @@ try {
   const _db0 = JSON.parse(localStorage.getItem(DB_KEY) || '{}') || {};
   const _r0 = (((_db0.days || {})['x2-meta']) || {}).rest || {};
   applyUiTheme(_r0.theme);
+  /* التصميم المحفوظ كمان بيتطبق قبل أول رسم عشان مفيش وميض */
+  try { dzApply(dzNorm(_r0.design)); } catch (e) {}
 } catch (e) {}
 let authUser = null;
 let LOCAL = null;
@@ -2483,6 +2556,17 @@ function fbMerge(col, id, local, remote) {
   if (col === 'days') {
     const out = Object.assign({}, remote || {}, local || {});
     ['suppliers', 'buys', 'counts', 'shifts'].forEach(k => { out[k] = Object.assign({}, (remote || {})[k] || {}, (local || {})[k] || {}); });
+    /* x2-meta: الإعدادات جوا كائنات (rest/print/stations/receipt). الدمج القديم كان بيخلي
+       النسخة المحلية تكسب بالكامل، فتصميم المطعم اللي بيتحفظ من اللوحة في rest.design
+       كان بيتشال في الطريق ومابيوصلش للجهاز. دلوقتي اللي جاي من السحابة هو الأحدث
+       (الشرط فوق بيمنع الحالة العكسية) فبيكسب مفتاح بمفتاح. */
+    if (id === 'x2-meta') {
+      ['rest', 'print', 'stations', 'receipt', 'design'].forEach(k => {
+        const lv = (local || {})[k], rv = (remote || {})[k];
+        if (lv && rv && typeof lv === 'object' && typeof rv === 'object' && !Array.isArray(lv) && !Array.isArray(rv)) out[k] = Object.assign({}, lv, rv);
+        else if (rv !== undefined) out[k] = rv;
+      });
+    }
     return out;
   }
   if (col === 'expenses' || col === 'payroll') {
@@ -2744,6 +2828,8 @@ async function boot() {
     const xm = S.x2['x2-meta'] || {};
     S.areas = Array.isArray(xm.areas) ? xm.areas : (S.areas || []);
     stSettingsMigrate();
+    /* التصميم وبيانات المطعم بيوصلوا مع نفس اللقطة — بنطبقهم على طول بدل ما نستنى رسمة */
+    try { applyRest(); } catch (e) {}
   });
   listen('expenses', s => { S.exp = {}; s.docs.forEach(d => S.exp[d.id] = d.data()); });
   listen('stock', s => { S.stock = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => a.name.localeCompare(b.name, 'ar')); });
@@ -2793,6 +2879,7 @@ function render() {
   const nb = $('#openNb'); if (nb) { const n = dueOrders(allLive()).length; nb.textContent = n ? n0(n) : ''; nb.hidden = !n; }
   const ac = $('#appCredit'); if (ac) ac.hidden = S.tab !== 'home';
   document.body.classList.toggle('pos-tab', S.tab === 'pos');
+  try { renderPosHeader(); } catch (e) {}
   if (!syncCanWrite()) { const sy = $('#sync'); if (sy) sy.textContent = syncDeviceLine(syncPendingCount()); }
 }
 
@@ -2812,23 +2899,76 @@ function renderPOS() {
   }).join('');
   renderPosChrome(items);
 }
-let POS_Q = '', POS_SEL = null, POS_QTY = '', POS_DEL = '', POS_PAD = '';
+let POS_Q = '', POS_SEL = null, POS_QTY = '', POS_DEL = '', POS_PAD = '', POS_ORDF = 'all';
 function posNextNo() {
   try { return dayOrders(bizDay()).reduce((m, o) => Math.max(m, +o.no || 0), 0) + 1; } catch (e) { return 1; }
 }
+/* رسوم التوصيل: رقم واحد بيحكم كل حاجة — الخانة اللي تحت، الإجمالي، وشاشة التأكيد.
+   لو الكاشير كتب رقم بنفسه هو اللي يمشي؛ لو ساب الخانة فاضية بناخد رسوم المنطقة المختارة. */
+function posFee() {
+  const v = (POS_DEL === '' || POS_DEL === null || POS_DEL === undefined) ? NaN : +POS_DEL;
+  if (isFinite(v)) return v;
+  if (S.type !== 'delivery') return 0;
+  const ar = (S.areas || []).find(a => a.name === S.custArea);
+  return ar ? (+ar.fee || 0) : 0;
+}
+function posGrand() { return cartTotals().total + posFee(); }
+/* مدة الطلب زي شاشة الكاشير القديمة: ساعات:دقايق (2:32 = ساعتين و٢٢ دقيقة) */
+function posDur(fromIso) {
+  const t0 = Date.parse(fromIso || '');
+  if (!isFinite(t0)) return '—';
+  const m = Math.max(0, Math.floor((Date.now() - t0) / 60000));
+  return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+}
+function posOpenAll() { try { return dueOrders(dayOrders(bizDay())); } catch (e) { return []; } }
 function posOrdersHTML() {
   const TYP = { takeaway: 'تيك أواي', delivery: 'دليفري', dine: 'صالة' };
-  const rows = dayOrders(bizDay()).slice().sort((a, b) => String(b.t).localeCompare(String(a.t)));
-  return '<div class="pcHead"><b>الطلبات المفتوحة</b><span>' + n0(rows.length) + ' طلب النهاردة</span></div>' +
-    '<table class="posOrdersBig"><thead><tr><th>#</th><th>الوقت</th><th>القيمة</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>' +
-    (rows.length ? rows.map(o => '<tr data-act="posopen" data-v="' + esc(bizDay()) + '" data-id="' + o.no + '"><td class="num">' + n0(o.no) + '</td><td class="num">' + esc(timeLabel(o.t)) + '</td><td class="num">' + esc(money(o.total)) + '</td><td>' + esc(TYP[o.type] || o.type || '') + '</td><td>' + (o.x ? 'ملغي' : (isPaid(o) ? 'محصل' : 'مستحق')) + '</td></tr>').join('')
-      : '<tr><td colspan="5" style="opacity:.7">لا يوجد طلبات النهاردة</td></tr>') +
-    '</tbody></table>';
+  const all = posOpenAll();
+  const rows = (POS_ORDF === 'all' ? all : all.filter(o => (o.type || 'takeaway') === POS_ORDF))
+    .slice().sort((a, b) => String(b.t).localeCompare(String(a.t)));
+  const F = [['all', 'الكل'], ['takeaway', 'تيك أواي'], ['delivery', 'دليفري'], ['dine', 'صالة']];
+  return '<div class="pcHead"><b>الطلبات المفتوحة</b><span>' + n0(all.length) + ' طلب مستحق</span></div>' +
+    '<div class="posOrdF">' + F.map(([k, l]) => '<button type="button" class="pof" data-act="posordf" data-v="' + k + '" aria-pressed="' + (POS_ORDF === k) + '">' + l + '</button>').join('') + '</div>' +
+    '<div class="poWrap"><table class="posOrdersBig"><thead><tr><th>#</th><th>نوع</th><th>القيمة</th><th>الزبون</th><th>العنوان</th><th>المدة</th></tr></thead><tbody>' +
+    (rows.length ? rows.map(o => {
+      const c = o.cust || {};
+      const addr = (o.type === 'delivery' && c.a) ? c.a : '—';
+      return '<tr data-act="posopen" data-v="' + esc(bizDay()) + '" data-id="' + o.no + '">' +
+        '<td class="num">' + n0(o.no) + '</td>' +
+        '<td>' + esc(TYP[o.type] || o.type || '') + '</td>' +
+        '<td class="num">' + esc(money(o.total)) + '</td>' +
+        '<td class="cu">' + esc(c.n || '—') + '</td>' +
+        '<td class="ad">' + esc(addr) + '</td>' +
+        '<td class="num dur" data-t="' + esc(o.t) + '">' + esc(posDur(o.t)) + '</td></tr>';
+    }).join('')
+      : '<tr><td colspan="6" class="poEmpty">' + (all.length ? 'مفيش طلبات من النوع ده.' : 'مفيش طلبات مفتوحة — الدليفري والصالة المستحقين بيظهروا هنا لحد ما يتحصلوا.') + '</td></tr>') +
+    '</tbody></table></div>';
 }
+function renderPosOrders() {
+  const ord = $('#posOrders');
+  if (ord) ord.innerHTML = posOrdersHTML();
+}
+/* المدة بتتحسب من نفسها كل نص دقيقة من غير ما نعيد رسم الشاشة */
+setInterval(() => {
+  try {
+    if (S.tab !== 'pos') return;
+    document.querySelectorAll('#posOrders td.dur').forEach(td => {
+      const v = posDur(td.dataset.t);
+      if (td.textContent !== v) td.textContent = v;
+    });
+  } catch (e) {}
+}, 20000);
 function fitMenuRows() {
   const px = document.querySelector('.posx');
   const main = document.querySelector('.posMain'), items = $('#items'), top = $('#posTop'), cart = $('#posCart'), ord = $('#posOrders'), tot = $('#posTotals');
   if (!px || !main || !items || !top || !cart || !ord || !tot) return;
+  /* ارتفاع شاشة الكاشير بيتحسب من مكانها على الشاشة، فأي تغيير في الهيدر مش بيسيب فراغ */
+  try {
+    const y = px.getBoundingClientRect().top;
+    const nv = document.querySelector('nav');
+    const navH = (nv && getComputedStyle(nv).position === 'fixed') ? nv.getBoundingClientRect().height : 0;
+    if (y > 0 && window.innerHeight > 300) px.style.setProperty('height', Math.max(320, Math.round(window.innerHeight - y - navH - 8)) + 'px', 'important');
+  } catch (e) {}
   px.style.removeProperty('--menuH'); px.style.removeProperty('--cartH');
   const cards = items.querySelectorAll('.item');
   if (!cards.length || !items.offsetParent) return;
@@ -2855,31 +2995,68 @@ function padHead() {
   else box.innerHTML = '<span>اختار صنف أو خدمة التوصيل</span><b class="num">—</b>';
 }
 function syncTotals() {
-  const t = cartTotals(), del = +POS_DEL || 0;
+  const t = cartTotals();
   const bs = document.querySelectorAll('#posTotals .tbox b');
-  if (bs.length >= 2) { bs[0].textContent = money(t.total); bs[bs.length - 1].textContent = money(t.total + del); }
-  const inp = $('#posDelFee'); if (inp) inp.value = POS_DEL === '' ? '' : String(POS_DEL);
+  if (bs.length) bs[0].textContent = money(t.total);
+  const g = $('#posGrand'); if (g) g.textContent = money(t.total + posFee());
+  const inp = $('#posDelFee'); if (inp && document.activeElement !== inp) inp.value = POS_DEL === '' ? '' : String(POS_DEL);
+}
+/* رأس الكاشير: نوع الطلب في نص سطر اسم المطعم، ورقم الطلب والتاريخ في الزاوية */
+const POS_TYPES = [['takeaway', 'تيك أواي'], ['delivery', 'دليفري'], ['dine', 'صالة']];
+function renderPosHeader() {
+  const hp = $('#hdrPos'), cor = $('#posCorner');
+  if (hp) {
+    if (S.tab !== 'pos') { hp.hidden = true; hp.innerHTML = ''; }
+    else {
+      hp.hidden = false;
+      const html = '<div class="posTypes">' + POS_TYPES.map(t => '<button class="posType" type="button" data-act="otype" data-v="' + t[0] + '" aria-pressed="' + (S.type === t[0]) + '">' + t[1] + '</button>').join('') + '</div>';
+      if (hp.innerHTML !== html) hp.innerHTML = html;
+    }
+  }
+  if (cor) {
+    if (S.tab !== 'pos') { cor.hidden = true; cor.innerHTML = ''; }
+    else {
+      cor.hidden = false;
+      const html = '<div class="pcNo"><span>طلب</span><b class="num">' + n0(S.editOrder ? S.editOrder.no : posNextNo()) + '</b></div><div class="pcDt num">' + esc(dateLabel(bizDay())) + '</div>';
+      if (cor.innerHTML !== html) cor.innerHTML = html;
+    }
+  }
+}
+/* بيانات العميل: للدليفري رقم+اسم قصادهم العنوان وتحته المنطقة، وللتيك أواي والصالة الاسم والتليفون اختياري */
+function renderPosCust() {
+  const pc = $('#posCust'); if (!pc) return;
+  const mode = S.type === 'delivery' ? 'd' : 's';
+  if (pc.dataset.mode !== mode) {
+    pc.dataset.mode = mode;
+    pc.innerHTML = mode === 'd'
+      ? ('<div class="pf p"><label for="cPhone">التليفون</label><input id="cPhone" type="tel" inputmode="tel" maxlength="15" dir="ltr" style="text-align:right" placeholder="رقم العميل" value="' + esc(S.custPhone) + '"></div>' +
+         '<div class="pf a"><label for="cAddr">العنوان</label><input id="cAddr" type="text" maxlength="120" placeholder="العنوان بالتفصيل" value="' + esc(S.custAddr) + '"></div>' +
+         '<div class="pf n"><label for="cName">الاسم</label><input id="cName" type="text" maxlength="50" placeholder="اسم العميل" value="' + esc(S.custName) + '"></div>' +
+         '<div class="pf ar"><label for="cArea">منطقة التوصيل</label>' + (S.areas.length
+            ? '<select id="cArea"><option value="">اختر المنطقة</option>' + S.areas.map(x => '<option value="' + esc(x.name) + '"' + (S.custArea === x.name ? ' selected' : '') + '>' + esc(x.name) + ' (+' + n0(x.fee) + ')</option>').join('') + '</select>'
+            : '<select id="cArea" disabled><option value="">مفيش مناطق مضافة</option></select>') + '</div>')
+      : ('<div class="pf n"><label for="cName">الاسم (اختياري)</label><input id="cName" type="text" maxlength="50" placeholder="اسم العميل" value="' + esc(S.custName) + '"></div>' +
+         '<div class="pf p"><label for="cPhone">التليفون (اختياري)</label><input id="cPhone" type="tel" inputmode="tel" maxlength="15" dir="ltr" style="text-align:right" placeholder="رقم العميل" value="' + esc(S.custPhone) + '"></div>');
+  } else {
+    /* القيم اللي اتغيّرت من برّه الشاشة بس، عشان الكاشير مايغيبش الكيبورد وهو بيكتب */
+    [['cName', S.custName], ['cPhone', S.custPhone], ['cAddr', S.custAddr]].forEach(([id, v]) => {
+      const el = $('#' + id);
+      if (el && document.activeElement !== el && el.value !== String(v || '')) el.value = String(v || '');
+    });
+    const sel = $('#cArea');
+    if (sel && sel.value !== (S.custArea || '')) sel.value = S.custArea || '';
+  }
 }
 function renderPosChrome(items) {
-  const top = $('#posTopIn') || $('#posTop');
-  const cust = S.cust || {};
-  const openN = dayOrders(bizDay()).filter(o => !o.x).length;
-  const TYPES = [['takeaway', 'تيك أواي'], ['delivery', 'دليفري'], ['dine', 'صالة']];
-  if (top) top.innerHTML =
-    '<div class="posPt"><span>طلب رقم</span><b class="num">' + n0(posNextNo()) + '</b></div>' +
-    '<div class="posPt"><span>التاريخ</span><b>' + esc(dateLabel(bizDay())) + '</b></div>' +
-    '<div class="posPt"><span>العميل</span><b>' + esc(cust.n || 'بدون اسم') + '</b></div>' +
-    '<div class="posPt"><span>تليفون</span><b class="num">' + esc(cust.p || '—') + '</b></div>' +
-    '<div class="posTypes">' + TYPES.map(t => '<button class="posType" type="button" data-act="otype" data-v="' + t[0] + '" aria-pressed="' + (S.type === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
-    '<div class="posPt posPt-rest" style="margin-inline-start:auto"><span>المطعم</span><b>' + esc(restName() || '') + '</b></div>';
+  renderPosHeader();
   const side = $('#posSide');
   if (side) side.innerHTML =
     '<div class="posQty" id="posQty"></div>' +
     '<div class="posPad">' + ['7','8','9','4','5','6','1','2','3','C','0','x'].map(k =>
       '<button type="button" data-act="padkey" data-v="' + k + '">' + (k === 'x' ? 'تأكيد' : k) + '</button>').join('') + '</div>';
   padHead();
-  const ord = $('#posOrders');
-  if (ord) ord.innerHTML = posOrdersHTML();
+  renderPosOrders();
+  renderPosCust();
   const cart = $('#posCart');
   if (cart) {
     const lines = Object.entries(S.cart);
@@ -2894,29 +3071,13 @@ function renderPosChrome(items) {
         : '<div class="pcEmpty">مفيش أصناف في الطلب — دوس على أي صنف فوق وهيظهر هنا سطر سطر.</div>') +
       '';
   }
-  const pc = $('#posCust');
-  if (pc) {
-    if (S.type !== 'delivery') { if (!pc.hidden) { pc.hidden = true; pc.innerHTML = ''; } }
-    else if (!pc.innerHTML.trim()) {
-      pc.hidden = false;
-      pc.innerHTML =
-        '<div class="fld n"><label for="cName">اسم العميل</label><input id="cName" type="text" maxlength="50" placeholder="اسم العميل" value="' + esc(S.custName) + '"></div>' +
-        '<div class="fld p"><label for="cPhone">رقم التليفون</label><input id="cPhone" type="tel" inputmode="tel" maxlength="15" dir="ltr" style="text-align:right" placeholder="رقم التليفون" value="' + esc(S.custPhone) + '"></div>' +
-        '<div class="fld a"><label for="cAddr">العنوان</label><input id="cAddr" type="text" maxlength="120" placeholder="العنوان" value="' + esc(S.custAddr) + '"></div>' +
-        (S.areas.length ? '<div class="fld ar"><label for="cArea">منطقة التوصيل</label><select id="cArea"><option value="">اختر</option>' + S.areas.map(x => '<option value="' + esc(x.name) + '"' + (S.custArea === x.name ? ' selected' : '') + '>' + esc(x.name) + ' (+' + n0(x.fee) + ')</option>').join('') + '</select></div>' : '') +
-        (S.areas.length ? '' : '<div class="fld ar"><label>منطقة التوصيل</label><select id="cArea" disabled><option value="">مفيش مناطق مضافة</option></select></div>') +
-        '<div class="st" id="custSt">عميل جديد</div>';
-      custStatus();
-    }
-  }
   const tot = $('#posTotals');
   if (tot) {
     const t = cartTotals();
-    const del = +POS_DEL || 0;
     tot.innerHTML =
       '<div class="tbox"><span>مجموع الأصناف</span><b class="num">' + esc(money(t.total)) + '</b></div>' +
       '<div class="tbox tdel"><label for="posDelFee">خدمة توصيل</label><input id="posDelFee" type="number" inputmode="decimal" min="0" step="0.5" value="' + (POS_DEL === '' ? '' : esc(String(POS_DEL))) + '" placeholder="0"></div>' +
-      '<div class="tbox"><span>الإجمالي بالتوصيل</span><b class="num">' + esc(money(t.total + del)) + '</b></div>' +
+      '<div class="tbox tgrand"><span>الإجمالي</span><b class="num" id="posGrand">' + esc(money(t.total + posFee())) + '</b></div>' +
       '<button type="button" class="posSaveBtn" data-act="cart">حفظ</button>';
   }
   fitMenuRows();
@@ -3464,6 +3625,8 @@ function fillCustomer() {
     if (id === 'cArea') {
       /* من غير ما نعيد رسم الشاشة، عشان الكيبورد ميتقفلش وهو بيكتب الرقم */
       const ar = S.areas.find(x => x.name === val), fee = ar ? (+ar.fee || 0) : 0;
+      POS_DEL = ar ? String(fee) : ''; S.custFee = POS_DEL;
+      syncTotals(); padHead();
       const lbl = $('#cartTotalLbl'); if (lbl) lbl.textContent = 'الإجمالي' + (fee ? ' + توصيل ' + money(fee) : '');
       const num = $('#cartTotalNum'); if (num) num.textContent = money(cartTotals().total + fee);
     }
@@ -4222,13 +4385,12 @@ function sheetOpen() { const s = $('#sheet'); return !!(s && !s.hidden); }
 function openCart() {
   const cn = $('#cName');
   if (cn) { S.custName = cn.value; S.custPhone = ($('#cPhone') || {}).value || ''; S.custAddr = ($('#cAddr') || {}).value || ''; }
-  const ca0 = $('#cArea'); if (ca0) { S.custArea = ca0.value; const a0 = S.areas.find(x => x.name === S.custArea); if (a0) { S.custFee = String(a0.fee); POS_DEL = String(a0.fee); } }
+  const ca0 = $('#cArea'); if (ca0) S.custArea = ca0.value;
   const cf0 = $('#cFee'); if (cf0) { S.custFee = cf0.value; POS_DEL = cf0.value; }
   const on0 = $('#oNote'); if (on0) S.note = on0.value;
   const lines = Object.entries(S.cart), t = cartTotals();
   if (!lines.length) { closeSheet(); return; }
-  const ar = S.areas.find(a => a.name === S.custArea);
-  const fee = S.type === 'delivery' ? (ar ? (+ar.fee || 0) : (+S.custFee || 0)) : (+POS_DEL || 0);
+  const fee = posFee();
   openSheet(`<div class="shead">
     <div class="row"><h3 class="grow">${S.editOrder ? ('تعديل أوردر #' + n0(S.editOrder.no)) : 'تأكيد الطلب'}</h3><button class="btn sm" data-act="close">إغلاق</button></div>
     ${S.editOrder ? '<div class="note" style="margin-top:6px">بتعدّل أوردر محفوظ — الحفظ هيحدّث نفس الأوردر. <button class="linklike" data-act="canceledit" type="button" style="margin-inline-start:6px">إلغاء التعديل</button></div>' : ''}
@@ -4397,11 +4559,9 @@ function openIncoming(id) {
   if (o.mode === 'delivery') {
     S.custName = o.cust.n; S.custPhone = o.cust.p; S.custAddr = o.cust.a;
   } else {
-    /* التيك أواي والصالة مفيش لهم خانات اسم في شاشة الكاشير، فالاسم والرقم
-       بيتكتبوا في الملاحظة عشان يطبعوا على تيكت المطبخ وعلى الفاتورة */
-    S.custName = ''; S.custPhone = ''; S.custAddr = '';
-    const who = [o.cust.n, o.cust.p].filter(Boolean).join(' · ');
-    if (who) S.note = ((S.note ? S.note + ' — ' : '') + 'العميل: ' + who).slice(0, 100);
+    /* التيك أواي والصالة بقت لهم خانات اسم وتليفون في شاشة الكاشير،
+       فبيتكتبوا فيها على طول بدل ما يتحطوا في الملاحظة */
+    S.custName = o.cust.n || ''; S.custPhone = o.cust.p || ''; S.custAddr = '';
   }
   const ar = (o.mode === 'delivery' && o.area) ? (S.areas || []).find(a => a.name === o.area) : null;
   /* رسوم التوصيل: اللي العميل شافه هو اللي بيمشي. لو المنطقة في الكاشير برسوم مختلفة
@@ -4542,22 +4702,23 @@ function saveOrder() {
     const areaName = areaEl ? areaEl.value : S.custArea;
     if (S.areas.length && !areaName) { toast('اختر منطقة التوصيل أولًا'); return; }
     const ar = S.areas.find(x => x.name === areaName);
-    const feeEl = $('#cFee');
-    const typedFee = feeEl ? (+feeEl.value || 0) : (+S.custFee || 0);
-    cust = {n: n.trim(), p: p.trim(), a: a.trim(), area: ar ? ar.name : '', fee: ar ? ar.fee : typedFee};
+    cust = {n: n.trim(), p: p.trim(), a: a.trim(), area: ar ? ar.name : '', fee: posFee()};
   } else {
     const n2 = (($('#cName') || {}).value || '').trim();
     const p2 = (($('#cPhone') || {}).value || '').trim();
     if (n2 || p2) cust = {n: n2, p: p2, a: '', area: '', fee: 0};
   }
   const items = Object.values(S.cart).map(l => ({n: l.n, q: l.q, p: l.p}));
-  const extraFee = S.type === 'delivery' ? (cust ? (+cust.fee || 0) : 0) : (+POS_DEL || 0);
+  /* نفس رقم خانة خدمة التوصيل هو اللي يدخل في الفاتورة — مفيش حساب تاني في التأكيد */
+  const extraFee = posFee();
   if (extraFee > 0) items.push({n: 'توصيل' + (cust && cust.area ? ' (' + cust.area + ')' : ''), q: 1, p: extraFee});
   if (S.editOrder) {
     const ed = S.editOrder, ecur = dayOrders(ed.d);
     const hit = ecur.find(o => o.no === ed.no);
     if (!hit) { S.editOrder = null; S.cart = {}; closeSheet(); render(); toast('الأوردر ده مش موجود — يمكن اتقفل أو اتلغى'); return; }
-    const ps = (S.type === 'takeaway' || !payLaterNow()) ? 'paid' : 'due';
+    /* تيك أواي مش بيتضاف للطلبات المفتوحة، إلا لو كان أوردر مفتوح أصلاً واتعدّل تيك أواي */
+    const wasDue = !isPaid(hit);
+    const ps = (S.type === 'takeaway') ? (wasDue ? 'due' : 'paid') : (payLaterNow() ? 'due' : 'paid');
     const upd = Object.assign({}, hit, {items, total: t.total + extraFee, pay: S.payM, type: S.type, note: note.trim(), ps, st: (S.type === 'takeaway' ? 'done' : (hit.st || 'prep')), u: Date.now()});
     if (cust) upd.cust = cust; else delete upd.cust;
     if (S.type === 'delivery' && S.rider) upd.rider = S.rider; else delete upd.rider;
@@ -4641,7 +4802,17 @@ function workerSheet(id) {
 /* ---------- actions ---------- */
 function arm(key, again) { if (armed === key) { armed = null; return true; } armed = key; render(); again && again(); setTimeout(() => { if (armed === key) { armed = null; render(); } }, 3500); return false; }
 
-document.addEventListener('change', e => { if (e.target.id === 'cArea') { S.custArea = e.target.value; if (sheetOpen()) openCart(); } });
+document.addEventListener('change', e => {
+  if (e.target && e.target.id === 'cArea') {
+    S.custArea = e.target.value;
+    /* أول ما يختار منطقة، رسومها تنزل في خانة خدمة التوصيل وتتحسب في الإجمالي على طول */
+    const a = (S.areas || []).find(x => x.name === S.custArea);
+    POS_DEL = a ? String(+a.fee || 0) : '';
+    S.custFee = POS_DEL;
+    syncTotals(); padHead();
+    if (sheetOpen()) openCart();
+  }
+});
 document.addEventListener('change', e => { if (e.target.id === 'uR' && PRESETS[e.target.value]) document.querySelectorAll('.uperm').forEach(c => c.checked = PRESETS[e.target.value].includes(c.value)); });
 document.addEventListener('change', e => { if (e.target && e.target.id === 'prMode') { prSaveCfg({mode: e.target.value}); toast('تم اختيار ' + (e.target.value === 'tspl' ? 'TSPL' : 'ESC/POS')); } });
 
@@ -4651,7 +4822,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t && t.closest && t.closest('#restForm')) restDraftSave(t);
   if (t && t.id === 'posQ') { POS_Q = t.value || ''; renderPOS(); }
-  if (t && t.id === 'posDelFee') { POS_DEL = t.value; S.custFee = t.value; const tt = cartTotals(); const box = document.querySelector('#posTotals'); if (box) { const bs = box.querySelectorAll('.tbox b'); if (bs.length >= 2) bs[bs.length - 1].textContent = money(tt.total + (+POS_DEL || 0)); } return; }
+  if (t && t.id === 'posDelFee') { POS_DEL = t.value; S.custFee = t.value; syncTotals(); padHead(); return; }
 });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -4839,7 +5010,12 @@ document.addEventListener('click', async e => {
     case 'quickdec': { const c = S.cart[id]; if (c) { c.q--; if (c.q <= 0) delete S.cart[id]; } render(); break; }
     case 'inc': S.cart[id].q++; render(); if (sheetOpen()) openCart(); break;
     case 'dec': S.cart[id].q--; if (S.cart[id].q <= 0) delete S.cart[id]; render(); if (sheetOpen()) openCart(); break;
-    case 'otype': S.type = v; S.payLater = null; S.note = ($('#oNote') || {}).value || ''; render(); if (sheetOpen()) openCart(); break;
+    case 'otype': S.type = v; S.payLater = null; S.note = ($('#oNote') || {}).value || '';
+      /* خدمة التوصيل بتاعة الدليفري بس — لو غيّر النوع لصالة أو تيك أواي بنشيلها عشان ماتتحسبش بالغلط */
+      if (v !== 'delivery') { POS_DEL = ''; S.custFee = ''; }
+      else if (POS_DEL === '' && S.custArea) { const a0 = (S.areas || []).find(x => x.name === S.custArea); if (a0) { POS_DEL = String(+a0.fee || 0); S.custFee = POS_DEL; } }
+      render(); if (sheetOpen()) openCart(); break;
+    case 'posordf': POS_ORDF = v; renderPosOrders(); break;
     case 'padkey': {
       if (POS_PAD === 'fee') {
         if (v === 'C') { POS_DEL = ''; S.custFee = ''; }
@@ -5346,20 +5522,32 @@ function dzReadable(base, bg) {
 }
 function dzNorm(d) {
   d = (d && typeof d === 'object') ? d : {};
+  /* التصميم ممكن يوصل من اللوحة بشكل مسطّح أو جوه colors، أو كـ JSON نصّي —
+     بنقراه كله عشان التصميم مايضيعش في الطريق */
+  const c = (d.colors && typeof d.colors === 'object') ? d.colors : {};
+  const pick = (...ks) => { for (const k of ks) { if (d[k] !== undefined && d[k] !== null && d[k] !== '') return d[k]; if (c[k] !== undefined && c[k] !== null && c[k] !== '') return c[k]; } return ''; };
   const tabs = dzTabs();
-  const num = (v, lo, hi) => { let n = Number(v); if (!isFinite(n) || n <= 0) n = 1; return Math.round(Math.min(hi, Math.max(lo, n)) * 100) / 100; };
+  const num = (v, lo, hi) => { let n = Number(v); if (!isFinite(n) || n <= 0) n = 1; if (n > 3) n = n / 100; return Math.round(Math.min(hi, Math.max(lo, n)) * 100) / 100; };
   return {
-    bg: dzHex(d.bg), head: dzHex(d.head), surface: dzHex(d.surface), ink: dzHex(d.ink), accent: dzHex(d.accent),
-    fs: num(d.fs, 0.8, 1.35), card: num(d.card, 0.8, 1.35),
-    navTop: !!d.navTop,
+    bg: dzHex(pick('bg', 'bgColor', 'background')), head: dzHex(pick('head', 'header', 'headColor')), surface: dzHex(pick('surface', 'surfaceColor', 'cardColor')), ink: dzHex(pick('ink', 'text', 'textColor')), accent: dzHex(pick('accent', 'primary', 'accentColor', 'color')),
+    fs: num(pick('fs', 'fontScale', 'fontSize'), 0.8, 1.35), card: num(pick('card', 'cardScale'), 0.8, 1.35),
+    navTop: !!(d.navTop || d.navOnTop),
     order: Array.isArray(d.order) ? d.order.filter(t => tabs.indexOf(t) >= 0) : [],
     hide: Array.isArray(d.hide) ? d.hide.filter(t => tabs.indexOf(t) >= 0 && t !== 'home') : [],
-    showLogo: !!d.showLogo
+    showLogo: !!(d.showLogo || d.logo)
   };
 }
-function dzSaved() {
-  try { const r = ((S.x2 && S.x2['x2-meta']) || {}).rest || {}; return dzNorm(r.design); } catch (e) { return dzNorm(null); }
+function dzHasColors(d) { return !!(d && (d.bg || d.head || d.surface || d.ink || d.accent)); }
+/* مكان التصميم المحفوظ: rest.design (زي اللوحة)، أو design على مستند x2-meta، أو نص JSON */
+function dzRawDesign() {
+  try {
+    const xm = (S.x2 && S.x2['x2-meta']) || {};
+    let d = (xm.rest && xm.rest.design != null) ? xm.rest.design : (xm.design != null ? xm.design : null);
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = null; } }
+    return d;
+  } catch (e) { return null; }
 }
+function dzSaved() { return dzNorm(dzRawDesign()); }
 function dzGet() { return DZ_LIVE || dzSaved(); }
 function dzLogoNow(r) { if (DZ_LOGO !== null) return DZ_LOGO; return (r && r.logo) || ''; }
 /* تطبيق التصميم: متغيرات على جذر الصفحة بس، فمفيش أي حاجة في الكود بتتغيّر */
@@ -5678,11 +5866,11 @@ function applyRest() {
     document.title = nm ? ('حسابات ' + nm) : 'حسابات المطعم';
     const th = uiThemeId(r.theme);
     applyUiTheme(th);
-    /* اللون الحر بيشتغل مع الشكل الافتراضي؛ لو مختار شكل جاهز الشكل هو اللي بيحكم */
-    applyRestColor(th ? '' : r.color);
-    /* تصميم المطعم من شاشة «تصميم» بيكسب فوق الشكل الجاهز وفوق اللون الحر */
+    /* تصميم المطعم من شاشة «تصميم» / لوحة التحكم بيكسب فوق الشكل الجاهز وفوق اللون الحر،
+       واللون الحر (لون المطعم) بيفضل شغّال لو التصميم مش حاطط ألوان. */
     const dd = dzGet();
     dzApply(dd);
+    if (!dzHasColors(dd)) applyRestColor(th ? '' : r.color);
     dzHeaderLogo(dzLogoNow(r), dd.showLogo);
     applyBrand(nm, String(mt.icon192 || r.icon192 || ''), String(mt.icon512 || r.icon512 || mt.icon192 || r.icon192 || ''));
   } catch (e) {}
