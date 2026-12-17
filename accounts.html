@@ -278,7 +278,7 @@ nav button{position:relative}
 .posOrdTable th{opacity:.7;font-weight:700;text-align:right;padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.2)}
 .posOrdTable td{padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
 .posTotals .tbox{display:flex;flex-direction:column;line-height:1.2;min-width:76px}
-.posTotals .tbox span{font-size:11px;opacity:.75}
+.posTotals .tbox span{font-size:13px;opacity:.75}
 .posTotals .tbox b{font-size:17px}
 .posTotals .btn{background:var(--accent);color:var(--accent-ink,#fff);border:0;margin-inline-start:auto}
 /* كثافة الأصناف في التوزيع الجديد (بتبقى فوق قواعد الشاشة الكبيرة القديمة) */
@@ -377,7 +377,10 @@ header{border-bottom:3px solid var(--accent)}
 .pcHead b{color:var(--ink)!important;font-size:clamp(14px,1vw,18px)}
 .pcHead span{color:var(--muted)!important;opacity:1!important}
 .pcCols{color:var(--muted)!important;opacity:1!important;border-bottom:1px solid var(--app-line)!important}
-.pcline{border-bottom:1px solid var(--app-line)!important;color:var(--ink)!important;font-size:clamp(13px,0.95vw,17px)}
+.pcline{border-bottom:1px solid var(--app-line)!important;color:var(--ink)!important;font-size:clamp(14px,1.05vw,19px)!important}
+.pcline .cq b{font-size:clamp(16px,1.15vw,20px)!important}
+.pcCols{font-size:clamp(11.5px,0.85vw,14px)!important}
+.pcHead b{font-size:clamp(16px,1.1vw,20px)!important}
 .pcline .cq button{width:clamp(30px,2.1vw,38px)!important;height:clamp(30px,2.1vw,38px)!important;background:var(--soft)!important;color:var(--accent-text,var(--accent))!important;border:1px solid var(--app-line)!important;font-size:clamp(15px,1.1vw,20px)!important;touch-action:manipulation}
 .pcline .cx{background:#fdecea!important;color:#8a1c1c!important;border:1px solid #f2c9c4!important;width:clamp(28px,1.9vw,34px)!important;height:clamp(28px,1.9vw,34px)!important}
 .pcEmpty{color:var(--muted)!important;opacity:1!important}
@@ -462,6 +465,7 @@ body.pos-tab{padding-bottom:0!important}
 .posCart .pcList,.posOrders{overflow:auto}
 #t-pos.posx #items{padding-bottom:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 .posMain::after{display:none!important}
+.posMain .posHead{display:none!important}
 .posCats{grid-area:cats!important;min-height:0;overflow:auto}
 .posSide{grid-area:pad!important;min-height:0;overflow:auto;align-self:end;justify-content:flex-end}
 .posMain{grid-area:items!important;min-height:0}
@@ -484,36 +488,36 @@ body.pos-tab{padding-bottom:0!important}
 }
 
 /* ===== الكاشير: من غير آلة، كروت ثابتة الحجم، والمربع تحت ملزوق في الآخر ===== */
-.posSide{display:none!important}
+.posSide{display:flex!important;grid-area:pad!important;min-height:0;overflow:hidden!important;align-self:stretch!important;justify-content:flex-end!important;gap:5px!important}
 .posx{height:calc(100vh - 148px)!important;height:calc(100dvh - 148px)!important;min-height:420px!important;
   grid-template-columns:clamp(150px,9vw,230px) minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-areas:"top top top" "cats items items" "cats cart orders" "cats tot tot"!important;
-  grid-template-rows:max-content minmax(0,1fr) max-content max-content!important}
+  grid-template-areas:"top top top" "cats items items" "pad cart orders" "pad tot tot"!important;
+  grid-template-rows:max-content var(--menuH,minmax(0,1fr)) max-content max-content!important}
 .posCats{grid-area:cats!important;min-height:0;overflow:auto}
 .posMain{grid-area:items!important;min-height:0}
 .posCart{grid-area:cart!important}
 .posOrders{grid-area:orders!important}
 .posTotals{grid-area:tot!important}
-.posCart,.posOrders{height:clamp(118px,14vh,178px)!important;min-height:0!important}
-.posCart .pcList{max-height:none!important}
+.posCart,.posOrders{height:var(--cartH,clamp(150px,19vh,212px))!important;max-height:none!important;min-height:0!important}
+.posCart .pcList{max-height:none!important;padding-bottom:10px!important;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 12px);mask-image:linear-gradient(to top,transparent 0,#000 12px)}
 /* كروت ثابتة: نفس الحجم بالظبط قبل وبعد الاختيار */
-#t-pos.posx #items{flex:1 1 auto!important;height:auto!important;grid-auto-rows:minmax(76px,1fr)!important;align-content:stretch!important;gap:clamp(6px,0.5vw,10px)!important}
-#t-pos.posx #items .item{height:100%!important;max-height:124px!important;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:7px 9px!important;border-width:1px!important}
+#t-pos.posx #items{flex:1 1 auto!important;height:auto!important;grid-auto-rows:clamp(62px,8vh,86px)!important;align-content:start!important;gap:clamp(5px,0.45vw,9px)!important}
+#t-pos.posx #items .item{height:100%!important;max-height:none!important;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:7px 9px!important;border-width:1px!important}
 #t-pos.posx #items .item.sel{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent) inset!important}
 #t-pos.posx #items .item:active,#t-pos.posx #items .item:focus{transform:none!important}
-#t-pos.posx #items .item .itop b{font-size:clamp(13px,0.9vw,17px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:break-word!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#t-pos.posx #items .item .p{font-size:clamp(12px,0.85vw,16px)!important;padding:1px 8px!important;margin-top:auto;align-self:flex-start}
-#t-pos.posx #items .item .qbadge{position:absolute!important;bottom:5px;inset-inline-end:5px;top:auto!important;z-index:2;font-size:11px!important;padding:1px 4px!important}
-#t-pos.posx #items .item .qbtn{width:19px!important;height:19px!important;font-size:11px!important}
-#t-pos.posx #items{grid-template-columns:repeat(auto-fill,minmax(clamp(130px,8.5vw,180px),1fr))!important}
+#t-pos.posx #items .item .itop b{font-size:clamp(12px,0.82vw,15.5px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:break-word!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#t-pos.posx #items .item .p{font-size:clamp(10.5px,0.74vw,13px)!important;padding:1px 6px!important;margin-top:auto;align-self:flex-start}
+#t-pos.posx #items .item .qbadge{position:absolute!important;bottom:4px;inset-inline-end:4px;top:auto!important;z-index:2;font-size:10px!important;padding:1px 3px!important;gap:1px!important}
+#t-pos.posx #items .item .qbtn{width:16px!important;height:16px!important;font-size:10px!important}
+#t-pos.posx #items{grid-template-columns:repeat(auto-fill,minmax(clamp(112px,7vw,148px),1fr))!important}
 /* سطور الطلب الحالي: اسم في سطر واحد أو اتنين، مش حرف حرف */
 .pcline,.pcCols{grid-template-columns:minmax(120px,1fr) clamp(66px,4.6vw,96px) clamp(58px,4vw,80px) clamp(60px,4.2vw,88px) clamp(26px,1.8vw,32px)!important}
-.pcline .cn{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.2!important;font-size:clamp(12px,0.9vw,16px)!important}
+.pcline .cn{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.25!important;font-size:clamp(14px,1.05vw,19px)!important}
 /* المربع السفلي: تلات خانات + خانة خدمة التوصيل */
 .posTotals{display:flex;align-items:center;gap:clamp(8px,1vw,20px);justify-content:space-between!important}
 .posTotals .tdel{min-width:clamp(110px,9vw,170px)}
-.posTotals .tdel label{font-size:11px;color:var(--muted)}
-.posTotals .tdel input{width:100%;border:1px solid var(--app-line);border-radius:9px;padding:5px 8px;font-size:clamp(14px,1vw,18px);font-weight:800;color:var(--ink);background:#fff;text-align:center}
+.posTotals .tdel label{font-size:13px;color:var(--muted)}
+.posTotals .tdel input{width:100%;border:1px solid var(--app-line);border-radius:9px;padding:5px 8px;font-size:clamp(16px,1.15vw,20px);font-weight:800;color:var(--ink);background:#fff;text-align:center}
 /* نافذة تأكيد الطلب: صغيرة في النص زي نافذة الدفع */
 .sheet.sheetdim{align-items:center!important;justify-content:center!important;padding:16px}
 .sheet-card.sheetmini{max-width:min(94vw,460px)!important;max-height:min(88vh,600px)!important;border-radius:18px!important;padding:14px 16px!important;margin:auto!important;animation:none!important}
@@ -523,24 +527,93 @@ body.pos-tab{padding-bottom:0!important}
 .sheet-card.sheetmini input,.sheet-card.sheetmini select{padding:8px 10px!important;font-size:15px!important;border-radius:10px!important}
 .sheet-card.sheetmini .posTot{border-top:1px solid var(--line);padding-top:10px;align-items:center}
 .sheet-card.sheetmini #cartTotalNum{font-size:clamp(20px,1.6vw,26px);color:var(--accent-text,var(--accent))}
-.posCust{display:flex;gap:8px;align-items:flex-end;background:#fff;border:1px solid var(--app-line);border-radius:12px;padding:6px 8px;margin:0 0 6px}
+.posTopIn{display:contents}
+.posCust{display:flex;gap:6px;align-items:flex-end;background:transparent;border:0;padding:0;margin:0;flex:0 1 auto;max-width:min(62%,1000px)}
 .posCust .fld{display:flex;flex-direction:column;gap:2px;min-width:0}
 .posCust .fld label{font-size:11px;color:var(--muted);font-weight:700}
 .posCust .fld input,.posCust .fld select{border:1px solid var(--app-line);border-radius:8px;padding:5px 8px;font-size:14px;background:#fff;color:var(--ink);width:100%;min-width:0}
-.posCust .fld.n{flex:1 1 26%}.posCust .fld.p{flex:0 0 20%}.posCust .fld.a{flex:1 1 30%}.posCust .fld.ar{flex:0 0 16%}
-.posCust .st{font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap;align-self:center}
+.posCust .fld.n{flex:1 1 20%}.posCust .fld.p{flex:0 0 15%}.posCust .fld.a{flex:1 1 46%}.posCust .fld.ar{flex:0 0 17%}
+.posCust .st{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap;align-self:center}
+.posSearch{flex:0 0 auto!important;max-width:clamp(200px,15vw,300px)!important;width:clamp(200px,15vw,300px)!important}
+.posHead{justify-content:space-between}
 .posCust .st.ok{background:#e7f7ec;color:#187a3c}
 @media (max-height:860px){
   .posCust{padding:4px 6px;gap:6px}
   .posCust .fld label{display:none}
-  .posCust .fld input,.posCust .fld select{padding:4px 7px;font-size:13px}
+  .posCust .fld input,.posCust .fld select{padding:4px 7px;font-size:12.5px}
   .posCust .st{font-size:11px;padding:4px 9px}
-  .posCart,.posOrders{height:clamp(96px,13vh,150px)!important}
+  
 }
-.posTotals .tbox b{font-size:clamp(15px,1.1vw,21px)}
-.posTotals .posSaveBtn{margin-inline-start:0;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:clamp(8px,0.8vh,13px) clamp(20px,2vw,40px);font-size:clamp(14px,1vw,19px);font-weight:800;min-width:clamp(110px,9vw,170px);box-shadow:0 6px 18px #0002;cursor:pointer}
+.posSide .posQty{display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;padding:4px 6px!important;line-height:1.15}
+.posSide .posQty span{font-size:clamp(10px,0.72vw,13px)!important;color:var(--muted);text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.posSide .posQty b{font-size:clamp(16px,1.2vw,22px)!important}
+.posSide .posPad button[data-v="x"]{font-size:clamp(12px,0.85vw,16px)!important}
+.posTotals .tbox b{font-size:clamp(17px,1.3vw,24px)}
+.posTotals .posSaveBtn{margin-inline-start:0;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:clamp(8px,0.8vh,13px) clamp(20px,2vw,40px);font-size:clamp(16px,1.1vw,21px);font-weight:800;min-width:clamp(110px,9vw,170px);box-shadow:0 6px 18px #0002;cursor:pointer}
 .cartbar{display:none!important}
 body.pos-tab{padding-bottom:0!important}
+</style>
+<style id="uiThemes">
+/* ===== أشكال البرنامج (Themes) =====
+   كل شكل = مجموعة ألوان واحدة (خلفية/سطح/حدود/نص/لون تمييز).
+   المقاسات والتخطيط زي ما هما في كل الأشكال. الشكل الافتراضي (البرتقالي)
+   مالوش data-ui، فلو مفيش اختيار مفيش أي حاجة بتتغيّر. */
+:root[data-ui="copper"]{--ui-bg:#15161a;--ui-surface:#1e2026;--ui-surface2:#25282f;--ui-ink:#f2efe9;--ui-muted:#a09a90;--ui-line:#33373f;--ui-accent:#c98a3f;--ui-accent-ink:#141414;--ui-accent-text:#e0a458;--ui-soft:#2c2a25;--ui-radius:12px;--ui-shadow:0 2px 10px rgba(0,0,0,.35);--ui-head:0 1px 0 rgba(255,255,255,.04);color-scheme:dark}
+:root[data-ui="olive"]{--ui-bg:#f2ece1;--ui-surface:#fffdf7;--ui-surface2:#f7f2e7;--ui-ink:#1d2a24;--ui-muted:#5f6f64;--ui-line:#ddd4c2;--ui-accent:#1f5f45;--ui-accent-ink:#ffffff;--ui-accent-text:#1f5f45;--ui-soft:#e6efe8;--ui-radius:14px;--ui-shadow:0 2px 8px rgba(31,60,45,.08);--ui-head:0 1px 0 rgba(0,0,0,.04);color-scheme:light}
+:root[data-ui="graphite"]{--ui-bg:#101214;--ui-surface:#181b1f;--ui-surface2:#20242a;--ui-ink:#f4f6f8;--ui-muted:#98a1ab;--ui-line:#2a2f36;--ui-accent:#c9f24d;--ui-accent-ink:#12140f;--ui-accent-text:#c9f24d;--ui-soft:#242a25;--ui-radius:10px;--ui-shadow:0 2px 12px rgba(0,0,0,.45);--ui-head:0 1px 0 rgba(255,255,255,.05);color-scheme:dark}
+:root[data-ui="navy"]{--ui-bg:#0d1522;--ui-surface:#131d2c;--ui-surface2:#1a2739;--ui-ink:#e9f1fa;--ui-muted:#90a3b9;--ui-line:#23324a;--ui-accent:#4f9dff;--ui-accent-ink:#07121f;--ui-accent-text:#7fb6ff;--ui-soft:#16273c;--ui-radius:12px;--ui-shadow:0 2px 12px rgba(0,0,0,.4);--ui-head:0 1px 0 rgba(255,255,255,.05);color-scheme:dark}
+:root[data-ui="wine"]{--ui-bg:#170e11;--ui-surface:#211317;--ui-surface2:#2b1a1f;--ui-ink:#f7eced;--ui-muted:#b39aa0;--ui-line:#3a232a;--ui-accent:#e2556b;--ui-accent-ink:#1a0b0e;--ui-accent-text:#ef8093;--ui-soft:#33202a;--ui-radius:12px;--ui-shadow:0 2px 12px rgba(0,0,0,.4);--ui-head:0 1px 0 rgba(255,255,255,.04);color-scheme:dark}
+:root[data-ui="teal"]{--ui-bg:#eef6f7;--ui-surface:#ffffff;--ui-surface2:#f3fafb;--ui-ink:#0f2429;--ui-muted:#587078;--ui-line:#cfe1e4;--ui-accent:#0e7c86;--ui-accent-ink:#ffffff;--ui-accent-text:#0b6169;--ui-soft:#dff0f1;--ui-radius:14px;--ui-shadow:0 2px 8px rgba(10,70,80,.08);--ui-head:0 1px 0 rgba(0,0,0,.04);color-scheme:light}
+:root[data-ui="purple"]{--ui-bg:#14101f;--ui-surface:#1c1729;--ui-surface2:#251e35;--ui-ink:#f1ecfa;--ui-muted:#a79ab8;--ui-line:#332a47;--ui-accent:#a78bfa;--ui-accent-ink:#150e26;--ui-accent-text:#bfa8ff;--ui-soft:#2a2140;--ui-radius:12px;--ui-shadow:0 2px 12px rgba(0,0,0,.4);--ui-head:0 1px 0 rgba(255,255,255,.05);color-scheme:dark}
+:root[data-ui="gold"]{--ui-bg:#f7f1e3;--ui-surface:#fffdf6;--ui-surface2:#fbf6ea;--ui-ink:#241c0e;--ui-muted:#6f6046;--ui-line:#e4d6b8;--ui-accent:#a8791b;--ui-accent-ink:#1a1206;--ui-accent-text:#7a5a10;--ui-soft:#f4e9cf;--ui-radius:14px;--ui-shadow:0 2px 8px rgba(90,70,20,.10);--ui-head:0 1px 0 rgba(0,0,0,.04);color-scheme:light}
+/* ربط متغيرات البرنامج بمتغيرات الشكل */
+:root[data-ui]{--bg:var(--ui-bg);--card:var(--ui-surface);--line:var(--ui-line);--ink:var(--ui-ink);--muted:var(--ui-muted);--accent:var(--ui-accent);--accent-ink:var(--ui-accent-ink);--accent-text:var(--ui-accent-text);--soft:var(--ui-soft);--app-bg:var(--ui-bg);--app-line:var(--ui-line);--pos-bg:var(--ui-bg)}
+/* الأسطح اللي كانت أبيض/أسود ثابت في شاشة الكاشير */
+:root[data-ui] body{background:var(--ui-bg)!important;color:var(--ui-ink)!important}
+:root[data-ui] header{background:var(--ui-surface)!important;border-bottom:1px solid var(--ui-line)!important;box-shadow:var(--ui-head)!important}
+:root[data-ui] nav{background:var(--ui-surface)!important;border-top:1px solid var(--ui-line)!important;box-shadow:0 -2px 12px rgba(0,0,0,.18)!important}
+:root[data-ui] .posx{background:var(--ui-bg)!important;border:0!important;padding:10px!important}
+:root[data-ui] .posTop{background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;border-radius:var(--ui-radius)!important;box-shadow:var(--ui-shadow)!important}
+:root[data-ui] .posPt span{color:var(--ui-muted)!important}
+:root[data-ui] .posPt b{color:var(--ui-ink)!important;font-weight:800!important}
+:root[data-ui] .posType{background:var(--ui-surface2)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;font-weight:800!important}
+:root[data-ui] .posType[aria-pressed="true"]{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important;border-color:var(--ui-accent)!important}
+:root[data-ui] .posCust .fld label{color:var(--ui-muted)!important;font-weight:700!important}
+:root[data-ui] .posCust .fld input,:root[data-ui] .posCust .fld select{background:var(--ui-surface2)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important;border-radius:9px!important}
+:root[data-ui] .posCust .st{background:var(--ui-soft)!important;color:var(--ui-accent)!important;border:1px solid var(--ui-line)!important}
+:root[data-ui] #cats .chip{background:var(--ui-surface)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;font-weight:800!important}
+:root[data-ui] #cats .chip[aria-pressed="true"]{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important;border-color:var(--ui-accent)!important}
+:root[data-ui] #t-pos.posx #items .item{background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;border-radius:var(--ui-radius)!important;box-shadow:var(--ui-shadow)!important}
+:root[data-ui] #t-pos.posx #items .item.sel{background:var(--ui-surface2)!important;border-color:var(--ui-accent)!important;box-shadow:0 0 0 2px var(--ui-accent) inset,var(--ui-shadow)!important}
+:root[data-ui] #t-pos.posx #items .item .itop b{color:var(--ui-ink)!important;font-weight:800!important}
+:root[data-ui] #t-pos.posx #items .item .p{background:var(--ui-soft)!important;color:var(--ui-accent-text)!important;border:1px solid var(--ui-line)!important;border-radius:8px!important;font-weight:800!important}
+:root[data-ui] #t-pos.posx #items .item .qbadge{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important}
+:root[data-ui] .posCart,:root[data-ui] .posOrders,:root[data-ui] .posTotals,:root[data-ui] .posQty,:root[data-ui] .posPad{background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;border-radius:var(--ui-radius)!important;box-shadow:var(--ui-shadow)!important}
+:root[data-ui] .pcHead b{color:var(--ui-ink)!important}
+:root[data-ui] .pcHead span{color:var(--ui-muted)!important;opacity:1!important}
+:root[data-ui] .posOrdersBig th{background:var(--ui-surface)!important;color:var(--ui-muted)!important;border-bottom:1px solid var(--ui-line)!important;opacity:1!important}
+:root[data-ui] .posOrdersBig tbody tr:hover td{background:var(--ui-surface2)!important}
+:root[data-ui] .posOrdersBig td{border-bottom:1px solid var(--ui-line)!important;color:var(--ui-ink)!important}
+:root[data-ui] .pcCols{color:var(--ui-muted)!important;opacity:1!important;border-bottom:1px solid var(--ui-line)!important}
+:root[data-ui] .pcline{border-bottom:1px solid var(--ui-line)!important;color:var(--ui-ink)!important;font-weight:700!important}
+:root[data-ui] .pcline .cq button{background:var(--ui-surface2)!important;color:var(--ui-accent)!important;border:1px solid var(--ui-line)!important}
+:root[data-ui] .pcline .cx{background:var(--ui-surface2)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important}
+:root[data-ui] .posTotals .tbox span{color:var(--ui-muted)!important;font-weight:700!important}
+:root[data-ui] .posTotals .tbox b{color:var(--ui-ink)!important;font-weight:900!important}
+:root[data-ui] .posTotals .tdel input{background:var(--ui-surface2)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important}
+:root[data-ui] .posSaveBtn,:root[data-ui] .pcFoot .btn{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important;box-shadow:none!important;font-weight:900!important}
+:root[data-ui] .posSide .posQty span{color:var(--ui-muted)!important}
+:root[data-ui] .posSide .posQty b{color:var(--ui-ink)!important}
+:root[data-ui] .posSide .posPad button{background:var(--ui-surface2)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important;border-radius:9px!important;font-weight:800!important}
+:root[data-ui] .posSide .posPad button[data-v="x"]{background:var(--ui-accent)!important;color:var(--ui-accent-ink)!important;border-color:var(--ui-accent)!important}
+:root[data-ui] .posViews .btn{background:var(--ui-surface2)!important;color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
+/* كروت اختيار الشكل */
+.uiThemes{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.uiTh{display:flex;flex-direction:column;gap:6px;align-items:stretch;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:7px;cursor:pointer}
+.uiTh[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.uiTh b{font-size:12.5px;font-weight:800;color:var(--ink);text-align:center}
+.uiSw{display:flex;align-items:center;justify-content:center;gap:5px;height:38px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
+.uiSw i{display:block;width:14px;height:14px;border-radius:999px}
 </style>
 <header>
 
@@ -585,16 +658,14 @@ body.pos-tab{padding-bottom:0!important}
 
   <section class="tab" id="t-print" hidden><div id="printBox"></div></section>
   <section class="tab posx" id="t-pos" hidden>
-    <div class="posTop" id="posTop"></div>
+    <div class="posTop" id="posTop"><div class="posTopIn" id="posTopIn"></div><div class="posCust" id="posCust" hidden></div></div>
     <div class="posCats">
       <div class="chips" id="cats" role="group" aria-label="أقسام المنيو"></div>
     </div>
     <div class="posMain">
       <div class="posHead">
         <b id="posCatTitle"></b>
-        <input id="posQ" class="posSearch" type="search" placeholder="بحث عن صنف…" autocomplete="off">
       </div>
-      <div class="posCust" id="posCust" hidden></div>
       <div class="grid" id="items"></div>
     </div>
     <div class="posCart" id="posCart"></div>
@@ -779,7 +850,7 @@ function x2Write(kind, id, docv) {
 const ST_NAMES = {kitchen: 'المطبخ', grill: 'الشواية'};
 const ST_MODE = {delivery: 'دليفري', takeaway: 'تيك أواي', dine: 'صالة', pickup: 'تيك أواي', dinein: 'صالة'};
 const ST_KEY = 'rest-print-v1', ST_STATIONS_KEY = 'rest-stations-v1';
-const ST_CSS = '@page{size:72mm auto;margin:0}html,body{margin:0;background:#fff;color:#000}body{font:700 13pt/1.4 Tahoma,Arial,sans-serif;padding:2mm 7mm;direction:rtl}.st{text-align:center;font-size:22pt;margin-bottom:1.5mm}.bx{border:2px solid #000;border-radius:2mm;text-align:center;padding:.5mm 0;margin:1.2mm auto}.lg{display:inline-block;vertical-align:top}.no{width:42%;font-size:22pt}.ty{width:62%;font-size:17pt}.cu{border:2px solid #000;border-radius:2mm;padding:1mm 2mm;margin:2mm 0;font-size:13pt}.cu div{display:flex;gap:2mm}.cu b{white-space:nowrap}.dt{display:flex;justify-content:space-between;font-size:12pt;margin:1mm 0;padding:0 3mm}.dt span{unicode-bidi:isolate}table{width:100%;border-collapse:collapse;border:2px solid #000;margin-top:1mm}th,td{border:1.5px solid #000;padding:.8mm 1.5mm;text-align:center;font-size:15pt}th{font-size:12pt}td.n{text-align:right}.nt{border:2px solid #000;border-radius:2mm;padding:1mm 2mm;margin-top:2mm;font-size:13pt}.w{font-size:12pt;text-align:center;margin-top:2mm}.rest{border:2px dashed #000;border-radius:2mm;text-align:center;padding:1.2mm 2mm;margin-top:2mm;font-size:12pt}.pg{page-break-after:always}.pg:last-child{page-break-after:auto}';
+const ST_CSS = '@page{size:72mm auto;margin:0}html,body{margin:0;background:#fff;color:#000}body{font:700 14pt/1.4 Tahoma,Arial,sans-serif;padding:2mm 7mm;direction:rtl}.st{text-align:center;font-size:22pt;margin-bottom:1.5mm}.bx{border:2px solid #000;border-radius:2mm;text-align:center;padding:.5mm 0;margin:1.2mm auto}.lg{display:inline-block;vertical-align:top}.no{width:42%;font-size:22pt}.ty{width:62%;font-size:17pt}.cu{border:2px solid #000;border-radius:2mm;padding:1mm 2mm;margin:2mm 0;font-size:14pt}.cu div{display:flex;flex-wrap:wrap;gap:0 2mm;justify-content:space-between;align-items:baseline}.cu span{min-width:0;max-width:100%;overflow-wrap:anywhere;direction:ltr;unicode-bidi:embed}.cu b{white-space:nowrap}.dt{display:flex;justify-content:space-between;font-size:13pt;margin:1mm 0;padding:0 3mm}.dt span{unicode-bidi:isolate}table{width:100%;border-collapse:collapse;border:2px solid #000;margin-top:1mm}th,td{border:1.5px solid #000;padding:.5mm 1.2mm;text-align:center;font-size:17pt;line-height:1.25}th{font-size:13pt}td.n{text-align:right}.nt{border:2px solid #000;border-radius:2mm;padding:1mm 2mm;margin-top:2mm;font-size:14pt}.w{font-size:12pt;text-align:center;margin-top:2mm}.rest{border:2px dashed #000;border-radius:2mm;text-align:center;padding:1.2mm 2mm;margin-top:2mm;font-size:12pt}.pg{page-break-after:always}.pg:last-child{page-break-after:auto}';
 let ST_STATIONS = null;
 const ST_DEF = {on: false, kitchen: '', grill: '', receipt: '', kip: '192.168.0.100', gip: '192.168.0.101', port: 9100, bridge: 'http://127.0.0.1:9101', width: 576, name: '', logo: ''};
 let ST_LOGO_IMG = null;
@@ -966,7 +1037,7 @@ function stTicketHTML(st, o, items, unknown, both) {
   h += '<div class="bx ty">' + esc(mode) + '</div>';
   h += '<div class="cu"><div><b>اسم العميل:</b><span>' + esc(c.n || '') + '</span></div><div><b>رقم العميل:</b><span>' + esc(c.p || '') + '</span></div>' + (o.type === 'delivery' && c.a ? '<div><b>العنوان:</b><span>' + esc(c.a) + '</span></div>' : '') + '</div>';
   h += '<div class="dt"><span>' + stDate(o.t) + '</span><span>' + esc(stTime(o.t)) + '</span></div>';
-  h += '<table><tr><th style="width:22%">الكمية</th><th>اسم الصنف</th></tr>';
+  h += '<table><tr><th style="width:15%">الكمية</th><th>اسم الصنف</th></tr>';
   items.forEach(i => { h += '<tr><td>' + esc(String(i.q)) + '</td><td class="n">' + esc(i.n) + '</td></tr>'; });
   h += '</table>';
   if (unknown) h += '<div class="w">بدون قسم: راجع الأصناف</div>';
@@ -2006,6 +2077,12 @@ function listen(path, apply) {
 }
 /* ---------- التخزين المحلي: مفيش سيرفر خالص، كل حاجة على الجهاز ---------- */
 const DB_KEY = 'rest-offline-v1';
+/* الشكل المحفوظ بيتطبق قبل أول رسم عشان مفيش وميض باللون القديم */
+try {
+  const _db0 = JSON.parse(localStorage.getItem(DB_KEY) || '{}') || {};
+  const _r0 = (((_db0.days || {})['x2-meta']) || {}).rest || {};
+  applyUiTheme(_r0.theme);
+} catch (e) {}
 let authUser = null;
 let LOCAL = null;
 const LISTENERS = {};
@@ -2440,7 +2517,8 @@ function applyRestMeta(m) {
     addr: keep('addr'),
     footer: keep('footer'),
     logo: keep('logo'),
-    color: keep('color')
+    color: keep('color'),
+    theme: keep('theme')
   });
   S.x2 = S.x2 || {}; S.x2['x2-meta'] = cur;
   LOCAL.days = LOCAL.days || {}; LOCAL.days['x2-meta'] = cur;
@@ -2585,14 +2663,14 @@ function renderPOS() {
   const q = String(POS_Q || '').trim();
   const items = S.menu.filter(i => i.cat === S.cat && !i.off && (!q || String(i.name).indexOf(q) >= 0));
   const catTitle = $('#posCatTitle');
-  if (catTitle) catTitle.textContent = S.cat ? (S.cat + ' · ' + n0(items.length) + ' صنف') : '';
+  if (catTitle) catTitle.textContent = S.cat || '';
   $('#items').innerHTML = !S.menu.length ? '<div class="empty">المنيو لسه فاضي — الأصناف بتتضاف من لوحة التحكم وبتظهر هنا لوحدها.</div>' : items.map(i => {
     const q2 = S.cart[i.id] ? S.cart[i.id].q : 0;
     return `<div class="item${i.off ? ' off' : ''}${POS_SEL === i.id ? ' sel' : ''}" role="button" tabindex="0" data-act="add" data-id="${esc(i.id)}"><div class="itop${String(i.name || '').length > 14 ? ' long' : ''}"><b>${esc(i.name)}</b>${q2 ? `<span class="qbadge"><button type="button" class="qbtn" data-act="quickdec" data-id="${esc(i.id)}" aria-label="نقص واحد">−</button><b class="num">×${n0(q2)}</b><button type="button" class="qbtn" data-act="inc" data-id="${esc(i.id)}" aria-label="زيادة واحد">+</button></span>` : ''}</div><span class="itemfoot"><span class="p num">${money(i.price)}</span></span></div>`;
   }).join('');
   renderPosChrome(items);
 }
-let POS_Q = '', POS_SEL = null, POS_QTY = '', POS_DEL = '';
+let POS_Q = '', POS_SEL = null, POS_QTY = '', POS_DEL = '', POS_PAD = '';
 function posNextNo() {
   try { return dayOrders(bizDay()).reduce((m, o) => Math.max(m, +o.no || 0), 0) + 1; } catch (e) { return 1; }
 }
@@ -2605,8 +2683,43 @@ function posOrdersHTML() {
       : '<tr><td colspan="5" style="opacity:.7">لا يوجد طلبات النهاردة</td></tr>') +
     '</tbody></table>';
 }
+function fitMenuRows() {
+  const px = document.querySelector('.posx');
+  const main = document.querySelector('.posMain'), items = $('#items'), top = $('#posTop'), cart = $('#posCart'), ord = $('#posOrders'), tot = $('#posTotals');
+  if (!px || !main || !items || !top || !cart || !ord || !tot) return;
+  px.style.removeProperty('--menuH'); px.style.removeProperty('--cartH');
+  const cards = items.querySelectorAll('.item');
+  if (!cards.length || !items.offsetParent) return;
+  const rowH = main.getBoundingClientRect().height;
+  const itemsH = items.getBoundingClientRect().height;
+  const cardH = cards[0].getBoundingClientRect().height;
+  const g = parseFloat(getComputedStyle(items).rowGap) || 8;
+  if (!cardH || !rowH || !itemsH) return;
+  const headH = rowH - itemsH;
+  let rows = Math.floor((itemsH + g) / (cardH + g));
+  if (rows < 1) rows = 1;
+  const snapped = Math.round(rows * cardH + (rows - 1) * g);
+  if (snapped >= itemsH - 1) return;
+  px.style.setProperty('--menuH', Math.round(snapped + headH) + 'px');
+  const rem = Math.round(itemsH - snapped);
+  const panelH = Math.max(cart.getBoundingClientRect().height, ord.getBoundingClientRect().height);
+  if (rem > 0 && panelH > 0) px.style.setProperty('--cartH', Math.round(panelH + rem) + 'px');
+}
+function padHead() {
+  const box = $('#posQty'); if (!box) return;
+  const line = (POS_SEL && S.cart[POS_SEL]) ? S.cart[POS_SEL] : null;
+  if (POS_PAD === 'fee') box.innerHTML = '<span>خدمة توصيل</span><b class="num">' + (POS_DEL === '' ? '0' : esc(String(POS_DEL))) + '</b>';
+  else if (line) box.innerHTML = '<span>كمية: ' + esc(String(line.n || '').slice(0, 18)) + '</span><b class="num">' + (POS_QTY || n0(line.q)) + '</b>';
+  else box.innerHTML = '<span>اختار صنف أو خدمة التوصيل</span><b class="num">—</b>';
+}
+function syncTotals() {
+  const t = cartTotals(), del = +POS_DEL || 0;
+  const bs = document.querySelectorAll('#posTotals .tbox b');
+  if (bs.length >= 2) { bs[0].textContent = money(t.total); bs[bs.length - 1].textContent = money(t.total + del); }
+  const inp = $('#posDelFee'); if (inp) inp.value = POS_DEL === '' ? '' : String(POS_DEL);
+}
 function renderPosChrome(items) {
-  const top = $('#posTop');
+  const top = $('#posTopIn') || $('#posTop');
   const cust = S.cust || {};
   const openN = dayOrders(bizDay()).filter(o => !o.x).length;
   const TYPES = [['takeaway', 'تيك أواي'], ['delivery', 'دليفري'], ['dine', 'صالة']];
@@ -2619,9 +2732,10 @@ function renderPosChrome(items) {
     '<div class="posPt" style="margin-inline-start:auto"><span>المطعم</span><b>' + esc(restName() || '') + '</b></div>';
   const side = $('#posSide');
   if (side) side.innerHTML =
-    '<div class="posQty"><span>الكمية</span><b class="num">' + (POS_QTY || '0') + '</b></div>' +
+    '<div class="posQty" id="posQty"></div>' +
     '<div class="posPad">' + ['7','8','9','4','5','6','1','2','3','C','0','x'].map(k =>
-      '<button type="button" data-act="padkey" data-v="' + k + '">' + (k === 'x' ? '×' : k) + '</button>').join('') + '</div>';
+      '<button type="button" data-act="padkey" data-v="' + k + '">' + (k === 'x' ? 'تأكيد' : k) + '</button>').join('') + '</div>';
+  padHead();
   const ord = $('#posOrders');
   if (ord) ord.innerHTML = posOrdersHTML();
   const cart = $('#posCart');
@@ -2630,7 +2744,7 @@ function renderPosChrome(items) {
     const tt = cartTotals();
     cart.innerHTML = '<div class="pcHead"><b>الطلب الحالي</b></div>' +
       (lines.length ? '<div class="pcCols"><span>الصنف</span><span style="text-align:center">الكمية</span><span style="text-align:center">السعر</span><span style="text-align:center">الإجمالي</span><span></span></div><div class="pcList">' +
-        lines.map(([id, l]) => '<div class="pcline"><span class="cn' + (String(l.n || '').length > 18 ? ' long' : '') + '">' + esc(l.n) + '</span>' +
+        lines.map(([id, l]) => '<div class="pcline' + (POS_SEL === id ? ' sel' : '') + '" data-id="' + esc(id) + '"><span class="cn' + (String(l.n || '').length > 18 ? ' long' : '') + '">' + esc(l.n) + '</span>' +
           '<span class="cq"><button type="button" data-act="dec" data-id="' + esc(id) + '" aria-label="نقص">−</button><b class="num">' + n0(l.q) + '</b><button type="button" data-act="inc" data-id="' + esc(id) + '" aria-label="زيادة">+</button></span>' +
           '<span class="cp num">' + money(l.p) + '</span>' +
           '<span class="ct num">' + money(l.q * l.p) + '</span>' +
@@ -2647,7 +2761,8 @@ function renderPosChrome(items) {
         '<div class="fld n"><label for="cName">اسم العميل</label><input id="cName" type="text" maxlength="50" placeholder="اسم العميل" value="' + esc(S.custName) + '"></div>' +
         '<div class="fld p"><label for="cPhone">رقم التليفون</label><input id="cPhone" type="tel" inputmode="tel" maxlength="15" dir="ltr" style="text-align:right" placeholder="رقم التليفون" value="' + esc(S.custPhone) + '"></div>' +
         '<div class="fld a"><label for="cAddr">العنوان</label><input id="cAddr" type="text" maxlength="120" placeholder="العنوان" value="' + esc(S.custAddr) + '"></div>' +
-        (S.areas.length ? '<div class="fld ar"><label for="cArea">المنطقة</label><select id="cArea"><option value="">اختر</option>' + S.areas.map(x => '<option value="' + esc(x.name) + '"' + (S.custArea === x.name ? ' selected' : '') + '>' + esc(x.name) + ' (+' + n0(x.fee) + ')</option>').join('') + '</select></div>' : '') +
+        (S.areas.length ? '<div class="fld ar"><label for="cArea">منطقة التوصيل</label><select id="cArea"><option value="">اختر</option>' + S.areas.map(x => '<option value="' + esc(x.name) + '"' + (S.custArea === x.name ? ' selected' : '') + '>' + esc(x.name) + ' (+' + n0(x.fee) + ')</option>').join('') + '</select></div>' : '') +
+        (S.areas.length ? '' : '<div class="fld ar"><label>منطقة التوصيل</label><select id="cArea" disabled><option value="">مفيش مناطق مضافة</option></select></div>') +
         '<div class="st" id="custSt">عميل جديد</div>';
       custStatus();
     }
@@ -2662,6 +2777,7 @@ function renderPosChrome(items) {
       '<div class="tbox"><span>الإجمالي بالتوصيل</span><b class="num">' + esc(money(t.total + del)) + '</b></div>' +
       '<button type="button" class="posSaveBtn" data-act="cart">حفظ</button>';
   }
+  fitMenuRows();
 }
 function payLaterNow() { return S.payLater === null || S.payLater === undefined ? (S.type === 'delivery' || S.type === 'dine') : !!S.payLater; }
 function cartTotals() { const l = Object.values(S.cart); return {count: sum(l, x => x.q), total: sum(l, x => x.q * x.p)}; }
@@ -4167,6 +4283,8 @@ document.addEventListener('change', e => { if (e.target.id === 'cArea') { S.cust
 document.addEventListener('change', e => { if (e.target.id === 'uR' && PRESETS[e.target.value]) document.querySelectorAll('.uperm').forEach(c => c.checked = PRESETS[e.target.value].includes(c.value)); });
 document.addEventListener('change', e => { if (e.target && e.target.id === 'prMode') { prSaveCfg({mode: e.target.value}); toast('تم اختيار ' + (e.target.value === 'tspl' ? 'TSPL' : 'ESC/POS')); } });
 
+window.addEventListener('resize', () => { try { fitMenuRows(); } catch (e) {} });
+document.addEventListener('focusin', e => { const t = e.target; if (t && t.id === 'posDelFee') { POS_PAD = 'fee'; padHead(); } });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t && t.closest && t.closest('#restForm')) restDraftSave(t);
@@ -4180,13 +4298,15 @@ document.addEventListener('change', e => {
 document.addEventListener('click', async e => {
   if (e.target.closest('#logoutBtn')) { doLogout(); return; }
   const posItem = e.target.closest && e.target.closest('#items .item');
-  if (posItem && posItem.dataset.id) { POS_SEL = posItem.dataset.id; POS_QTY = ''; renderPosChrome(); }
-  const nav = e.target.closest('nav button'); if (nav) { if (!tabAllowed(nav.dataset.tab)) { toast('مش عندك صلاحية للقسم ده'); return; } S.tab = nav.dataset.tab; render(); window.scrollTo(0, 0); return; }
+  if (posItem && posItem.dataset.id) { POS_SEL = posItem.dataset.id; POS_PAD = 'qty'; POS_QTY = ''; renderPosChrome(); }
+  const posLine = e.target.closest && e.target.closest('#posCart .pcline');
+  if (posLine && posLine.dataset.id) { POS_SEL = posLine.dataset.id; POS_PAD = 'qty'; POS_QTY = ''; renderPosChrome(); }
+  const nav = e.target.closest('nav button'); if (nav) { if (!tabAllowed(nav.dataset.tab)) { toast('مش عندك صلاحية للقسم ده'); return; } S.tab = nav.dataset.tab; render(); window.scrollTo(0, 0); setTimeout(() => { try { fitMenuRows(); } catch (e) {} }, 40); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const id = b.dataset.id, v = b.dataset.v, act = b.dataset.act;
   if (S.usersLoaded && ACT_PERM[act] && !can(ACT_PERM[act])) { toast('مش عندك صلاحية للحركة دي'); return; }
   switch (act) {
-    case 'gotab': if (!tabAllowed(v)) { toast('مش عندك صلاحية للقسم ده'); break; } S.tab = v; render(); window.scrollTo(0, 0); break;
+    case 'gotab': if (!tabAllowed(v)) { toast('مش عندك صلاحية للقسم ده'); break; } S.tab = v; render(); window.scrollTo(0, 0); setTimeout(() => { try { fitMenuRows(); } catch (e) {} }, 40); break;
     case 'newuser': userSheet(''); break;
     case 'edituser': userSheet(id); break;
     case 'deluser': if (armed === 'u' + id) { armed = null; closeSheet(); if (!(S.users || []).some(u => u.id !== id && (u.perms || []).includes('admin'))) { toast('لازم يفضل مدير واحد على الأقل'); break; } save(() => db.doc('users/' + id).delete()); } else { armed = 'u' + id; userSheet(id); } break;
@@ -4237,6 +4357,13 @@ document.addEventListener('click', async e => {
     case 'shprint': { const x = (S.shifts || {})[id]; if (x) { $('#printArea').innerHTML = shiftReceiptHTML(x); window.print(); } break; }
     case 'plprint': { $('#printArea').innerHTML = plHTML(S.month); window.print(); break; }
     case 'areas': areasSheet(); break;
+    case 'uitheme': {
+      const th = uiThemeId(v);
+      restSave({theme: th});
+      toast(th ? ('اتغيّر الشكل: ' + uiThemeName(th)) : 'رجعنا للشكل البرتقالي');
+      render();
+      break;
+    }
     case 'ardel': { const i = +v; if (!isNaN(i)) { S.areas.splice(i, 1); saveAreas(); areasSheet(); toast('اتشالت المنطقة'); } break; }
     case 'buy': buySheet(id); break;
     case 'addline': {
@@ -4318,17 +4445,22 @@ document.addEventListener('click', async e => {
     case 'dec': S.cart[id].q--; if (S.cart[id].q <= 0) delete S.cart[id]; render(); if (sheetOpen()) openCart(); break;
     case 'otype': S.type = v; S.payLater = null; S.note = ($('#oNote') || {}).value || ''; render(); if (sheetOpen()) openCart(); break;
     case 'padkey': {
-      if (v === 'C') POS_QTY = '';
+      if (POS_PAD === 'fee') {
+        if (v === 'C') { POS_DEL = ''; S.custFee = ''; }
+        else if (v === 'x') { POS_PAD = ''; const el = $('#posDelFee'); if (el) el.blur(); }
+        else if (String(POS_DEL).length < 6) POS_DEL = String(POS_DEL || '') + v;
+        S.custFee = POS_DEL;
+        syncTotals(); padHead(); return;
+      }
+      if (!POS_SEL || !S.cart[POS_SEL]) { toast('اختار صنف من «الطلب الحالي» الأول'); return; }
+      if (v === 'C') { POS_QTY = ''; }
       else if (v === 'x') {
         const n = parseInt(POS_QTY, 10);
-        if (!POS_SEL || !S.cart[POS_SEL]) { toast('اختار صنف الأول'); }
-        else if (!n || n < 1) { toast('اكتب كمية أكبر من صفر'); }
-        else { S.cart[POS_SEL].q = n; toast('الكمية بقت ' + n0(n)); }
-        POS_QTY = '';
+        if (POS_QTY === '') { padHead(); return; }
+        if (!n) { delete S.cart[POS_SEL]; POS_SEL = null; POS_QTY = ''; toast('اتشال من الطلب'); render(); return; }
+        S.cart[POS_SEL].q = n; POS_QTY = ''; toast('الكمية بقت ' + n0(n)); render(); return;
       } else if (POS_QTY.length < 3) POS_QTY += v;
-      renderPosChrome();
-      if (v === 'x' && POS_SEL && S.cart[POS_SEL]) render();
-      return;
+      padHead(); return;
     }
     case 'opay': S.payM = v; S.note = ($('#oNote') || {}).value || ''; if (sheetOpen()) openCart(); break;
     case 'clearcart': S.cart = {}; POS_DEL = ''; S.custFee = ''; closeSheet(); render(); break;
@@ -4719,7 +4851,7 @@ function restName() { return restNameRaw() || 'المطعم'; }
 function restInfo() {
   let r = {};
   try { r = ((S.x2 && S.x2['x2-meta']) || {}).rest || {}; } catch (e) { r = {}; }
-  return {name: String(r.name || '').trim(), phone: String(r.phone || '').trim(), addr: String(r.addr || '').trim(), footer: String(r.footer || '').trim(), logo: String(r.logo || ''), color: String(r.color || '').trim(), auto: r.auto !== false};
+  return {name: String(r.name || '').trim(), phone: String(r.phone || '').trim(), addr: String(r.addr || '').trim(), footer: String(r.footer || '').trim(), logo: String(r.logo || ''), color: String(r.color || '').trim(), theme: String(r.theme || '').trim(), auto: r.auto !== false};
 }
 function restAutoPrint() { return restInfo().auto; }
 /* حالة الدفع على الفاتورة: صالة «مستحق»، توصيل «مستحق عند الاستلام» */
@@ -4735,7 +4867,7 @@ function restSave(patch) {
   try { LOCAL = LOCAL || {}; LOCAL.days = LOCAL.days || {}; LOCAL.days['x2-meta'] = JSON.parse(JSON.stringify(cur)); dbPersist(); } catch (e) {}
   if (db) save(() => db.doc('days/x2-meta').set(cur));
   const r = cur.rest || {};
-  if (db) save(() => db.doc('meta/app').set({name: r.name || '', user: REST_USER || '', phone: r.phone || '', addr: r.addr || '', footer: r.footer || '', logo: r.logo || '', color: r.color || '', at: new Date().toISOString()}));
+  if (db) save(() => db.doc('meta/app').set({name: r.name || '', user: REST_USER || '', phone: r.phone || '', addr: r.addr || '', footer: r.footer || '', logo: r.logo || '', color: r.color || '', theme: r.theme || '', at: new Date().toISOString()}, {merge: true}));
   if (r.logo) { try { stSaveShared({logo: r.logo}); } catch (e) {} }
   else if (patch && Object.prototype.hasOwnProperty.call(patch, 'logo')) { try { stSaveShared({logo: ''}); } catch (e) {} }
   applyRest();
@@ -4756,6 +4888,32 @@ function syncCard() {
     '<button class="btn full" data-act="changecode" type="button" style="margin-top:8px">تغيير بيانات الدخول</button>' +
     '</div>';
 }
+/* ---------- أشكال البرنامج ----------
+   الشكل بيتحفظ في بيانات المطعم نفسها (x2-meta.rest.theme) وبيتكتب معاها
+   على meta/app، فالاختيار بيفضل على كل الأجهزة وبيتطبق على طول. */
+const UI_THEMES = [
+  {id: '',        name: 'برتقالي (الحالي)', bg: '#f4f1ec', surface: '#ffffff', accent: '#d9641a'},
+  {id: 'copper',  name: 'فحمي نحاسي',  bg: '#15161a', surface: '#1e2026', accent: '#c98a3f'},
+  {id: 'olive',   name: 'بيج أخضر',    bg: '#f2ece1', surface: '#fffdf7', accent: '#1f5f45'},
+  {id: 'graphite',name: 'أسود لموني',  bg: '#101214', surface: '#181b1f', accent: '#c9f24d'},
+  {id: 'navy',    name: 'كحلي أزرق',   bg: '#0d1522', surface: '#131d2c', accent: '#4f9dff'},
+  {id: 'wine',    name: 'نبيتي',       bg: '#170e11', surface: '#211317', accent: '#e2556b'},
+  {id: 'teal',    name: 'تركواز',      bg: '#eef6f7', surface: '#ffffff', accent: '#0e7c86'},
+  {id: 'purple',  name: 'بنفسجي',      bg: '#14101f', surface: '#1c1729', accent: '#a78bfa'},
+  {id: 'gold',    name: 'دهبي',        bg: '#f7f1e3', surface: '#fffdf6', accent: '#a8791b'}
+];
+function uiThemeId(v) { const s = String(v == null ? '' : v).trim(); return UI_THEMES.some(t => t.id === s) ? s : ''; }
+function uiThemeName(v) { const t = UI_THEMES.find(x => x.id === uiThemeId(v)); return t ? t.name : UI_THEMES[0].name; }
+function applyUiTheme(v) {
+  const id = uiThemeId(v);
+  const root = document.documentElement;
+  if (id) root.setAttribute('data-ui', id); else root.removeAttribute('data-ui');
+  try {
+    const t = UI_THEMES.find(x => x.id === id) || UI_THEMES[0];
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', t.accent);
+  } catch (e) {}
+}
 function restCard() {
   const r = restInfo();
   return '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 10px">بيانات المطعم والفاتورة</h3>' +
@@ -4769,6 +4927,7 @@ function restCard() {
         '<div class="full"><button class="btn danger" type="button" data-act="rflogodel">مسح اللوجو</button></div>' : '') +
       '<div class="full row"><input id="rfAuto" type="checkbox" style="width:auto"' + (r.auto ? ' checked' : '') + '><label for="rfAuto" style="margin:0">طباعة الفاتورة تلقائي عند الحفظ</label></div>' +
       '<button class="btn primary" type="submit">حفظ</button>' +
+      '<button class="btn full" type="button" data-act="areas" style="margin-top:8px">مناطق التوصيل ورسومها</button>' +
     '</form></div>';
 }
 
@@ -4822,7 +4981,10 @@ function applyRest() {
     const b = document.querySelector('header .brand');
     if (b) b.textContent = nm ? ('حسابات ' + nm) : 'حسابات المطعم';
     document.title = nm ? ('حسابات ' + nm) : 'حسابات المطعم';
-    applyRestColor(r.color);
+    const th = uiThemeId(r.theme);
+    applyUiTheme(th);
+    /* اللون الحر بيشتغل مع الشكل الافتراضي؛ لو مختار شكل جاهز الشكل هو اللي بيحكم */
+    applyRestColor(th ? '' : r.color);
     applyBrand(nm, String(mt.icon192 || r.icon192 || ''), String(mt.icon512 || r.icon512 || mt.icon192 || r.icon192 || ''));
   } catch (e) {}
 }
