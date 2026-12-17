@@ -1063,7 +1063,7 @@ function rcMakeIcons(file) {
             c.width = c.height = sz;
             const x = c.getContext('2d');
             x.fillStyle = '#ffffff'; x.fillRect(0, 0, sz, sz);
-            const r = Math.min(sz / img.width, sz / img.height);
+            const r = Math.max(sz / img.width, sz / img.height); /* cover: الصورة تملّي المربع من غير حواف بيضا */
             const w = Math.round(img.width * r), h = Math.round(img.height * r);
             x.drawImage(img, Math.round((sz - w) / 2), Math.round((sz - h) / 2), w, h);
             return c.toDataURL('image/png');
@@ -2437,6 +2437,15 @@ window.addEventListener('storage', e => {
   if (e.key === DB_KEY || e.key === ST_STATIONS_KEY || e.key === ST_KEY) { loadAll(); if (ME) render(); }
 });
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+
+<script>
+/* منع قائمة الكليك يمين في البرنامج (سيبه شغال في مربعات الكتابة عشان النسخ واللصق) */
+document.addEventListener('contextmenu', function (e) {
+  var t = e.target;
+  if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
+  e.preventDefault();
+}, false);
 </script>
 </body>
 </html>

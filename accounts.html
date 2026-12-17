@@ -5772,3 +5772,11 @@ setTimeout(() => { try { stBtWarm(); } catch (e) {} }, 4000);
 
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('./sw.js').catch(() => {});
 </script>
+<script>
+/* منع قائمة الكليك يمين في البرنامج (سيبه شغال في مربعات الكتابة عشان النسخ واللصق) */
+document.addEventListener('contextmenu', function (e) {
+  var t = e.target;
+  if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
+  e.preventDefault();
+}, false);
+</script>
