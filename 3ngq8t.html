@@ -239,15 +239,6 @@ input[data-act],textarea[data-act],select[data-act]{-webkit-user-select:text;use
 ::selection{background:var(--soft);color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible),.chip:focus:not(:focus-visible),[data-act]:focus:not(:focus-visible){outline:none}
-
-/* أشكال البرنامج: قايمة أشكال جاهزة لكل مطعم على حدة */
-.uiThemes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.uiTh{display:flex;flex-direction:column;gap:6px;align-items:stretch;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px;cursor:pointer}
-.uiTh[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-.uiTh b{font-size:12px;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
-.uiSw{display:flex;align-items:center;justify-content:center;gap:5px;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
-.uiSw i{display:block;width:13px;height:13px;border-radius:999px}
-.uitag{display:inline-block;margin-inline-start:6px;background:var(--soft);color:var(--accent);border-radius:8px;padding:0 7px;font-size:11px;font-weight:800;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -674,7 +665,7 @@ async function rcLoad() {
     snap.forEach(d => {
       const v = d.data() || {};
       if (v.deleted === true) { deletedCodes.add(d.id); return; }
-      list.push({code: d.id, name: v.name || '', user: v.user || '', color: v.color || '', theme: v.theme || '', logo: v.logo || '', at: v.at || '', movedTo: v.movedTo || '', suspended: v.suspended === true});
+      list.push({code: d.id, name: v.name || '', user: v.user || '', color: v.color || '', logo: v.logo || '', at: v.at || '', movedTo: v.movedTo || '', suspended: v.suspended === true});
     });
     try {
       const rs = await RC.FS.getDoc(RC.FS.doc(RC.db, 'meta', 'registry'));
@@ -685,7 +676,7 @@ async function rcLoad() {
           if (k === 'TEST99') return;
           if (list.some(r => r.code === k)) return;
           if (deletedCodes.has(k)) return;
-          list.push({code: k, name: v.name || '', user: v.user || '', color: '', theme: '', logo: '', at: v.at || '', movedTo: '', suspended: false});
+          list.push({code: k, name: v.name || '', user: v.user || '', color: '', logo: '', at: v.at || '', movedTo: '', suspended: false});
         });
       }
     } catch (e) {}
@@ -717,14 +708,7 @@ async function rcGz(str) {
 }
 function rcSalt() { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); }
 async function rcHash(pin, salt) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
-/* اللوحة في مجلد فرعي، فصفحة الحسابات غالبًا في المجلد الأب: بنجرب الأب، وبعده نفس المجلد، وبعده جذر الموقع */
-function rcBaseCands() {
-  const out = [];
-  ['../accounts.html', 'accounts.html'].forEach(r => { try { out.push(new URL(r, location.href).href); } catch (e) {} });
-  out.push(location.origin + '/accounts.html');
-  return out.filter((v, i, a) => a.indexOf(v) === i);
-}
-function rcAppBaseDefault() { return rcBaseCands()[0]; }
+function rcAppBaseDefault() { try { return new URL('accounts.html', location.href).href; } catch (e) { return location.origin + '/accounts.html'; } }
 function rcAppBase() { let b = ''; try { b = localStorage.getItem('rf-app-base') || ''; } catch (e) {} return b || rcAppBaseDefault(); }
 /* التحقق من مكان برنامج الحسابات: لازم الصفحة تكون موجودة فعلاً وتبان صفحة البرنامج،
    مش أي صفحة 404. من غير الفحص ده اللينكات بتطلع لعنوان مش موجود والعميل بيلاقي صفحة فاضية. */
@@ -744,7 +728,7 @@ async function rcBaseCheck(url) {
     return {ok: true};
   } catch (e) { return {ok: false, err: 'مش قادر أوصل للصفحة'}; }
 }
-/* أول مرة على جهاز جديد: بنجرب المجلد الأب ونفس المجلد وجذر الموقع،
+/* أول مرة على جهاز جديد: بنجرب مسار الصفحة اللي جنب اللوحة، وبعده جذر الموقع،
    وأول واحد يشتغل بيتحفظ. */
 let rcBaseProbed = false;
 async function rcBaseProbe() {
@@ -752,7 +736,9 @@ async function rcBaseProbe() {
   rcBaseProbed = true;
   let stored = ''; try { stored = localStorage.getItem('rf-app-base') || ''; } catch (e) {}
   if (stored) return;
-  for (const c of rcBaseCands()) { if ((await rcBaseCheck(c)).ok) { rcAppBaseSet(c); return; } }
+  const c1 = rcAppBaseDefault(), c2 = location.origin + '/accounts.html';
+  if ((await rcBaseCheck(c1)).ok) { rcAppBaseSet(c1); return; }
+  if (c2 !== c1 && (await rcBaseCheck(c2)).ok) { rcAppBaseSet(c2); }
 }
 function rcAppBaseSet(v) { const t = String(v || '').trim(); try { if (t) localStorage.setItem('rf-app-base', t); } catch (e) {} return rcAppBase(); }
 /* مكان برنامج الحسابات: إعداد مرة واحدة، بيتحفظ على الجهاز وبيتستخدم في كل اللينكات */
@@ -842,7 +828,7 @@ function rcBaseBrokenSheet(code, base, err) {
   const auto = document.getElementById('rbAuto');
   if (auto) auto.onclick = async () => {
     auto.disabled = true; msg('بندور على المسار الصح…');
-    const cands = rcBaseCands();
+    const cands = [rcAppBaseDefault(), location.origin + '/accounts.html'];
     for (const c of cands) {
       const r = await rcBaseCheck(c);
       if (r.ok) { rcAppBaseSet(c); auto.disabled = false; msg(''); toast('لقيت المسار'); rcSetup(code); return; }
@@ -1059,50 +1045,12 @@ function rcSwatches(sel) {
   return '<div class="swrow">' + RC_COLORS.map(c =>
     '<button type="button" class="sw' + (c === cur ? ' on' : '') + '" data-act="rcswatch" data-v="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>').join('') + '</div>';
 }
-/* ---------- أشكال البرنامج (Themes) ----------
-   الشكل بيتحفظ في restaurants/<code>/meta/app عشان الكاشير يقراه،
-   وكمان في codes/<code> عشان القايمة تفضل عارفة شكل كل مطعم بعد التحديث.
-   كل مطعم ليه اختياره لوحده. */
-const UI_THEMES = [
-  {id: '',        name: 'برتقالي (الافتراضي)', bg: '#f4f1ec', surface: '#ffffff', accent: '#d9641a'},
-  {id: 'copper',  name: 'فحمي نحاسي',  bg: '#15161a', surface: '#1e2026', accent: '#c98a3f'},
-  {id: 'olive',   name: 'بيج أخضر',    bg: '#f2ece1', surface: '#fffdf7', accent: '#1f5f45'},
-  {id: 'graphite',name: 'أسود لموني',  bg: '#101214', surface: '#181b1f', accent: '#c9f24d'},
-  {id: 'navy',    name: 'كحلي أزرق',   bg: '#0d1522', surface: '#131d2c', accent: '#4f9dff'},
-  {id: 'wine',    name: 'نبيتي',       bg: '#170e11', surface: '#211317', accent: '#e2556b'},
-  {id: 'teal',    name: 'تركواز',      bg: '#eef6f7', surface: '#ffffff', accent: '#0e7c86'},
-  {id: 'purple',  name: 'بنفسجي',      bg: '#14101f', surface: '#1c1729', accent: '#a78bfa'},
-  {id: 'gold',    name: 'دهبي',        bg: '#f7f1e3', surface: '#fffdf6', accent: '#a8791b'}
-];
-function uiThemeId(v) { const s = String(v == null ? '' : v).trim(); return UI_THEMES.some(t => t.id === s) ? s : ''; }
-function uiThemeName(v) { const t = UI_THEMES.find(x => x.id === uiThemeId(v)); return t ? t.name : UI_THEMES[0].name; }
-function rcThemeGrid(cur, code) {
-  const c = uiThemeId(cur);
-  return '<div class="uiThemes">' + UI_THEMES.map(t =>
-    '<button type="button" class="uiTh" data-act="rcth" data-code="' + esc(code || '') + '" data-v="' + t.id + '" aria-pressed="' + (c === t.id) + '">' +
-      '<span class="uiSw" style="background:' + t.bg + '"><i style="background:' + t.accent + '"></i></span>' +
-      '<b>' + esc(t.name) + '</b></button>').join('') + '</div>';
-}
-async function rcSaveTheme(code, id) {
-  const th = uiThemeId(id);
-  try {
-    await RC.FS.setDoc(RC.FS.doc(RC.db, 'restaurants/' + code + '/meta', 'app'), {theme: th, _at: Date.now(), _by: 'panel'}, {merge: true});
-    try { await RC.FS.setDoc(RC.FS.doc(RC.db, 'codes', code), {theme: th, _at: Date.now()}, {merge: true}); } catch (e2) {}
-    const l = rcCached().list || [];
-    const it = l.find(x => x.code === code);
-    if (it) it.theme = th;
-    rcSaveCache(l);
-    return {ok: true};
-  } catch (e) { return {ok: false, err: (e && (e.code || e.message)) || 'خطأ'}; }
-}
 function rcColorSheet(code) {
   if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
   const r = (rcCached().list || []).find(x => x.code === code) || {code: code, name: ''};
   const cur = String(r.color || '');
-  openSheet('<h3>شكل ' + esc(r.name || code) + '</h3>' +
-    '<p class="muted small" style="margin:0 0 10px">اختار شكل البرنامج للمطعم ده. بيتحفظ لكل مطعم لوحده، ولما الكاشير بتاعه يفتح بيطلع بالشكل ده على طول.</p>' +
-    '<label>أشكال كاملة</label>' + rcThemeGrid(r.theme, code) +
-    '<p class="muted small" style="margin:12px 0 0">أو خلي الشكل الافتراضي وغيّر لونه بس:</p>' +
+  openSheet('<h3>لون ' + esc(r.name || code) + '</h3>' +
+    '<p class="muted small" style="margin:0 0 10px">اللون ده بيظهر في هيدر البرنامج والتبويب المفتوح والأزرار والأسعار على أجهزة المطعم. لو مفيش لون، البرنامج بيفضل برتقالي.</p>' +
     '<form class="form" id="rcColorForm" data-code="' + esc(code) + '">' +
       '<div class="full"><label>ألوان جاهزة</label>' + rcSwatches(cur) + '</div>' +
       '<div class="full"><label for="rcCustom">أو لون مخصص</label><input id="rcCustom" type="color" value="' + (cur || '#c2551b') + '" style="height:52px;padding:4px"></div>' +
@@ -1451,7 +1399,7 @@ function viewRests() {
   const row = r => `<div class="rcard${r.suspended ? ' roff' : ''}">
       <div class="rlogo">${r.logo ? `<img src="${esc(r.logo)}" alt="">` : esc(String(r.name || '?').slice(0, 1))}</div>
       <div class="grow" style="min-width:0">
-        <div class="rname">${r.color ? `<i class="cdot" style="background:${esc(r.color)}"></i>` : ''}<span class="t">${esc(r.name || '(بدون اسم)')}</span>${r.theme ? `<span class="uitag">${esc(uiThemeName(r.theme))}</span>` : ''}${r.suspended ? '<span class="rbadge">موقوف</span>' : '<span class="ron">شغال</span>'}</div>
+        <div class="rname">${r.color ? `<i class="cdot" style="background:${esc(r.color)}"></i>` : ''}<span class="t">${esc(r.name || '(بدون اسم)')}</span>${r.suspended ? '<span class="rbadge">موقوف</span>' : '<span class="ron">شغال</span>'}</div>
         <div class="rmeta">@${esc(r.user || '—')} · اتفتح ${rcDate(r.at)}</div>
         <div class="rcode">${esc(r.code)}</div>
       </div>
@@ -1459,7 +1407,7 @@ function viewRests() {
         <button class="btn sm" type="button" data-act="rccopy" data-v="${esc(r.code)}">نسخ</button>
         <button class="btn sm" type="button" data-act="rcsetup" data-v="${esc(r.code)}">تشغيل على جهاز</button>
         <button class="btn sm" type="button" data-act="rcicon" data-v="${esc(r.code)}">الأيقونة</button>
-        <button class="btn sm" type="button" data-act="rccolor" data-v="${esc(r.code)}">الشكل واللون</button>
+        <button class="btn sm" type="button" data-act="rccolor" data-v="${esc(r.code)}">اللون</button>
         <button class="btn sm" type="button" data-act="rcorder" data-v="${esc(r.code)}">ترتيب المنيو</button>
         <button class="btn sm" type="button" data-act="rcusers" data-v="${esc(r.code)}">المستخدمين</button>
         <button class="btn sm primary" type="button" data-act="rcchange" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>تغيير</button>
@@ -1641,16 +1589,6 @@ document.addEventListener('click', async e => {
   if (act === 'rcadd') { rcAddSheet(); return; }
   if (act === 'rcicon') { rcIconSheet(v); return; }
   if (act === 'rccolor') { rcColorSheet(v); return; }
-  if (act === 'rcth') {
-    if (!(RC.db && RC.user)) { toast('ادخل بحساب صاحب البرنامج الأول'); return; }
-    const code = b.dataset.code || '';
-    if (!code) return;
-    rcSaveTheme(code, String(v || '')).then(r => {
-      if (!r.ok) { toast('تعذر الحفظ: ' + r.err); return; }
-      closeSheet(); toast('اتغيّر شكل المطعم: ' + uiThemeName(v)); render();
-    });
-    return;
-  }
   if (act === 'rcswatch') {
     const inp = document.getElementById('rcCustom');
     if (inp) inp.value = String(v || '');

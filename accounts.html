@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="shortcut icon" href="./favicon.ico"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="حسابات المطعم"><meta name="theme-color" content="#d9641a">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-rest-192.png"><link rel="shortcut icon" href="./icon-rest-192.png"><link rel="apple-touch-icon" href="./icon-rest-512.png"><meta name="apple-mobile-web-app-title" content="حسابات المطعم"><meta name="theme-color" content="#d9641a">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="application-name" content="حسابات المطعم">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5003,13 +5003,17 @@ function applyBrand(nm, i192, i512) {
     const shortName = nm ? (nm.length > 12 ? nm.slice(0, 12) : nm) : 'الحسابات';
     document.querySelectorAll('meta[name="application-name"], meta[name="apple-mobile-web-app-title"]').forEach(m => { m.setAttribute('content', appName); });
     const abs = p => { try { return new URL(p, location.href).href; } catch (e) { return p; } };
-    if (i192) {
-      document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]').forEach(l => { if (l.getAttribute('type') !== 'image/svg+xml') l.setAttribute('href', i192); });
-    }
+    const def192 = abs('./icon-rest-192.png');
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]').forEach(l => { if (l.getAttribute('type') !== 'image/svg+xml') l.setAttribute('href', i192 || def192); });
     const icons = [];
     if (i512) icons.push({src: i512, sizes: '512x512', type: 'image/png', purpose: 'any'});
     if (i192) icons.push({src: i192, sizes: '192x192', type: 'image/png', purpose: 'any'});
-    if (!icons.length) icons.push({src: abs('./icon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any'});
+    if (!icons.length) {
+      /* أيقونة افتراضية للمطعم اللي مفيهوش أيقونة خاصة — ولو حطّ أيقونة من اللوحة، أيقونته هي اللي تظهر */
+      icons.push({src: abs('./icon-rest-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any'});
+      icons.push({src: abs('./icon-rest-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any'});
+      icons.push({src: abs('./icon-rest-maskable-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable'});
+    }
     const mf = {
       name: appName, short_name: shortName,
       id: abs('./accounts.html'),
