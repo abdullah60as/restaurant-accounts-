@@ -614,6 +614,126 @@ body.pos-tab{padding-bottom:0!important}
 .uiTh b{font-size:12.5px;font-weight:800;color:var(--ink);text-align:center}
 .uiSw{display:flex;align-items:center;justify-content:center;gap:5px;height:38px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
 .uiSw i{display:block;width:14px;height:14px;border-radius:999px}
+
+/* كاشير — كروت الأصناف أوضح، الخط أكبر سنة، والسعر قريب من الاسم */
+:root[data-ui="olive"] #t-pos.posx #items .item{border-color:#c6b89b!important;box-shadow:0 1px 2px rgba(31,60,45,.14),0 3px 10px rgba(31,60,45,.08)!important}
+#t-pos.posx #items .item{padding:6px 10px!important;gap:0!important;min-height:72px!important}
+#t-pos.posx #items .item .itop b{font-size:clamp(16px,1.2vw,23px)!important;line-height:1.16!important}
+#t-pos.posx #items .item .itemfoot{margin:0!important;padding:0!important}
+#t-pos.posx #items .item .p{font-size:14px!important;padding:0 8px!important;line-height:1.45}
+
+/* تمييز بلون البرنامج + خطوط أوضح على الأبيض */
+:root[data-ui="olive"]{--ui-ink:#0d1a13;--ui-muted:#3d5147}
+:root[data-ui="olive"] #t-pos .posPt-rest b{color:var(--accent)!important;font-weight:800!important}
+:root[data-ui="olive"] #t-pos .posPt-rest span{color:var(--accent)!important;opacity:.85!important;font-weight:700!important}
+:root[data-ui="olive"] h3{color:var(--accent)!important}
+</style>
+<style id="designCss">
+/* ===== شاشة التصميم (الشكل واللون) =====
+   عبدو بيظبط الشكل من غير كود: الألوان بقت متغيرات على الصفحة نفسها،
+   والمقاسات بتتضاعف بمتغير واحد (--d-fs للخط و --d-card للكروت).
+   مفيش أي حاجة هنا بتشتغل غير لما يكون فيه تصميم محفوظ (data-dz)،
+   فالشكل القديم بيفضل زي ما هو بالظبط لو مفيش اختيار. */
+:root{--d-fs:1;--d-card:1}
+:root[data-dz] body{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] .sub{font-size:calc(12px * var(--d-fs))}
+:root[data-dz] .small{font-size:calc(13px * var(--d-fs))}
+:root[data-dz] label{font-size:calc(13px * var(--d-fs))}
+:root[data-dz] .btn{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] .btn.sm{font-size:calc(13px * var(--d-fs))}
+:root[data-dz] .chip{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] nav button{font-size:calc(10px * var(--d-fs))}
+:root[data-dz] nav button .ic{font-size:calc(17px * var(--d-fs))}
+:root[data-dz] .moreli{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] .homecard{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] .li{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] .pill{font-size:calc(12px * var(--d-fs))}
+:root[data-dz] .sheet-card h3{font-size:calc(20px * var(--d-fs))}
+:root[data-dz] .sheet-card .btn{font-size:calc(17px * var(--d-fs))}
+:root[data-dz] .sheet-card input,:root[data-dz] .sheet-card select,:root[data-dz] .sheet-card textarea{font-size:calc(17px * var(--d-fs))}
+:root[data-dz] #t-pos .chip{font-size:calc(16px * var(--d-fs))}
+:root[data-dz] #t-pos.posx #items .item .itop b{font-size:calc(clamp(12px,0.82vw,15.5px) * var(--d-fs))!important}
+:root[data-dz] #t-pos.posx #items .item .p{font-size:calc(clamp(10.5px,0.74vw,13px) * var(--d-fs))!important}
+:root[data-dz] .posx .item .qbadge{font-size:calc(10px * var(--d-fs))!important}
+:root[data-dz] .pcline{font-size:calc(clamp(14px,1.05vw,19px) * var(--d-fs))!important}
+:root[data-dz] .pcCols{font-size:calc(clamp(11.5px,0.85vw,14px) * var(--d-fs))!important}
+:root[data-dz] .pcHead b{font-size:calc(clamp(16px,1.1vw,20px) * var(--d-fs))!important}
+:root[data-dz] .posTotals .tbox b{font-size:calc(clamp(17px,1.3vw,24px) * var(--d-fs))!important}
+:root[data-dz] .posTotals .tbox span{font-size:calc(13px * var(--d-fs))}
+:root[data-dz] .posType{font-size:calc(13px * var(--d-fs))}
+:root[data-dz] .posSearch{font-size:calc(14px * var(--d-fs))!important}
+:root[data-dz] .posOrdersBig{font-size:calc(clamp(12.5px,0.85vw,15px) * var(--d-fs))!important}
+:root[data-dz] .tbl{font-size:calc(15px * var(--d-fs))}
+:root[data-dz] .tbl th{font-size:calc(12px * var(--d-fs))}
+/* حجم الكروت */
+:root[data-dz] .card{padding:calc(14px * var(--d-card))}
+:root[data-dz] .moreli{padding:calc(14px * var(--d-card))}
+:root[data-dz] .homecard{padding:calc(14px * var(--d-card)) calc(12px * var(--d-card))}
+:root[data-dz] #t-pos.posx #items{grid-auto-rows:calc(clamp(62px,8vh,86px) * var(--d-card))!important;grid-template-columns:repeat(auto-fill,minmax(calc(clamp(112px,7vw,148px) * var(--d-card)),1fr))!important}
+:root[data-dz] #t-pos.posx #items .item{padding:calc(8px * var(--d-card)) calc(10px * var(--d-card))!important}
+/* لون الهيدر لما يتحدد لوحده */
+:root[data-dzh] header{background:var(--dz-head)!important;border-bottom-color:var(--dz-head)!important}
+/* شريط التبويبات فوق */
+body.dz-nav-top{padding-top:56px;padding-bottom:40px}
+body.dz-nav-top nav{inset:0 0 auto 0;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 4px 18px #0001;border-radius:0 0 14px 14px}
+body.dz-nav-top header{top:calc(56px + env(safe-area-inset-top,0px))}
+body.dz-nav-top .cartbar{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body.dz-nav-top.pos-tab{padding-bottom:0!important}
+#hdrLogo{height:38px;width:auto;max-width:64px;border-radius:9px;object-fit:contain;flex:none}
+/* ===== شاشة التصميم ===== */
+.dzRow{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.dzRow:first-child{border-top:0}
+.dzRow label{margin:0;flex:1;font-size:calc(15px * var(--d-fs));color:var(--ink);font-weight:700}
+.dzSw{width:58px;height:46px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);flex:none}
+.dzHex{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:62px;text-align:center;direction:ltr}
+.dzMini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:0 12px;min-height:46px;font-weight:700;font-size:13px;flex:none}
+.dzStep{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.dzStep .lbl{flex:1;font-size:calc(15px * var(--d-fs));font-weight:700;color:var(--ink)}
+.dzStep button{width:54px;height:50px;font-size:24px;font-weight:800;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:none}
+.dzStep b{min-width:64px;text-align:center;font-size:calc(18px * var(--d-fs));font-variant-numeric:tabular-nums}
+.dzTabRow{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.dzTabRow .nm{flex:1;font-weight:700;font-size:calc(15px * var(--d-fs));color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dzTabRow.off .nm{color:var(--muted);text-decoration:line-through}
+.dzTabRow .arw{min-width:58px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:800;flex:none}
+.dzTabRow .arw[disabled]{opacity:.4}
+.dzTabRow .tg{min-width:78px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;flex:none}
+.dzTabRow .tg[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dzKeep{font-size:12px;color:var(--muted);min-width:78px;text-align:center}
+.dzSave{display:grid;gap:8px;padding:4px 0}
+.dzHint{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+/* معاينة مصغّرة للشكل */
+.dzPv{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;direction:rtl}
+.dzPvTop{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dz-head,var(--card));border-bottom:1px solid var(--line)}
+.dzPvTop img{height:34px;max-width:52px;border-radius:8px;object-fit:contain}
+.dzPvBrand{font:400 calc(20px * var(--d-fs))/1.15 var(--display);color:var(--accent)}
+.dzPvSub{font-size:calc(11px * var(--d-fs));color:var(--muted)}
+.dzPvBody{padding:10px;display:grid;gap:8px}
+.dzPvCard{background:var(--card);border:1px solid var(--line);border-radius:calc(14px * var(--d-card));padding:calc(10px * var(--d-card))}
+.dzPvNum{font:400 calc(24px * var(--d-fs))/1.2 var(--display);color:var(--ink)}
+.dzPvBtn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:calc(7px * var(--d-card)) 14px;font-weight:800;font-size:calc(14px * var(--d-fs))}
+.dzPvBtn.acc{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dzPvItems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dzPvItem{background:var(--card);border:1px solid var(--line);border-radius:calc(12px * var(--d-card));padding:calc(8px * var(--d-card));font-size:calc(13px * var(--d-fs));color:var(--ink);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.dzPvItem span{background:var(--soft);color:var(--accent-text);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-weight:800;white-space:nowrap}
+.dzPvNav{display:flex;gap:3px;padding:6px 8px;background:var(--card);border-top:1px solid var(--line)}
+.dzPvNav.top{border-top:0;border-bottom:1px solid var(--line);order:-1}
+.dzPvNav span{flex:1;text-align:center;font-size:calc(9px * var(--d-fs));color:var(--muted);padding:4px 1px;border-radius:9px;line-height:1.3;overflow:hidden}
+.dzPvNav span.on{background:var(--accent);color:var(--accent-ink);font-weight:800}
+/* مع تصميم محفوظ (data-dz) أسطح الكاشير بتاخد ألوان التصميم بدل الأبيض الثابت،
+   عشان التصميم الغامق ما يطلعش بنص فاتح على كروت بيضا. من غير تصميم مفيش أي تغيير. */
+:root[data-dz] .posTop,
+:root[data-dz] .posCart,
+:root[data-dz] .posOrders,
+:root[data-dz] .posTotals,
+:root[data-dz] .posPad,
+:root[data-dz] .posQty,
+:root[data-dz] #t-pos.posx #items .item,
+:root[data-dz] .posx .posCats .chip,
+:root[data-dz] .posSearch,
+:root[data-dz] .posOrdersBig th,
+:root[data-dz] .posPad button{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+:root[data-dz] .posx .posCats .chip[aria-pressed="true"],
+:root[data-dz] .posPad button[data-v="x"]{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}
 </style>
 <header>
 
@@ -676,6 +796,7 @@ body.pos-tab{padding-bottom:0!important}
 
   <section class="tab" id="t-shift" hidden><div id="shiftBox"></div></section>
 
+  <section class="tab" id="t-new" hidden><div id="newBox"></div></section>
   <section class="tab" id="t-open" hidden><div id="openBox"></div></section>
 
   <section class="tab" id="t-pl" hidden><div id="plBox"></div></section>
@@ -733,6 +854,8 @@ body.pos-tab{padding-bottom:0!important}
     </div>
     <div id="wList" style="margin-top:14px"></div>
   </section>
+
+  <section class="tab" id="t-design" hidden><div id="designBox"></div></section>
 <p class="muted small" id="appCredit" hidden style="text-align:center;margin:16px 0 0">تم تصميم البرنامج بواسطة عبدالله أشرف · <a href="https://wa.me/201066305338" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700"><bdi>01066305338</bdi> واتساب</a></p>
 </main>
 
@@ -742,7 +865,7 @@ body.pos-tab{padding-bottom:0!important}
   <button role="tab" data-tab="home" aria-selected="true"><span class="ic">🏠</span>رئيسية</button>
   <button role="tab" data-tab="pos" aria-selected="false"><span class="ic">🧾</span>كاشير</button>
   <button role="tab" data-tab="shift" aria-selected="false"><span class="ic">🧮</span>الوردية</button>
-  <button role="tab" data-tab="open" aria-selected="false"><span class="ic">⏳</span>مفتوحة<span class="nb" id="openNb" hidden></span></button>
+  <button role="tab" data-tab="new" aria-selected="false"><span class="ic">📥</span>طلبات<span class="nb" id="newNb" hidden></span></button>
   <button role="tab" data-tab="rep" aria-selected="false"><span class="ic">📊</span>تقارير</button>
   <button role="tab" data-tab="riders" aria-selected="false"><span class="ic">🛵</span>طيارين</button>
   <button role="tab" data-tab="cust" aria-selected="false"><span class="ic">📒</span>عملاء</button>
@@ -798,7 +921,7 @@ const timeLabel = iso => new Intl.DateTimeFormat('ar-EG-u-nu-latn', {hour: 'nume
 const S = {
   menu: [], days: {}, exp: {}, stock: [], workers: [], pay: {}, shifts: {}, shBy: '', sup: {}, buys: {}, counts: {}, buyLines: [], buyDate: '', buyNote: '', countDraft: null, supPick: '', x2: {},
   cart: {}, cat: '', edit: false, tab: 'home', rtab: 'day', payLater: null, cpayM: 'cash', finM: 'cash', editOrder: null,
-  day: bizDay(), month: bizDay().slice(0, 7), type: 'takeaway', payM: 'cash', note: '', custName: '', custPhone: '', custAddr: '', custArea: '', custFee: '', areas: [], riders: [], rider: '', invQ: '', custQ: '', riderPick: '', ready: false
+  day: bizDay(), month: bizDay().slice(0, 7), type: 'takeaway', payM: 'cash', note: '', custName: '', custPhone: '', custAddr: '', custArea: '', custFee: '', areas: [], riders: [], rider: '', invQ: '', custQ: '', riderPick: '', ready: false, onewId: ''
 };
 let db = null, armed = null;
 S.me = null; S.users = []; S.usersLoaded = false;
@@ -1872,6 +1995,7 @@ const PRESETS = {admin: PERMS.map(p => p[0]), cashier: ['pos', 'riders', 'cust']
 const ACT_PERM = {
   add: 'pos', dec: 'pos', inc: 'pos', cart: 'pos', clearcart: 'pos', saveorder: 'pos', opay: 'pos', opaylater: 'pos', otype: 'pos', orider: 'pos', quickdec: 'pos', cat: 'pos',
   finish: 'pos', finishprint: 'pos', invsearch: 'pos', custsearch: 'cust', cancel: 'cancel',
+  onewopen: 'pos', onewskip: 'pos', onewrefresh: 'pos', onewundo: 'pos',
   newitem: 'menu', edititem: 'menu', editmenu: 'menu', delitem: 'menu', seed: 'menu',
   editstock: 'stock', delstock: 'stock', stin: 'stock', stout: 'stock', addline: 'stock', delline: 'stock', savebuy: 'stock', buy: 'stock', delbuy: 'stock',
   savecount: 'count', delcount: 'count', viewcount: 'count', move: 'count', delmove: 'count',
@@ -1894,11 +2018,21 @@ function tabAllowed(t) {
   if (t === 'more') return ['shift', 'pl', 'exp', 'stock', 'count', 'sup', 'work'].some(can) || can('admin');
   if (t === 'users') return can('admin');
   if (t === 'open') return can('pos') || can('shift');
+  if (t === 'new') return can('pos');
+  /* شاشة التصميم بقت في لوحة التحكم (3ngq8t) — مش متاحة من جوه برنامج المطعم */
+  if (t === 'design') return false;
   return can(t);
 }
 function applyNavPerms() {
-  document.querySelectorAll('nav button').forEach(btn => { btn.hidden = !tabAllowed(btn.dataset.tab); });
-  if (!tabAllowed(S.tab)) S.tab = 'home';
+  /* ترتيب التبويبات واختيار اللي يظهر منها بييجي من شاشة التصميم،
+     والصلاحيات زي ما هي: أي تبويب مالوش صلاحية أو مخفي بيتشال من الشريط */
+  const d = dzGet();
+  dzOrderNav(d);
+  document.querySelectorAll('nav button').forEach(btn => {
+    const t = btn.dataset.tab;
+    btn.hidden = !tabAllowed(t) || d.hide.indexOf(t) >= 0;
+  });
+  if (!tabAllowed(S.tab) || d.hide.indexOf(S.tab) >= 0) S.tab = 'home';
 }
 function fillGateSelect() {
   const sel = $('#lgUser'); if (!sel) return;
@@ -2434,6 +2568,7 @@ async function syncRun() {
   try {
     if (!(await fbEnsure())) { syncStatus(); return; }
     if (!FB_USER) { try { await fbAnon(); } catch (e) {} }
+    try { onewStart(); } catch (e) {}
     await fbPull();
     if (accessSuspended()) { showSuspended(); return; }
     const st0 = syncState();
@@ -2458,7 +2593,7 @@ async function syncRun() {
     syncStatus();
   } finally { FB_BUSY = false; }
 }
-window.addEventListener('online', () => { syncStatus(); setTimeout(syncRun, 400); });
+window.addEventListener('online', () => { syncStatus(); setTimeout(syncRun, 400); setTimeout(onewStart, 900); });
 window.addEventListener('offline', () => syncStatus());
 setTimeout(() => { syncDev(); syncStatus(); if (navigator.onLine) syncRun(); }, 2500);
 setInterval(() => { if (navigator.onLine && syncPendingCount() && !FB_BUSY) syncRun(); }, 60000);
@@ -2636,17 +2771,24 @@ async function boot() {
   stStationsFromCache();
   stLoadLogo(); setTimeout(stLoadLogo, 2500);
   setTimeout(dsSync, 1500); setTimeout(dsSync, 6000);
+  onewStart();
 }
 
 async function loadAreas() { /* رسوم التوصيل بتتكتب بإيد الكاشير */ }
 
 /* ---------- render ---------- */
 function render() {
+  /* لو خرج من شاشة التصميم من غير حفظ، المعاينة الحية بترجع للتصميم المحفوظ */
+  if (S.tab !== 'design' && (DZ_LIVE || DZ_DIRTY || DZ_LOGO !== null)) {
+    const wasDirty = DZ_DIRTY;
+    DZ_LIVE = null; DZ_DIRTY = false; DZ_LOGO = null;
+    if (wasDirty) { try { toast('التغييرات اللي مش متحفظة اتلغت'); } catch (e) {} }
+  }
   applyNavPerms();
   $('#today').textContent = dayLabel(bizDay());
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab || (b.dataset.tab === 'more' && ['more', 'exp', 'stock', 'work'].includes(S.tab)))));
   document.querySelectorAll('.tab').forEach(t => t.hidden = t.id !== 't-' + S.tab);
-  renderPOS(); renderRep(); renderShift(); renderOpen(); renderPl(); renderSup(); renderCount(); renderExp(); renderStock(); renderWork(); renderCartBar(); renderHome(); renderRiders(); renderMore(); renderCust(); renderUsers(); renderPrint(); applyRest();
+  renderPOS(); renderRep(); renderShift(); renderOpen(); renderNew(); onewBadge(); renderPl(); renderSup(); renderCount(); renderExp(); renderStock(); renderWork(); renderCartBar(); renderHome(); renderRiders(); renderMore(); renderCust(); renderUsers(); renderPrint(); renderDesign(); applyRest();
   const mb = $('#moreBox'); if (S.tab === 'more' && mb && !mb.querySelector('#diag')) mb.insertAdjacentHTML('beforeend', `<div class="note" id="diag" style="background:var(--soft);color:var(--muted);margin-top:10px">${esc(diagText())}</div>`);
   const nb = $('#openNb'); if (nb) { const n = dueOrders(allLive()).length; nb.textContent = n ? n0(n) : ''; nb.hidden = !n; }
   const ac = $('#appCredit'); if (ac) ac.hidden = S.tab !== 'home';
@@ -2729,7 +2871,7 @@ function renderPosChrome(items) {
     '<div class="posPt"><span>العميل</span><b>' + esc(cust.n || 'بدون اسم') + '</b></div>' +
     '<div class="posPt"><span>تليفون</span><b class="num">' + esc(cust.p || '—') + '</b></div>' +
     '<div class="posTypes">' + TYPES.map(t => '<button class="posType" type="button" data-act="otype" data-v="' + t[0] + '" aria-pressed="' + (S.type === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
-    '<div class="posPt" style="margin-inline-start:auto"><span>المطعم</span><b>' + esc(restName() || '') + '</b></div>';
+    '<div class="posPt posPt-rest" style="margin-inline-start:auto"><span>المطعم</span><b>' + esc(restName() || '') + '</b></div>';
   const side = $('#posSide');
   if (side) side.innerHTML =
     '<div class="posQty" id="posQty"></div>' +
@@ -3074,7 +3216,7 @@ function renderHome() {
       ${q ? (hit ? `<div class="li" style="align-items:flex-start"><div class="grow"><div><b class="num">${n0(hit.o.no)}</b> <span class="muted small">${esc(dayLabel(hit.d))} · ${typeLabel(hit.o.type)} · ${hit.o.pay === 'cash' ? 'نقدي' : 'فيزا'}</span> ${payPill(hit.o)}</div><div class="small muted">${hit.o.items.map(i => esc(i.n) + ' ×' + n0(i.q)).join('، ')}</div>${(hit.o.log || []).length ? `<div class="small" style="color:var(--warn)">✎ اتعدّل ${n0(hit.o.log.length)} مرة · آخر تعديل ${esc(hit.o.log[hit.o.log.length - 1].by || '')} · ${esc(orderLogWhen(hit.o.log[hit.o.log.length - 1].at))}</div>` : ''}</div><div style="text-align:left"><b class="num">${money(hit.o.total)}</b><div class="row" style="margin-top:4px;justify-content:flex-end"><button class="btn sm" data-act="copyrc" data-no="${hit.o.no}">نسخ</button><button class="btn sm" data-act="printrc" data-d="${hit.d}" data-no="${hit.o.no}">طباعة</button><button class="btn sm" data-act="imgrc" data-no="${hit.o.no}">صورة 🖼</button>${isPaid(hit.o) ? '' : `<button class="btn sm primary" data-act="finish" data-d="${hit.d}" data-no="${hit.o.no}">إنهاء</button>`}</div></div></div>` : '<div class="empty">لا توجد فاتورة بهذا الرقم.</div>') : ''}
     </div>
     <div class="homegrid">
-      ${[['pos', '🧾', 'الكاشير', 'بيع جديد'], ['open', '⏳', 'الأوردرات المفتوحة', 'مستحق غير محصل'], ['shift', '🧮', 'الوردية', 'فتح وإقفال وفرق الدرج'], ['pl', '📈', 'الأرباح والخسائر', 'صافي الشهر'], ['rep', '📊', 'التقارير', 'المبيعات والأرباح'], ['riders', '🛵', 'الطيارين', 'حسابات التوصيل'], ['exp', '💸', 'المصروفات', 'تسجيل المصاريف'], ['stock', '📦', 'المخزون', 'الخامات والنواقص'], ['count', '🧮', 'الجرد', 'عدّ وتطبيق الفرق'], ['sup', '🚚', 'الموردين', 'توريد ومشتريات'], ['work', '👨‍🍳', 'العمال', 'مرتبات وسلف']].filter(([t]) => tabAllowed(t)).map(([t, ic, tt, d]) => `<button class="homecard" data-act="gotab" data-v="${t}"><span class="hic">${ic}</span><b>${tt}</b><span class="muted small">${d}</span></button>`).join('') + `<button class="homecard" data-act="stprintset"><span class="hic">🖨</span><b>طباعة الأقسام</b><span class="muted small">المطبخ والشواية</span></button><button class="homecard" data-act="prset"><span class="hic">🖨</span><b>طابعة الإيصالات</b><span class="muted small">USB أو بلوتوث</span></button>`}
+      ${[['pos', '🧾', 'الكاشير', 'بيع جديد'], ['new', '📥', 'طلبات جديدة', 'طلبات الموقع المستنية'], ['open', '⏳', 'الأوردرات المفتوحة', 'مستحق غير محصل'], ['shift', '🧮', 'الوردية', 'فتح وإقفال وفرق الدرج'], ['pl', '📈', 'الأرباح والخسائر', 'صافي الشهر'], ['rep', '📊', 'التقارير', 'المبيعات والأرباح'], ['riders', '🛵', 'الطيارين', 'حسابات التوصيل'], ['exp', '💸', 'المصروفات', 'تسجيل المصاريف'], ['stock', '📦', 'المخزون', 'الخامات والنواقص'], ['count', '🧮', 'الجرد', 'عدّ وتطبيق الفرق'], ['sup', '🚚', 'الموردين', 'توريد ومشتريات'], ['work', '👨‍🍳', 'العمال', 'مرتبات وسلف']].filter(([t]) => tabAllowed(t)).map(([t, ic, tt, d]) => `<button class="homecard" data-act="gotab" data-v="${t}"><span class="hic">${ic}</span><b>${tt}</b><span class="muted small">${d}</span></button>`).join('') + `<button class="homecard" data-act="stprintset"><span class="hic">🖨</span><b>طباعة الأقسام</b><span class="muted small">المطبخ والشواية</span></button><button class="homecard" data-act="prset"><span class="hic">🖨</span><b>طابعة الإيصالات</b><span class="muted small">USB أو بلوتوث</span></button>`}
     </div>`;
 }
 
@@ -4090,6 +4232,7 @@ function openCart() {
   openSheet(`<div class="shead">
     <div class="row"><h3 class="grow">${S.editOrder ? ('تعديل أوردر #' + n0(S.editOrder.no)) : 'تأكيد الطلب'}</h3><button class="btn sm" data-act="close">إغلاق</button></div>
     ${S.editOrder ? '<div class="note" style="margin-top:6px">بتعدّل أوردر محفوظ — الحفظ هيحدّث نفس الأوردر. <button class="linklike" data-act="canceledit" type="button" style="margin-inline-start:6px">إلغاء التعديل</button></div>' : ''}
+    ${(S.onewId && !S.editOrder) ? '<div class="note" style="margin-top:6px">طلب جاي من الموقع — لما تأكد بيبقى فاتورة عادية وبيتشال من «طلبات جديدة».</div>' : ''}
     <div class="chips" role="group" aria-label="نوع الطلب">${[['dine', 'صالة'], ['takeaway', 'تيك أواي'], ['delivery', 'توصيل']].map(([v, l]) => `<button class="chip" data-act="otype" data-v="${v}" aria-pressed="${S.type === v}">${l}</button>`).join('')}</div>
   </div>
   <div class="sbody">
@@ -4101,11 +4244,228 @@ function openCart() {
   </div>`, true);
   $('#sheetCard').classList.add('sheetmini'); $('#sheet').classList.add('sheetdim');
 }
+/* ---------- طلبات الموقع: شاشة «طلبات جديدة» ----------
+   منيو الأونلاين بيكتب طلب العميل في restaurants/<كود المطعم>/orders_new،
+   والكاشير بيقرا المجموعة دي لايف من فايربيز (قراءة بس، مفيش كتابة من هنا
+   غير تعليم الطلب إنه اتحوّل، وده بيحصل لو الجهاز داخل بحساب صاحب المطعم).
+   الطلب ما بيدخلش حسابات غير لما الكاشير يفتحه ويأكده، وبعد كده بيمشي على
+   نفس شاشة الكاشير: رقم فاتورة جديد، تيكتات الأقسام، الإيصال.
+   المستند المتوقع في orders_new:
+     {src:'site', status:'new', at:<ISO>, atMs:<ms>, mode:'delivery'|'pickup'|'dinein',
+      area:'<منطقة التوصيل>', fee:<جنيه>, items:[{id,name,qty,price}], total:<جنيه>,
+      cust:{n,p,a}, note:'', ref:'<مرجع>'}
+   الأسعار بالجنيه. ولو الطلب جاي بالسنتات من الوركر (unitCents/totalCents/feeCents)
+   بنقسم على 100 عشان مايبقاش في لبس في الأرقام. */
+const ONEW_SEEN_KEY = 'rest-onew-seen-v1';
+const ONEW = {list: [], err: '', state: '', unsub: null, code: '', at: 0, rt: null};
+let ONEW_SEEN = null;
+const ONEW_OPEN = ['new', 'taken'];
+const ONEW_TYP = {delivery: 'توصيل', dine: 'صالة', takeaway: 'تيك أواي'};
+
+function onewNum(v) { const n = +String(v == null ? '' : v).replace(',', '.'); return isFinite(n) ? n : 0; }
+function onewSeen() {
+  if (ONEW_SEEN) return ONEW_SEEN;
+  try { ONEW_SEEN = JSON.parse(localStorage.getItem(ONEW_SEEN_KEY) || '{}') || {}; } catch (e) { ONEW_SEEN = {}; }
+  const cut = Date.now() - 3 * 864e5;
+  Object.keys(ONEW_SEEN).forEach(k => { const v = ONEW_SEEN[k]; if (!v || !(+v.at > cut)) delete ONEW_SEEN[k]; });
+  return ONEW_SEEN;
+}
+function onewSeenSave() { try { localStorage.setItem(ONEW_SEEN_KEY, JSON.stringify(onewSeen())); } catch (e) {} }
+/* شكل مستند الطلب زي ما هو في السحابة → شكل الكاشير */
+function onewNorm(id, d) {
+  d = d || {};
+  const raw = Array.isArray(d.items) ? d.items : [];
+  const items = raw.map(i => {
+    const p = (i.price != null) ? onewNum(i.price) : ((i.unitCents != null) ? onewNum(i.unitCents) / 100 : onewNum(i.p));
+    const q = Math.max(1, Math.round(onewNum(i.qty != null ? i.qty : i.q) || 1));
+    return {n: String(i.name || i.n || '').trim(), q, p, id: String(i.id || '')};
+  }).filter(i => i.n);
+  const fee = (d.fee != null) ? onewNum(d.fee) : ((d.feeCents != null) ? onewNum(d.feeCents) / 100 : 0);
+  const itemsTotal = items.reduce((a, i) => a + i.q * i.p, 0);
+  const total = (d.total != null) ? onewNum(d.total) : ((d.totalCents != null) ? onewNum(d.totalCents) / 100 : itemsTotal + fee);
+  const mode = d.mode === 'delivery' ? 'delivery' : ((d.mode === 'dine' || d.mode === 'dinein') ? 'dine' : 'takeaway');
+  const c = d.cust || {};
+  const atMs = onewNum(d.atMs) || Date.parse(d.at || d.created_at || '') || 0;
+  return {
+    id, status: String(d.status || 'new'), at: atMs, atIso: new Date(atMs || Date.now()).toISOString(),
+    mode, area: String(d.area || '').trim(), fee, items, itemsTotal, total,
+    cust: {n: String(c.n || c.name || '').trim(), p: String(c.p || c.phone || '').trim(), a: String(c.a || c.address || '').trim()},
+    note: String(d.note || c.notes || '').trim(), ref: String(d.ref || '').trim()
+  };
+}
+function onewPending() {
+  const seen = onewSeen();
+  return (ONEW.list || []).filter(o => ONEW_OPEN.includes(o.status) && !seen[o.id]).sort((a, b) => b.at - a.at);
+}
+function onewCount() { return onewPending().length; }
+/* قارئ الطلبات: مستمع لايف على مجموعة المطعم بس */
+function onewStart() {
+  if (!REST_CODE) { ONEW.state = 'nocode'; return; }
+  if (!navigator.onLine) { ONEW.state = 'offline'; try { renderNew(); } catch (e) {} return; }
+  if (ONEW.unsub && ONEW.code === REST_CODE) return;
+  onewStop();
+  const code = REST_CODE;
+  ONEW.code = code; ONEW.state = 'connecting'; ONEW.err = '';
+  try { renderNew(); } catch (e) {}
+  fbEnsure().then(ok => {
+    if (ONEW.code !== code) return;
+    if (!ok || !FB_M || !FB_DB) { ONEW.state = 'nofb'; ONEW.err = FB_ERR || 'تعذر الاتصال بالسيرفر'; try { renderNew(); } catch (e) {} onewRetry(); return; }
+    try {
+      ONEW.unsub = FB_M.onSnapshot(FB_M.collection(FB_DB, FB_BASE + '/orders_new'), snap => {
+        ONEW.state = 'live'; ONEW.err = ''; ONEW.at = Date.now();
+        ONEW.list = (snap.docs || []).map(d => onewNorm(d.id, d.data()));
+        try { render(); } catch (e) {}
+      }, e => {
+        ONEW.state = 'error';
+        ONEW.err = /permission|insufficient/i.test(((e && e.code) || '') + ' ' + ((e && e.message) || ''))
+          ? 'السيرفر رفض قراءة طلبات الموقع — محتاج صلاحية قراءة على orders_new في قواعد فايربيز'
+          : ('تعذر قراءة طلبات الموقع: ' + ((e && (e.code || e.message)) || 'خطأ'));
+        try { render(); } catch (e2) {}
+      });
+    } catch (e) { ONEW.state = 'error'; ONEW.err = (e && e.message) || 'خطأ'; try { render(); } catch (e2) {} }
+  }, () => { ONEW.state = 'nofb'; ONEW.err = 'تعذر الاتصال بالسيرفر'; try { render(); } catch (e) {} onewRetry(); });
+}
+/* لو فايربيز نفسه مفتحش (نت ضعيف) بنجرّب تاني كل دقيقة — من غير ما نزن على السيرفر */
+function onewRetry() {
+  clearTimeout(ONEW.rt);
+  ONEW.rt = setTimeout(() => { if (REST_CODE && ONEW.state !== 'live') onewStart(); }, 60000);
+}
+function onewStop() { try { if (ONEW.unsub) ONEW.unsub(); } catch (e) {} ONEW.unsub = null; ONEW.code = ''; }
+function onewRefresh() {
+  if (ONEW.state === 'live') { toast('القائمة بتتحدّث لوحدها'); return; }
+  onewStop(); onewStart();
+  setTimeout(() => { if (ONEW.state === 'live') toast('اتصلنا — الطلبات بتتحدّث لوحدها'); else if (ONEW.state !== 'connecting') toast(ONEW.err || 'لسه مش قادر أوصل — جرّب تاني'); }, 2500);
+}
+/* تعليم الطلب إنه اتحوّل: على الجهاز دايمًا، وفي السحابة لو الجهاز داخل بحساب صاحب المطعم */
+function onewHandled(id, info) {
+  if (!id) return;
+  const s = onewSeen(); s[id] = Object.assign({at: Date.now()}, info || {}); onewSeenSave();
+  try { render(); } catch (e) {}
+}
+function onewUndo(id) { const s = onewSeen(); delete s[id]; onewSeenSave(); try { render(); } catch (e) {} }
+function onewCloud(id, patch) {
+  try {
+    if (!id || !FB_M || !FB_DB || !syncCanWrite() || !REST_CODE) return;
+    FB_M.updateDoc(FB_M.doc(FB_DB, FB_BASE + '/orders_new/' + id), Object.assign({handledAt: new Date().toISOString(), handledBy: meName() || ''}, patch))
+      .catch(e => console.warn('orders_new', (e && (e.code || e.message)) || e));
+  } catch (e) { console.warn('orders_new', e); }
+}
+function onewFinish(order) {
+  const id = S.onewId; if (!id) return;
+  S.onewId = '';
+  const info = {no: order.no, day: bizDay(), total: order.total, mode: order.type};
+  onewHandled(id, info);
+  onewCloud(id, {status: 'done', orderNo: order.no, day: info.day, total: order.total});
+}
+function onewSkip(id) {
+  onewHandled(id, {skip: true});
+  onewCloud(id, {status: 'cancelled'});
+  toast('اتشال من القائمة');
+}
+/* مطابقة صنف الموقع بصنف المنيو: بالكود الأول، وبعدها بالاسم */
+function onewKey(s) {
+  return String(s || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function onewMatch(it) {
+  const byId = it.id ? (S.menu || []).find(m => String(m.id) === String(it.id)) : null;
+  if (byId) return byId;
+  const k = onewKey(it.n);
+  return (S.menu || []).find(m => onewKey(m.name) === k) || null;
+}
+/* فتح طلب الموقع كأوردر عادي في الكاشير: نفس السلة ونفس شاشة التأكيد والطباعة */
+function openIncoming(id) {
+  const o = (ONEW.list || []).find(x => x.id === id);
+  if (!o) { toast('الطلب مش موجود — حدّث القائمة'); return; }
+  if (!o.items.length) { toast('الطلب وصل بدون أصناف — مش ينفع يتحوّل لأوردر'); return; }
+  if (!openShift()) { toast('مفيش وردية مفتوحة — افتح وردية الأول من تبويب «الوردية»'); return; }
+  S.editOrder = null;
+  S.cart = {};
+  const warn = [];
+  o.items.forEach((it, i) => {
+    const mi = onewMatch(it);
+    const key = mi ? mi.id : ('w' + i);
+    const nm = mi ? mi.name : it.n;
+    if (!mi) warn.push('«' + it.n + '» مش في المنيو');
+    else if (+mi.price !== +it.p) warn.push(nm + ': المنيو ' + money(+mi.price) + ' والطلب ' + money(+it.p));
+    const cur = S.cart[key];
+    if (cur) cur.q += it.q; else S.cart[key] = {n: nm, p: it.p, q: it.q};
+  });
+  S.type = o.mode;
+  S.payM = 'cash';
+  S.payLater = null;
+  S.note = o.note || '';
+  if (o.mode === 'delivery') {
+    S.custName = o.cust.n; S.custPhone = o.cust.p; S.custAddr = o.cust.a;
+  } else {
+    /* التيك أواي والصالة مفيش لهم خانات اسم في شاشة الكاشير، فالاسم والرقم
+       بيتكتبوا في الملاحظة عشان يطبعوا على تيكت المطبخ وعلى الفاتورة */
+    S.custName = ''; S.custPhone = ''; S.custAddr = '';
+    const who = [o.cust.n, o.cust.p].filter(Boolean).join(' · ');
+    if (who) S.note = ((S.note ? S.note + ' — ' : '') + 'العميل: ' + who).slice(0, 100);
+  }
+  const ar = (o.mode === 'delivery' && o.area) ? (S.areas || []).find(a => a.name === o.area) : null;
+  /* رسوم التوصيل: اللي العميل شافه هو اللي بيمشي. لو المنطقة في الكاشير برسوم مختلفة
+     بنسيب المنطقة فاضية ونكتبها في الملاحظة عشان الفاتورة تفضل بنفس مبلغ الموقع */
+  if (o.mode !== 'delivery') { S.custArea = ''; S.custFee = ''; POS_DEL = ''; }
+  else if (ar && (+ar.fee === +o.fee)) { S.custArea = ar.name; S.custFee = String(ar.fee); POS_DEL = String(ar.fee); }
+  else {
+    S.custArea = ''; S.custFee = String(+o.fee || 0); POS_DEL = String(+o.fee || 0);
+    if (o.area) { S.note = (S.note ? S.note + ' — ' : '') + 'منطقة الموقع: ' + o.area; if (ar) warn.push('رسوم توصيل «' + o.area + '» في الكاشير ' + money(+ar.fee) + ' وفي الموقع ' + money(+o.fee)); }
+  }
+  S.onewId = id;
+  S.tab = 'pos'; render(); window.scrollTo(0, 0);
+  openCart();
+  if (warn.length) toast('راجع قبل التأكيد: ' + warn.slice(0, 2).join(' · '));
+  else toast('الطلب اتفتح في الكاشير — راجعه واضغط تأكيد');
+}
+function onewBadge() {
+  const el = $('#newNb'); if (!el) return;
+  const n = onewCount();
+  el.textContent = n ? n0(n) : '';
+  el.hidden = !n;
+}
+function onewStateLine() {
+  if (ONEW.state === 'nocode') return 'افتح المطعم الأول (اسم المستخدم والكود) عشان الطلبات تظهر.';
+  if (ONEW.state === 'offline') return 'محتاج نت عشان تشوف طلبات الموقع — الطلبات بتوصل من السحابة.';
+  if (ONEW.state === 'nofb') return 'مش قادر أوصل للسيرفر. اتأكد من النت وحدّث.';
+  if (ONEW.state === 'error') return ONEW.err || 'تعذر قراءة طلبات الموقع.';
+  if (ONEW.state === 'connecting') return 'جاري الاتصال بالسيرفر…';
+  return 'متصل — أي طلب جديد من الموقع بيظهر هنا لوحده.';
+}
+function renderNew() {
+  const box = $('#newBox'); if (!box) return;
+  if (S.tab !== 'new') return;
+  const pend = onewPending();
+  const seen = onewSeen();
+  const done = Object.keys(seen).map(id => ({id, v: seen[id]})).filter(x => x.v && x.v.no).sort((a, b) => (b.v.at || 0) - (a.v.at || 0)).slice(0, 6);
+  const skipped = Object.keys(seen).map(id => ({id, v: seen[id]})).filter(x => x.v && x.v.skip).sort((a, b) => (b.v.at || 0) - (a.v.at || 0)).slice(0, 5);
+  const live = ONEW.state === 'live';
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:10px">
+      <div class="row"><h3 class="grow">طلبات الموقع</h3><span class="pill ${pend.length ? 'warn' : 'good'}">${n0(pend.length)} مستني</span></div>
+      <div class="small ${live ? 'muted' : ''}" style="${live ? '' : 'color:var(--warn)'}">${esc(onewStateLine())}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm grow" data-act="onewrefresh">تحديث</button></div>
+      <div class="small muted" style="margin-top:6px">الطلب اللي بيفتح هنا بيتحوّل لفاتورة عادية بنفس رقم الفاتورة وتيكتات المطبخ والشواية.</div>
+    </div>
+    ${pend.length ? pend.map(o => `<div class="openli">
+      <div class="row"><b class="num" style="font-size:18px">${esc(o.ref || ('#' + String(o.id).slice(-4)))}</b><span class="pill">${esc(ONEW_TYP[o.mode] || 'طلب')}</span><span class="muted small">${esc(timeLabel(o.atIso))}${o.at && bizDay(5, o.at) !== bizDay() ? ' · ' + esc(dayLabel(bizDay(5, o.at))) : ''}</span><span class="amt" style="margin-inline-start:auto">${money(o.total)}</span></div>
+      ${(o.cust.n || o.cust.p) ? `<div class="small"><b>${esc(o.cust.n || 'بدون اسم')}</b>${o.cust.p ? ` · <bdi>${esc(o.cust.p)}</bdi>` : ''}</div>` : ''}
+      ${o.cust.a ? `<div class="small muted">${esc(o.cust.a)}</div>` : ''}
+      ${o.area ? `<div class="small muted">منطقة: ${esc(o.area)}${o.fee ? ' · توصيل ' + money(o.fee) : ''}</div>` : ''}
+      <div class="small muted">${o.items.length ? o.items.map(i => esc(i.n) + ' ×' + n0(i.q)).join('، ') : '<span style="color:var(--bad)">وصل بدون أصناف — راجعه أو تجاهله</span>'}</div>
+      ${o.note ? `<div class="small" style="color:var(--warn)">ملاحظة: ${esc(o.note)}</div>` : ''}
+      <div class="row" style="margin-top:8px">${o.items.length ? `<button class="btn primary grow" data-act="onewopen" data-id="${esc(o.id)}" type="button">فتح كأوردر</button>` : ''}<button class="btn grow" data-act="onewskip" data-id="${esc(o.id)}" type="button">تجاهل</button></div>
+    </div>`).join('') : `<div class="card empty">${live ? 'مفيش طلبات جديدة دلوقتي. أي طلب من الموقع هيظهر هنا لوحده.' : 'مفيش طلبات معروضة. لما الاتصال يرجع هتظهر هنا.'}</div>`}
+    ${skipped.length ? `<div class="card" style="margin-top:10px"><h3 style="margin-bottom:6px">اتشالت من القائمة</h3>${skipped.map(x => `<div class="li"><span class="grow small muted">${esc(timeLabel(new Date(x.v.at || Date.now()).toISOString()))} — اتشال بالغلط؟</span><button class="btn sm" data-act="onewundo" data-id="${esc(x.id)}" type="button">رجّع</button></div>`).join('')}</div>` : ''}
+    ${done.length ? `<div class="card" style="margin-top:10px"><h3 style="margin-bottom:6px">اتحوّلت لفواتير</h3>${done.map(x => `<div class="li"><span class="grow small">فاتورة <b class="num">${n0(x.v.no)}</b> · ${money(+x.v.total || 0)} <span class="muted">${esc(dayLabel(x.v.day || bizDay()))}</span></span><button class="btn sm" data-act="onewundo" data-id="${esc(x.id)}" type="button">رجّع</button></div>`).join('')}</div>` : ''}`;
+}
+
 function openOrderForEdit(d, no) {
   const o = (dayOrders(d) || []).find(x => x.no === +no);
   if (!o) { toast('الأوردر مش موجود'); return; }
   if (o.x) { toast('الأوردر ده ملغي'); return; }
   S.editOrder = {d, no: o.no};
+  S.onewId = '';
   S.cart = {};
   (o.items || []).forEach((it, i) => {
     const isFee = o.cust && o.cust.fee > 0 && it.q === 1 && it.p === o.cust.fee && /^توصيل/.test(String(it.n || ''));
@@ -4219,10 +4579,12 @@ function saveOrder() {
   const order = {no, t: new Date().toISOString(), uid: newOrderUid(), u: Date.now(), items, total: t.total + extraFee, pay: S.payM, type: S.type, note: note.trim(), ...(cust ? {cust} : {}), ...(S.type === 'delivery' && S.rider ? {rider: S.rider} : {}), ...(openShift() ? {shift: openShift().id} : {}), x: false, st: (S.type === 'takeaway' ? 'done' : 'prep'), ps: (S.type === 'takeaway' || !payLaterNow()) ? 'paid' : 'due'};
   order.by = meName() || 'غير مسجل';
   if (order.ps === 'paid') { order.paidAt = order.t; order.paidBy = collectWho(); if (openShift()) order.paidShift = openShift().id; }
+  if (S.onewId) { order.src = 'site'; order.webId = S.onewId; }
   const next = {orders: [...cur, order]};
   S.days[day] = next; S.cart = {}; S.note = ''; S.custName = ''; S.custPhone = ''; S.custAddr = ''; S.custArea = ''; S.custFee = ''; POS_DEL = ''; S.payM = 'cash'; S.type = 'takeaway'; S.rider = ''; S.payLater = null; closeSheet(); render();
   toast('تم حفظ الفاتورة رقم ' + n0(no) + ' · ' + money(order.total) + (order.ps === 'due' ? ' · مستحقة' : ''));
   saveDay(day, next);
+  onewFinish(order);
   printOrderPapers(order);
 }
 function receiptText(o) {
@@ -4314,7 +4676,7 @@ document.addEventListener('click', async e => {
     case 'stassign': stAssign(id, v); break;
     case 'stbulk': stBulk(v); break;
     case 'newrole': userSheet('', v); break;
-    case 'rfadmin': location.href = './admin.html'; break;
+    case 'rfadmin': location.href = './3ngq8t.html'; break;
     case 'sttest': stationTest(v); break;
     case 'fbsignin': fbSignIn(); break;
     case 'changecode': {
@@ -4364,6 +4726,40 @@ document.addEventListener('click', async e => {
       render();
       break;
     }
+    /* شاشة التصميم */
+    case 'dzclear': if (!can('admin')) { toast('مش عندك صلاحية تغيير التصميم'); break; } dzSet(dzPatch(v, '')); break;
+    case 'dzpreset': {
+      if (!can('admin')) { toast('مش عندك صلاحية تغيير التصميم'); break; }
+      const t = UI_THEMES[+v];
+      if (!t) break;
+      dzSet({bg: t.bg, head: '', surface: t.surface, accent: t.accent, ink: dzLum(t.bg) < 0.45 ? '#f2efe9' : '#1c2128'});
+      break;
+    }
+    case 'dzstep': {
+      const k = b.dataset.k === 'card' ? 'card' : 'fs';
+      dzSet(dzPatch(k, dzStepVal(dzGet()[k], +v)));
+      break;
+    }
+    case 'dznavpos': dzSet({navTop: v === 'top'}); break;
+    case 'dzmove': {
+      const d0 = dzGet();
+      const ord = d0.order.length ? d0.order.concat(dzTabs().filter(t => d0.order.indexOf(t) < 0)) : dzTabs();
+      const i = ord.indexOf(v), j = i + (+b.dataset.d);
+      if (i < 0 || j < 0 || j >= ord.length) break;
+      ord.splice(j, 0, ord.splice(i, 1)[0]);
+      dzSet({order: ord});
+      break;
+    }
+    case 'dzshow': {
+      if (v === 'home') { toast('الرئيسية لازم تفضل في الشريط'); break; }
+      const d1 = dzGet();
+      dzSet({hide: d1.hide.indexOf(v) >= 0 ? d1.hide.filter(t => t !== v) : d1.hide.concat([v])});
+      break;
+    }
+    case 'dzsave': dzSave(); break;
+    case 'dzcancel': dzCancel(); break;
+    case 'dzreset': dzReset(); break;
+    case 'dzlogodel': DZ_LOGO = ''; DZ_DIRTY = true; dzHeaderLogo('', false); renderDesign(); toast('اللوجو هيتشال لما تحفظ'); break;
     case 'ardel': { const i = +v; if (!isNaN(i)) { S.areas.splice(i, 1); saveAreas(); areasSheet(); toast('اتشالت المنطقة'); } break; }
     case 'buy': buySheet(id); break;
     case 'addline': {
@@ -4463,8 +4859,12 @@ document.addEventListener('click', async e => {
       padHead(); return;
     }
     case 'opay': S.payM = v; S.note = ($('#oNote') || {}).value || ''; if (sheetOpen()) openCart(); break;
-    case 'clearcart': S.cart = {}; POS_DEL = ''; S.custFee = ''; closeSheet(); render(); break;
+    case 'clearcart': S.cart = {}; POS_DEL = ''; S.custFee = ''; S.onewId = ''; closeSheet(); render(); break;
     case 'saveorder': saveOrder(); break;
+    case 'onewopen': openIncoming(id); break;
+    case 'onewskip': if (arm('n' + id)) onewSkip(id); break;
+    case 'onewundo': onewUndo(id); break;
+    case 'onewrefresh': onewRefresh(); break;
     case 'close': closeSheet(); break;
     case 'seed': seedMenu(); break;
     case 'opaylater': S.payLater = (v === '1'); S.note = ($('#oNote') || {}).value || ''; if (sheetOpen()) openCart(); break;
@@ -4914,6 +5314,301 @@ function applyUiTheme(v) {
     if (mt) mt.setAttribute('content', t.accent);
   } catch (e) {}
 }
+/* ---------- شاشة التصميم: ألوان وحجم وترتيب التبويبات واللوجو ----------
+   كل حاجة بتتحفظ في بيانات المطعم نفسها (x2-meta.rest.design) جنب الشكل
+   واللون الموجودين أصلاً، وبتتطبق كمتغيرات CSS على الصفحة عشان التغيير
+   يبان على طول من غير كود ومن غير إعادة تحميل. */
+var DZ_LIVE = null, DZ_DIRTY = false, DZ_LOGO = null;
+function dzTabs() { return ['home', 'pos', 'shift', 'new', 'rep', 'riders', 'cust', 'print', 'more']; }
+function dzTabName(t) {
+  const m = {home: 'الرئيسية', pos: 'الكاشير', shift: 'الوردية', new: 'طلبات', rep: 'التقارير', riders: 'الطيارين', cust: 'العملاء', print: 'الطابعات', more: 'المزيد'};
+  return m[t] || t;
+}
+function dzTabIcon(t) {
+  const m = {home: '🏠', pos: '🧾', shift: '🧮', new: '📥', rep: '📊', riders: '🛵', cust: '📒', print: '🖨', more: '⋯'};
+  return m[t] || '•';
+}
+function dzHex(v) { const m = /^#?([0-9a-f]{6})$/i.exec(String(v == null ? '' : v).trim()); return m ? ('#' + m[1].toLowerCase()) : ''; }
+function dzRgb(h) { const x = dzHex(h); if (!x) return null; const n = parseInt(x.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function dzToHex(a) { return '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+function dzMix(a, b, t) { const A = dzRgb(a), B = dzRgb(b); if (!A || !B) return dzHex(a) || dzHex(b) || '#000000'; return dzToHex(A.map((v, i) => v + (B[i] - v) * t)); }
+function dzLum(c) { const A = dzRgb(c); if (!A) return 1; const rel = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * rel(A[0]) + 0.7152 * rel(A[1]) + 0.0722 * rel(A[2]); }
+function dzContrast(a, b) { const l1 = dzLum(a), l2 = dzLum(b), hi = Math.max(l1, l2), lo = Math.min(l1, l2); return (hi + 0.05) / (lo + 0.05); }
+/* لون نص مقروء على خلفية معيّنة: بنغمّقه أو بنفتّحه لحد ما التباين يبقى كافي */
+function dzReadable(base, bg) {
+  let c = dzHex(base) || '#c2551b';
+  const lightBg = dzLum(bg) > 0.45;
+  for (let i = 0; i < 26; i++) {
+    if (dzContrast(c, bg) >= 4.6) break;
+    c = lightBg ? dzMix(c, '#000000', 0.12) : dzMix(c, '#ffffff', 0.12);
+  }
+  return c;
+}
+function dzNorm(d) {
+  d = (d && typeof d === 'object') ? d : {};
+  const tabs = dzTabs();
+  const num = (v, lo, hi) => { let n = Number(v); if (!isFinite(n) || n <= 0) n = 1; return Math.round(Math.min(hi, Math.max(lo, n)) * 100) / 100; };
+  return {
+    bg: dzHex(d.bg), head: dzHex(d.head), surface: dzHex(d.surface), ink: dzHex(d.ink), accent: dzHex(d.accent),
+    fs: num(d.fs, 0.8, 1.35), card: num(d.card, 0.8, 1.35),
+    navTop: !!d.navTop,
+    order: Array.isArray(d.order) ? d.order.filter(t => tabs.indexOf(t) >= 0) : [],
+    hide: Array.isArray(d.hide) ? d.hide.filter(t => tabs.indexOf(t) >= 0 && t !== 'home') : [],
+    showLogo: !!d.showLogo
+  };
+}
+function dzSaved() {
+  try { const r = ((S.x2 && S.x2['x2-meta']) || {}).rest || {}; return dzNorm(r.design); } catch (e) { return dzNorm(null); }
+}
+function dzGet() { return DZ_LIVE || dzSaved(); }
+function dzLogoNow(r) { if (DZ_LOGO !== null) return DZ_LOGO; return (r && r.logo) || ''; }
+/* تطبيق التصميم: متغيرات على جذر الصفحة بس، فمفيش أي حاجة في الكود بتتغيّر */
+function dzApply(d) {
+  const root = document.documentElement;
+  const n = dzNorm(d);
+  ['--bg', '--card', '--ink', '--muted', '--line', '--accent', '--accent-ink', '--accent-text', '--soft', '--app-bg', '--app-line', '--pos-bg',
+   '--ui-bg', '--ui-surface', '--ui-surface2', '--ui-ink', '--ui-muted', '--ui-line', '--ui-accent', '--ui-accent-ink', '--ui-accent-text', '--ui-soft',
+   '--dz-head', '--d-fs', '--d-card'].forEach(k => { try { root.style.removeProperty(k); } catch (e) {} });
+  root.removeAttribute('data-dzh');
+  try { root.style.removeProperty('color-scheme'); } catch (e) {}
+  const hasCol = !!(n.bg || n.head || n.surface || n.ink || n.accent);
+  if (hasCol) {
+    const bg = n.bg || '#f4f1ec';
+    const surface = n.surface || '#ffffff';
+    const ink = n.ink || '#1c2128';
+    const accent = n.accent || '#d9641a';
+    const dark = dzLum(bg) < 0.4;
+    const line = dzMix(bg, ink, dark ? 0.22 : 0.16);
+    /* على الخلفية الغامقة النص الباهت بيتفتّح شوية عشان يبان */
+    const muted = dzMix(bg, ink, dark ? 0.66 : 0.70);
+    const surface2 = dzMix(surface, ink, 0.06);
+    const accInk = dzContrast('#14161a', accent) > dzContrast('#ffffff', accent) ? '#14161a' : '#ffffff';
+    const accText = dzReadable(accent, bg);
+    const soft = 'rgba(' + dzRgb(accent).join(',') + ',0.14)';
+    const set = (k, v) => { try { root.style.setProperty(k, v); } catch (e) {} };
+    set('--bg', bg); set('--card', surface); set('--ink', ink); set('--muted', muted); set('--line', line);
+    set('--accent', accent); set('--accent-ink', accInk); set('--accent-text', accText); set('--soft', soft);
+    set('--app-bg', bg); set('--app-line', line); set('--pos-bg', dzMix(bg, surface, 0.5));
+    set('--ui-bg', bg); set('--ui-surface', surface); set('--ui-surface2', surface2); set('--ui-ink', ink);
+    set('--ui-muted', muted); set('--ui-line', line); set('--ui-accent', accent); set('--ui-accent-ink', accInk);
+    set('--ui-accent-text', accText); set('--ui-soft', soft);
+    try { root.style.setProperty('color-scheme', dark ? 'dark' : 'light'); } catch (e) {}
+    /* ألوان التنبيه (أخضر/أحمر/أصفر) بتتظبط لو الخلفية غامقة عشان تفضل مقروءة */
+    if (dark) {
+      set('--good', '#5fd39b'); set('--good-soft', 'rgba(30,122,74,.22)');
+      set('--bad', '#ff8f80'); set('--bad-soft', 'rgba(180,55,42,.22)');
+      set('--warn', '#f2c14e'); set('--warn-soft', 'rgba(154,106,0,.22)');
+    }
+    if (n.head) { set('--dz-head', n.head); root.setAttribute('data-dzh', '1'); }
+  }
+  try { root.style.setProperty('--d-fs', String(n.fs)); root.style.setProperty('--d-card', String(n.card)); } catch (e) {}
+  const custom = hasCol || n.fs !== 1 || n.card !== 1;
+  if (custom) root.setAttribute('data-dz', '1'); else root.removeAttribute('data-dz');
+  if (document.body) document.body.classList.toggle('dz-nav-top', n.navTop);
+}
+/* ترتيب التبويبات في الشريط حسب اختيار المطعم */
+function dzOrderNav(d) {
+  const nav = document.querySelector('nav'); if (!nav) return;
+  const dd = d || dzGet();
+  const base = dzTabs();
+  /* من غير ترتيب محفوظ بنرجّع الترتيب الأصلي زي ما هو في الصفحة */
+  const order = (dd.order && dd.order.length) ? dd.order.concat(base.filter(t => dd.order.indexOf(t) < 0)) : base;
+  const idx = t => { const i = order.indexOf(t); return i < 0 ? 999 : i; };
+  const btns = Array.prototype.slice.call(nav.querySelectorAll('button[data-tab]'));
+  btns.sort((a, b) => idx(a.dataset.tab) - idx(b.dataset.tab)).forEach(b => nav.appendChild(b));
+}
+function dzHeaderLogo(url, show) {
+  try {
+    const h = document.querySelector('header'); if (!h) return;
+    let im = h.querySelector('#hdrLogo');
+    if (!show || !url) { if (im) im.hidden = true; return; }
+    if (!im) { im = document.createElement('img'); im.id = 'hdrLogo'; im.alt = ''; h.insertBefore(im, h.firstChild); }
+    if (im.getAttribute('src') !== url) im.setAttribute('src', url);
+    im.hidden = false;
+  } catch (e) {}
+}
+/* المعاينة المصغّرة جوه شاشة التصميم */
+function dzPreviewHTML(d) {
+  const r = restInfo();
+  const nameEl = document.getElementById('dzName');
+  const nm = String((nameEl && nameEl.value) || r.name || '').trim();
+  const logo = dzLogoNow(r);
+  const tabs = dzTabs();
+  const order = d.order.length ? d.order.concat(tabs.filter(t => d.order.indexOf(t) < 0)) : tabs;
+  const shown = order.filter(t => d.hide.indexOf(t) < 0 && tabAllowed(t));
+  return '<div class="dzPvTop">' + ((logo && d.showLogo) ? '<img src="' + esc(logo) + '" alt="">' : '') +
+      '<div><div class="dzPvBrand">' + (nm ? ('حسابات ' + esc(nm)) : 'حسابات المطعم') + '</div><div class="dzPvSub">' + esc(dayLabel(bizDay())) + '</div></div></div>' +
+    '<div class="dzPvBody">' +
+      '<div class="dzPvCard"><div class="dzPvSub">مبيعات اليوم المحصلة</div><div class="dzPvNum">1,250 ج</div></div>' +
+      '<div class="dzPvCard" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="dzPvBtn acc">حفظ الطلب</span><span class="dzPvBtn">إلغاء</span></div>' +
+      '<div class="dzPvItems"><div class="dzPvItem">مشويات مشكلة<span>120 ج</span></div><div class="dzPvItem">فراخ مشوية<span>95 ج</span></div></div>' +
+    '</div>' +
+    '<div class="dzPvNav' + (d.navTop ? ' top' : '') + '">' + shown.slice(0, 9).map(t => '<span class="' + (t === 'home' ? 'on' : '') + '">' + dzTabIcon(t) + '<br>' + esc(dzTabName(t)) + '</span>').join('') + '</div>';
+}
+function dzCur(k) {
+  const map = {bg: '--bg', head: '--dz-head', surface: '--card', ink: '--ink', accent: '--accent'};
+  try {
+    let v = getComputedStyle(document.documentElement).getPropertyValue(map[k] || '--bg').trim();
+    if (!v && k === 'head') v = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    return dzHex(v) || '#ffffff';
+  } catch (e) { return '#ffffff'; }
+}
+function dzSyncHex() {
+  const d = dzGet();
+  ['bg', 'head', 'surface', 'ink', 'accent'].forEach(k => {
+    const el = document.getElementById('dzHex_' + k); if (el) el.textContent = d[k] || '—';
+    const sw = document.getElementById('dzC_' + k); if (sw && d[k]) sw.value = d[k];
+  });
+}
+function dzSet(patch, light) {
+  DZ_LIVE = dzNorm(Object.assign({}, dzGet(), patch || {}));
+  DZ_DIRTY = true;
+  dzApply(DZ_LIVE);
+  dzOrderNav(DZ_LIVE);
+  try { applyNavPerms(); } catch (e) {}
+  if (light) {
+    dzSyncHex();
+    const p = document.getElementById('dzPv'); if (p) p.innerHTML = dzPreviewHTML(DZ_LIVE);
+  } else { renderDesign(); }
+}
+function dzStepVal(v, dir) {
+  const n = Math.round(((Number(v) || 1) + dir * 0.05) * 100) / 100;
+  return Math.min(1.35, Math.max(0.8, n));
+}
+function dzReadLogo(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const max = 360, sc = Math.min(1, max / Math.max(im.width, im.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        res(cv.toDataURL('image/png'));
+      };
+      im.onerror = () => rej(new Error('ملف الصورة مش مقروء'));
+      im.src = fr.result;
+    };
+    fr.onerror = () => rej(new Error('تعذر قراءة الملف'));
+    fr.readAsDataURL(file);
+  });
+}
+/* شاشة التصميم نفسها */
+function renderDesign() {
+  if (S.tab !== 'design') return;
+  const box = $('#designBox'); if (!box) return;
+  const d = dzGet();
+  const r = restInfo();
+  const logo = dzLogoNow(r);
+  const pct = v => Math.round(v * 100) + '%';
+  const colRow = (k, label) => '<div class="dzRow"><label for="dzC_' + k + '">' + label + '</label>' +
+    '<span class="dzHex" id="dzHex_' + k + '">' + (d[k] || '—') + '</span>' +
+    '<input class="dzSw" type="color" id="dzC_' + k + '" data-k="' + k + '" value="' + (d[k] || dzCur(k)) + '">' +
+    '<button class="dzMini" type="button" data-act="dzclear" data-v="' + k + '">الأصلي</button></div>';
+  const order = d.order.length ? d.order.concat(dzTabs().filter(t => d.order.indexOf(t) < 0)) : dzTabs();
+  const rows = order.map((t, i) => {
+    const hidden = d.hide.indexOf(t) >= 0;
+    return '<div class="dzTabRow' + (hidden ? ' off' : '') + '">' +
+      '<span class="nm">' + dzTabIcon(t) + ' ' + esc(dzTabName(t)) + '</span>' +
+      '<button class="arw" type="button" data-act="dzmove" data-v="' + t + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + '>قدّم</button>' +
+      '<button class="arw" type="button" data-act="dzmove" data-v="' + t + '" data-d="1"' + (i === order.length - 1 ? ' disabled' : '') + '>أخّر</button>' +
+      (t === 'home' ? '<span class="dzKeep">لازم تفضل</span>' :
+        '<button class="tg" type="button" data-act="dzshow" data-v="' + t + '" aria-pressed="' + (hidden ? 'false' : 'true') + '">' + (hidden ? 'مخفي' : 'ظاهر') + '</button>') +
+      '</div>';
+  }).join('');
+  const presets = UI_THEMES.map((t, i) => '<button class="chip" type="button" data-act="dzpreset" data-v="' + i + '" aria-pressed="false">' + esc(t.name) + '</button>').join('');
+  box.innerHTML =
+    '<div class="card" style="margin-bottom:12px;padding:10px">' +
+      '<div class="row" style="margin-bottom:8px"><b class="grow">معاينة</b><span class="muted small">بتتغيّر معاك على طول</span></div>' +
+      '<div class="dzPv" id="dzPv">' + dzPreviewHTML(d) + '</div>' +
+      '<div class="dzSave" style="margin-top:10px"><button class="btn primary full" type="button" data-act="dzsave">حفظ التصميم</button></div>' +
+      '<p class="dzHint" style="margin:6px 0 0">أي تغيير بيبان على طول هنا وفي الشاشات. مش بيتحفظ غير لما تدوس «حفظ التصميم».</p>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">ألوان</h3>' +
+      '<p class="dzHint" style="margin-bottom:6px">دوس على المربع واختار اللون اللي يعجبك.</p>' +
+      colRow('bg', 'الخلفية') + colRow('head', 'الهيدر') + colRow('surface', 'الكروت') + colRow('ink', 'الخط') + colRow('accent', 'الأزرار') +
+    '</div>' +
+    '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">شكل جاهز</h3>' +
+      '<p class="dzHint" style="margin-bottom:8px">اختار شكل جاهز وبيتملى مكان الألوان، وبعدها تقدر تعدّل أي لون لوحده.</p>' +
+      '<div class="chips" role="group" aria-label="أشكال جاهزة" style="flex-wrap:wrap;overflow:visible">' + presets + '</div>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">الحجم</h3>' +
+      '<div class="dzStep"><span class="lbl">حجم الخط</span><button type="button" data-act="dzstep" data-v="-1" data-k="fs">−</button><b id="dzFsVal">' + pct(d.fs) + '</b><button type="button" data-act="dzstep" data-v="1" data-k="fs">+</button></div>' +
+      '<div class="dzStep"><span class="lbl">حجم الكروت</span><button type="button" data-act="dzstep" data-v="-1" data-k="card">−</button><b id="dzCardVal">' + pct(d.card) + '</b><button type="button" data-act="dzstep" data-v="1" data-k="card">+</button></div>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">التبويبات</h3>' +
+      '<div class="dzRow"><label>مكان الشريط</label>' +
+        '<button class="dzMini" type="button" data-act="dznavpos" data-v="bottom" aria-pressed="' + (!d.navTop) + '"' + (!d.navTop ? ' style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)"' : '') + '>تحت</button>' +
+        '<button class="dzMini" type="button" data-act="dznavpos" data-v="top" aria-pressed="' + (d.navTop) + '"' + (d.navTop ? ' style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)"' : '') + '>فوق</button>' +
+      '</div>' +
+      '<p class="dzHint" style="margin:8px 0">«قدّم» و«أخّر» بيغيّروا ترتيب التبويبات في الشريط، و«ظاهر» و«مخفي» بيشيلوا القسم من الشريط خالص.</p>' +
+      rows +
+    '</div>' +
+    '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 10px">اسم المطعم واللوجو</h3>' +
+      '<div><label for="dzName">اسم المطعم (بيظهر في الهيدر وعلى الفواتير)</label><input id="dzName" maxlength="40" value="' + esc(r.name) + '"></div>' +
+      '<div style="margin-top:10px"><label for="dzLogo">لوجو المطعم</label><input id="dzLogo" type="file" accept="image/*"></div>' +
+      (logo ? '<div class="row" style="margin-top:10px;gap:10px"><img src="' + esc(logo) + '" alt="" style="height:48px;max-width:90px;border-radius:9px;object-fit:contain"><button class="btn sm danger" type="button" data-act="dzlogodel">مسح اللوجو</button></div>' : '<p class="dzHint" style="margin:8px 0 0">مفيش لوجو متسجل للمطعم ده.</p>') +
+      '<div class="row" style="margin-top:12px;gap:8px"><input type="checkbox" id="dzShowLogo" style="width:auto"' + (d.showLogo ? ' checked' : '') + '><label for="dzShowLogo" style="margin:0">اللوجو يظهر جنب اسم المطعم في الهيدر</label></div>' +
+    '</div>' +
+    '<div class="dzSave">' +
+      '<button class="btn primary full" type="button" data-act="dzsave">حفظ التصميم</button>' +
+      '<button class="btn full" type="button" data-act="dzcancel">رجوع من غير حفظ</button>' +
+      '<button class="btn full" type="button" data-act="dzreset">رجوع للشكل الأصلي</button>' +
+    '</div>';
+}
+function dzSave() {
+  if (!can('admin')) { toast('مش عندك صلاحية تغيير التصميم'); return; }
+  const d = dzGet();
+  const nmEl = $('#dzName');
+  const nm = nmEl ? String(nmEl.value || '').trim() : restInfo().name;
+  const patch = {design: {bg: d.bg, head: d.head, surface: d.surface, ink: d.ink, accent: d.accent, fs: d.fs, card: d.card, navTop: d.navTop, order: d.order, hide: d.hide, showLogo: d.showLogo}};
+  if (nm !== restInfo().name) patch.name = nm;
+  if (DZ_LOGO !== null) patch.logo = DZ_LOGO;
+  DZ_LIVE = null; DZ_DIRTY = false; DZ_LOGO = null;
+  restSave(patch);
+  toast('تم حفظ التصميم ✓');
+  render();
+}
+function dzCancel() {
+  DZ_LIVE = null; DZ_DIRTY = false; DZ_LOGO = null;
+  dzApply(dzSaved()); dzOrderNav(dzSaved());
+  toast('رجعت للتصميم المحفوظ');
+  render();
+}
+function dzReset() {
+  DZ_LIVE = dzNorm(null); DZ_DIRTY = true;
+  dzSet({}, false);
+  toast('رجعنا للألوان والمقاسات الأصلية — دوس «حفظ التصميم» لو عايز تثبّتها');
+}
+
+/* ---------- أحداث شاشة التصميم ---------- */
+function dzPatch(k, v) { const o = {}; o[k] = v; return o; }
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t || !t.closest || !t.closest('#designBox')) return;
+  if (t.id === 'dzName') { const p = $('#dzPv'); if (p) p.innerHTML = dzPreviewHTML(dzGet()); return; }
+  if (t.classList && t.classList.contains('dzSw')) {
+    const k = t.dataset.k;
+    if (k) dzSet(dzPatch(k, dzHex(t.value)), true);
+  }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (!t || !t.closest || !t.closest('#designBox')) return;
+  if (t.id === 'dzShowLogo') { dzSet({showLogo: !!t.checked}); return; }
+  if (t.id !== 'dzLogo') return;
+  if (!can('admin')) { toast('مش عندك صلاحية تغيير التصميم'); t.value = ''; return; }
+  const f = t.files && t.files[0]; if (!f) return;
+  try {
+    DZ_LOGO = await dzReadLogo(f);
+    DZ_DIRTY = true;
+    dzHeaderLogo(DZ_LOGO, dzGet().showLogo);
+    renderDesign();
+    toast('اللوجو اتظبط — دوس «حفظ التصميم» عشان يتحفظ');
+  } catch (err) { toast('تعذر قراءة الصورة'); }
+});
+
 function restCard() {
   const r = restInfo();
   return '<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 10px">بيانات المطعم والفاتورة</h3>' +
@@ -4985,6 +5680,10 @@ function applyRest() {
     applyUiTheme(th);
     /* اللون الحر بيشتغل مع الشكل الافتراضي؛ لو مختار شكل جاهز الشكل هو اللي بيحكم */
     applyRestColor(th ? '' : r.color);
+    /* تصميم المطعم من شاشة «تصميم» بيكسب فوق الشكل الجاهز وفوق اللون الحر */
+    const dd = dzGet();
+    dzApply(dd);
+    dzHeaderLogo(dzLogoNow(r), dd.showLogo);
     applyBrand(nm, String(mt.icon192 || r.icon192 || ''), String(mt.icon512 || r.icon512 || mt.icon192 || r.icon192 || ''));
   } catch (e) {}
 }
