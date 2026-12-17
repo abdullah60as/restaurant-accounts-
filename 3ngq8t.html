@@ -247,6 +247,9 @@ button:focus:not(:focus-visible),[role="tab"]:focus:not(:focus-visible),[role="b
 .uiTh b{font-size:12px;font-weight:800;color:var(--ink);text-align:center;line-height:1.2}
 .uiSw{display:flex;align-items:center;justify-content:center;gap:5px;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
 .uiSw i{display:block;width:13px;height:13px;border-radius:999px}
+.rcardtap{width:100%;text-align:right;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;margin-bottom:8px}
+.rcardtap:active{background:var(--soft)}
+.rchev{color:var(--muted);font-size:22px;font-weight:700;padding-inline-start:6px}
 .uitag{display:inline-block;margin-inline-start:6px;background:var(--soft);color:var(--accent);border-radius:8px;padding:0 7px;font-size:11px;font-weight:800;vertical-align:middle}
 </style>
 </head>
@@ -914,6 +917,27 @@ function rcSetupSheet(code, data, link, err) {
     else { closeSheet(); toast('اتحفظ المسار'); }
   };
 }
+/* ---------- لينك المطعم المختصر ----------
+   للمطاعم اللي عندها نت: الجهاز يفتح اللينك، يكتب اسم المستخدم والكود،
+   والمنيو والإعدادات تيجي من فايربيز لوحدها — من غير لينك طويل. */
+function rcLinkSheet(code) {
+  const r = (rcCached().list || []).find(x => x.code === code) || {code: code, name: '', user: ''};
+  const base = rcAppBase();
+  const user = String(r.user || '').trim();
+  const txt = 'لينك البرنامج: ' + base + '\nاسم المستخدم: ' + (user || '—') + '\nكود المطعم: ' + code;
+  openSheet('<h3>لينك ' + esc(r.name || code) + '</h3>' +
+    '<p class="muted small" style="margin:0 0 10px">ده للمطاعم اللي عندها نت. الجهاز يفتح اللينك، يكتب اسم المستخدم والكود، والمنيو والإعدادات تيجي من فايربيز لوحدها.</p>' +
+    '<div class="list">' +
+      '<div class="li"><div class="grow">اللينك</div><b dir="ltr" style="word-break:break-all">' + esc(base) + '</b></div>' +
+      '<div class="li"><div class="grow">اسم المستخدم</div><b dir="ltr">' + esc(user || '—') + '</b></div>' +
+      '<div class="li"><div class="grow">كود المطعم</div><b class="rcode" style="display:inline">' + esc(code) + '</b></div>' +
+    '</div>' +
+    (user ? '' : '<p class="note" style="background:#fff6e5;color:#8a5a1f">المطعم ده مفيهوش اسم مستخدم لسه — اكتبه من «تغيير» الأول.</p>') +
+    '<button class="btn primary full" type="button" id="rcLinkAll" style="margin-top:10px">انسخ التلاتة كلهم</button>' +
+    '<button class="btn full" type="button" data-act="close" style="margin-top:8px">قفل</button>');
+  const b = document.getElementById('rcLinkAll');
+  if (b) b.onclick = () => rcCopy(txt);
+}
 async function rcCopy(t) {
   try { await navigator.clipboard.writeText(t); toast('اتنسخ: ' + t); } catch (e) { toast(t); }
 }
@@ -1444,6 +1468,9 @@ async function rcSetSusp(code, on) {
   c.list = (c.list || []).map(r => r.code === code ? Object.assign({}, r, {suspended: !!on}) : r);
   rcSaveCache(c.list);
 }
+/* المطعم المفتوح جوه اللوحة: القايمة برّه بتوريك الاسم والصورة بس،
+   ولما تدخل مطعم تلاقي كل الأزرار بتاعته. */
+let RC_OPEN = '';
 function viewRests() {
   const c = rcCached();
   const list = (c.list || []).filter(r => !r.movedTo);
@@ -1468,40 +1495,55 @@ function viewRests() {
          <div class="muted small" style="margin-top:6px">داخل بحساب <b>${esc((RC.user && RC.user.email) || '')}</b></div>
          <div class="muted small" style="margin-top:4px">مكان برنامج الحسابات: <b dir="ltr" style="word-break:break-all">${esc(rcAppBase())}</b> <button class="btn sm" type="button" data-act="rcbase">تغيير</button></div>
          ${RC.msg ? `<div class="small" style="margin-top:6px;${/تعذر|فشل|صلاح/.test(RC.msg) ? 'color:#a11;font-weight:700' : 'color:#666'}">${esc(RC.msg)}</div>` : ''}`);
-  const row = r => `<div class="rcard${r.suspended ? ' roff' : ''}">
+  const cur = RC_OPEN ? list.filter(r => r.code === RC_OPEN)[0] : null;
+  const row = r => `<button class="rcard rcardtap" type="button" data-act="rcopen" data-v="${esc(r.code)}">
       <div class="rlogo">${r.logo ? `<img src="${esc(r.logo)}" alt="">` : esc(String(r.name || '?').slice(0, 1))}</div>
       <div class="grow" style="min-width:0">
         <div class="rname">${r.color ? `<i class="cdot" style="background:${esc(r.color)}"></i>` : ''}<span class="t">${esc(r.name || '(بدون اسم)')}</span>${r.theme ? `<span class="uitag">${esc(uiThemeName(r.theme))}</span>` : ''}${r.suspended ? '<span class="rbadge">موقوف</span>' : '<span class="ron">شغال</span>'}</div>
-        <div class="rmeta">@${esc(r.user || '—')} · اتفتح ${rcDate(r.at)}</div>
-        <div class="rcode">${esc(r.code)}</div>
+        <div class="rmeta">@${esc(r.user || '—')}</div>
       </div>
-      <div class="rbtns">
-        <button class="btn sm" type="button" data-act="rccopy" data-v="${esc(r.code)}">نسخ</button>
+      <span class="rchev">‹</span>
+    </button>`;
+  const detail = r => `<div class="card sect">
+      <button class="btn sm" type="button" data-act="rcback" style="margin-bottom:10px">‹ كل المطاعم</button>
+      <div class="rcard" style="border:0;padding:0;background:transparent">
+        <div class="rlogo">${r.logo ? `<img src="${esc(r.logo)}" alt="">` : esc(String(r.name || '?').slice(0, 1))}</div>
+        <div class="grow" style="min-width:0">
+          <div class="rname"><span class="t">${esc(r.name || '(بدون اسم)')}</span>${r.theme ? `<span class="uitag">${esc(uiThemeName(r.theme))}</span>` : ''}${r.suspended ? '<span class="rbadge">موقوف</span>' : '<span class="ron">شغال</span>'}</div>
+          <div class="rmeta">@${esc(r.user || '—')} · اتفتح ${rcDate(r.at)}</div>
+          <div class="rcode">${esc(r.code)}</div>
+        </div>
+      </div>
+      <div class="rbtns" style="margin-top:10px">
+        <button class="btn sm" type="button" data-act="rccopy" data-v="${esc(r.code)}">نسخ الكود</button>
+        <button class="btn sm" type="button" data-act="rclink" data-v="${esc(r.code)}">اللينك</button>
         <button class="btn sm" type="button" data-act="rcsetup" data-v="${esc(r.code)}">تشغيل على جهاز</button>
         <button class="btn sm" type="button" data-act="rcicon" data-v="${esc(r.code)}">الأيقونة</button>
         <button class="btn sm" type="button" data-act="rccolor" data-v="${esc(r.code)}">الشكل واللون</button>
         <button class="btn sm" type="button" data-act="rcorder" data-v="${esc(r.code)}">ترتيب المنيو</button>
         <button class="btn sm" type="button" data-act="rcusers" data-v="${esc(r.code)}">المستخدمين</button>
-        <button class="btn sm primary" type="button" data-act="rcchange" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>تغيير</button>
+        <button class="btn sm primary" type="button" data-act="rcchange" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>تغيير الكود</button>
         <button class="btn sm ${r.suspended ? '' : 'danger'}" type="button" data-act="rcsusp" data-v="${esc(r.code)}" data-on="${r.suspended ? '0' : '1'}"${signed ? '' : ' disabled'}>${r.suspended ? 'تشغيل' : 'إيقاف'}</button>
         <button class="btn sm danger" type="button" data-act="rcdelete" data-v="${esc(r.code)}"${signed ? '' : ' disabled'}>حذف</button>
       </div>
     </div>`;
+  const listBox = `<div class="qrow" style="margin:12px 0 10px"><input id="rq" placeholder="دور باسم المطعم أو المستخدم أو الكود" value="${esc(ST.rq || '')}"></div>
+      <div class="muted small" style="margin-bottom:8px">${shown.length} مطعم · ${list.length - offN} شغال · ${offN} موقوف${c.at ? ' · آخر تحديث ' + rcDate(c.at) : ''}</div>
+      ${shown.length ? shown.map(row).join('') : `<div class="empty">${list.length ? 'مفيش مطعم بالبحث ده' : (!RC.user ? 'محتاج تدخل بحساب صاحب البرنامج الأول عشان القايمة تتحمّل من فايربيز.' : (RC.busy ? 'بيحمّل من فايربيز…' : 'مفيش مطاعم مسجّلة لسه — دوس «+ مطعم» واكتب اسم المطعم والمستخدم والكود.'))}</div>`}`;
   return `
     <div class="card sect">
       <b>مطاعم البرنامج</b>
-      <p class="muted small" style="margin:6px 0 10px">نفس القايمة اللي في صفحة الأكواد. من هنا تشوف كود أي عميل لو نسيه، أو تغيّره.</p>
+      ${cur ? '' : '<p class="muted small" style="margin:6px 0 10px">دوس على أي مطعم تشوف كل حاجة بتاعته.</p>'}
       ${RC.warn ? `<div class="note" style="background:#fdecea;color:#8a1c1c;margin-bottom:10px;font-weight:700">${esc(RC.warn)}</div>` : ''}
       ${head}
-      <div class="qrow" style="margin:12px 0 10px"><input id="rq" placeholder="دور باسم المطعم أو المستخدم أو الكود" value="${esc(ST.rq || '')}"></div>
-      <div class="muted small" style="margin-bottom:8px">${shown.length} مطعم · ${list.length - offN} شغال · ${offN} موقوف${c.at ? ' · آخر تحديث ' + rcDate(c.at) : ''}</div>
-      ${shown.length ? shown.map(row).join('') : `<div class="empty">${list.length ? 'مفيش مطعم بالبحث ده' : (!RC.user ? 'محتاج تدخل بحساب صاحب البرنامج الأول عشان القايمة تتحمّل من فايربيز.' : (RC.busy ? 'بيحمّل من فايربيز…' : 'مفيش مطاعم مسجّلة لسه — دوس «+ مطعم» واكتب اسم المطعم والمستخدم والكود.'))}</div>`}
+      ${cur ? detail(cur) : listBox}
     </div>
     <div class="card sect">
       <b>عميل نسا الكود؟</b>
       <p class="muted small" style="margin:6px 0 0">دور على اسم المطعم فوق، الكود مكتوب تحت الاسم. دوس «نسخ» وابعتهوله. لو الكود نفسه هو اللي ضايع منه أو عايز يغيّره، دوس «تغيير».</p>
     </div>`;
 }
+
 
 /* ---------- تصميم الإيصال ---------- */
 /* ---------- تصميم الإيصال ----------
@@ -1680,6 +1722,9 @@ document.addEventListener('click', async e => {
   if (act === 'rcdelete') { rcDeleteSheet(v); return; }
   if (act === 'rcperm') { rcPermSheet(); return; }
   if (act === 'rcbase') { rcBaseSheet(); return; }
+  if (act === 'rcopen') { RC_OPEN = v; render(); return; }
+  if (act === 'rcback') { RC_OPEN = ''; render(); return; }
+  if (act === 'rclink') { rcLinkSheet(v); return; }
   if (act === 'rcusers') { rcUsersSheet(v); return; }
   if (act === 'rcorder') { ordLoad(v); return; }
   if (act === 'ordback') { ST.tab = 'rests'; ST.orderMenu = null; ST.orderCode = ''; render(); window.scrollTo(0, 0); return; }
