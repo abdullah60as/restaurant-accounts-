@@ -570,6 +570,15 @@ body.pos-tab{padding-bottom:0!important}
 #t-pos .posTotals .tdel{min-width:clamp(90px,7vw,130px)!important}
 #t-pos .posTotals .tdel label{color:#5c6672!important;font-size:11px!important}
 #t-pos .posTotals .tdel input{height:28px!important;padding:0 6px!important;font-size:15px!important;border:1.5px solid #77828f!important;background:#fff!important;color:#11161c!important}
+#sheetCard.posask{background:#fff!important;border:1px solid #dfe4ea!important;box-shadow:0 18px 50px rgba(0,0,0,.30)!important;border-radius:16px!important;max-width:min(92vw,430px)!important;padding:18px 20px 16px!important;color:#11161c!important}
+#sheetCard.posask .shead{background:transparent!important;border-bottom:1px solid #edf0f4!important;padding-bottom:10px!important;margin-bottom:12px!important}
+#sheetCard.posask h3{font-size:18px!important;font-weight:900!important;color:#11161c!important;margin:0!important}
+#sheetCard.posask .shead .btn.sm{background:#f1f4f7!important;border:1px solid #d8dee6!important;color:#414b56!important;border-radius:8px!important;font-size:12px!important;padding:3px 10px!important;box-shadow:none!important}
+#sheetCard.posask .sbody{color:#4a545f!important;font-size:14px!important;line-height:1.85!important;background:transparent!important}
+#sheetCard.posask .row{margin-top:16px!important;gap:8px!important}
+#sheetCard.posask .btn{min-height:42px!important;border-radius:11px!important;font-size:15px!important;font-weight:800!important;box-shadow:none!important}
+#sheetCard.posask .btn.primary{background:#1e5bd8!important;color:#fff!important;border:0!important}
+#sheetCard.posask .btn:not(.primary){background:#f1f4f7!important;color:#28313b!important;border:1px solid #d8dee6!important}
 #t-pos .posTotals .posFinishBtn{margin:0!important;background:#15803d!important;color:#fff!important;border:1.5px solid #12662f!important;border-radius:999px!important;padding:8px 24px!important;font-size:15px!important;font-weight:800!important;cursor:pointer}
 #t-pos .posTotals .posPrintBtn{margin:0!important;background:#fff!important;color:#1b2027!important;border:1.5px solid #77828f!important;border-radius:999px!important;padding:8px 24px!important;font-size:15px!important;font-weight:800!important;cursor:pointer}
 #t-pos .posTotals .posSaveBtn{margin:0!important;min-width:0!important;padding:8px 24px!important;font-size:15px!important;border-radius:999px!important}
@@ -4662,6 +4671,14 @@ function renderNew() {
     ${done.length ? `<div class="card" style="margin-top:10px"><h3 style="margin-bottom:6px">اتحوّلت لفواتير</h3>${done.map(x => `<div class="li"><span class="grow small">فاتورة <b class="num">${n0(x.v.no)}</b> · ${money(+x.v.total || 0)} <span class="muted">${esc(dayLabel(x.v.day || bizDay()))}</span></span><button class="btn sm" data-act="onewundo" data-id="${esc(x.id)}" type="button">رجّع</button></div>`).join('')}</div>` : ''}`;
 }
 
+function posAskSheet(title, msg, okLabel, act, dv, did) {
+  openSheet(`<div class="shead"><div class="row"><h3 class="grow">${esc(title)}</h3><button class="btn sm" data-act="close" type="button">إغلاق</button></div></div>` +
+    `<div class="sbody"><div class="muted small" style="line-height:1.7">${esc(msg)}</div>` +
+    `<div class="row" style="margin-top:12px;gap:8px"><button class="btn primary grow" data-act="${act}" data-v="${esc(dv || '')}" data-id="${esc(did || '')}" type="button">${esc(okLabel)}</button>` +
+    `<button class="btn grow" data-act="close" type="button">إلغاء</button></div></div>`, true);
+  const c = $('#sheetCard'); if (c) c.classList.add('sheetmini', 'posask');
+  const sh = $('#sheet'); if (sh) sh.classList.add('sheetdim');
+}
 function openOrderForEdit(d, no) {
   const o = (dayOrders(d) || []).find(x => x.no === +no);
   if (!o) { toast('الطلب غير موجود.'); return; }
@@ -5055,12 +5072,10 @@ document.addEventListener('click', async e => {
       const o0 = (dayOrders(d0) || []).find(x => String(x.no) === String(no0));
       if (!o0) { toast('الطلب غير موجود.'); break; }
       document.querySelectorAll('#posOrders tbody tr').forEach(tr => tr.classList.toggle('sel', String(tr.dataset.id) === String(no0)));
-      if (!confirm('سيتم فتح الطلب رقم ' + n0(o0.no) + ' للتعديل. هل تريد المتابعة؟\nالحفظ بعد التعديل سيحدّث الطلب نفسه.')) {
-        document.querySelectorAll('#posOrders tbody tr').forEach(tr => tr.classList.remove('sel'));
-        break;
-      }
-      openOrderForEdit(d0, no0); break;
+      posAskSheet('تعديل الطلب رقم ' + n0(o0.no), 'سيتم فتح الطلب للتعديل. الحفظ بعد التعديل سيحدّث الطلب نفسه.', 'فتح للتعديل', 'editgo', d0, no0);
+      break;
     }
+    case 'editgo': { closeSheet(); openOrderForEdit(v, +id); break; }
     case 'add': { const i = S.menu.find(x => x.id === id); if (!i) break; const c = S.cart[id] || {n: i.name, p: i.price, q: 0}; c.q++; S.cart[id] = c; render(); break; }
     case 'cart': openCart(); break;
     case 'posfinish': {
@@ -5091,7 +5106,11 @@ document.addEventListener('click', async e => {
     }
     case 'neworder': {
       if (!Object.keys(S.cart).length && !S.custName && !S.custPhone && !S.custAddr) { toast('لا يوجد طلب حالي. اختر الأصناف أولاً.'); break; }
-      if (!confirm('سيتم إلغاء الطلب الحالي والبدء من جديد. هل تريد المتابعة؟')) break;
+      posAskSheet('بدء طلب جديد', 'سيتم إلغاء الطلب الحالي والبدء من جديد.', 'ابدأ طلب جديد', 'newgo');
+      break;
+    }
+    case 'newgo': {
+      closeSheet();
       S.cart = {}; S.editOrder = null; S.onewId = ''; S.note = ''; S.custName = ''; S.custPhone = ''; S.custAddr = ''; S.custArea = ''; S.custFee = ''; POS_DEL = ''; S.payM = 'cash'; S.type = 'takeaway'; S.payLater = null; S.rider = '';
       render(); toast('تم البدء في طلب جديد.'); break;
     }
