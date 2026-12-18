@@ -553,6 +553,45 @@ body.pos-tab{padding-bottom:0!important}
 .cartbar{display:none!important}
 body.pos-tab{padding-bottom:0!important}
 </style>
+
+<style id="posfix3">
+/* ===== تظبيطات الكاشير: صف الإجمالي أبيض ومتوسط + حقول العميل أعلى وأصغر ===== */
+#t-pos.posx{padding-top:3px!important}
+#t-pos .posTop{margin-top:0!important}
+#t-pos .posCust{padding:3px 7px!important;gap:2px 8px!important}
+#t-pos .posCust .pf{gap:0!important}
+#t-pos .posCust .pf label{font-size:9.5px!important;line-height:1.05!important}
+#t-pos .posCust .pf input,#t-pos .posCust .pf select{height:23px!important;font-size:12px!important;padding:0 7px!important;border-radius:7px!important}
+
+#t-pos .posTotals{background:#fff!important;border:1px solid var(--line)!important;border-radius:10px!important;justify-content:center!important;gap:clamp(8px,1.2vw,22px)!important;padding:5px 12px!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important}
+#t-pos .posTotals .tbox{min-width:0!important}
+#t-pos .posTotals .tbox span{color:#5c6672!important;font-size:12px!important}
+#t-pos .posTotals .tbox b{color:#11161c!important}
+#t-pos .posTotals .tdel{min-width:clamp(90px,7vw,130px)!important}
+#t-pos .posTotals .tdel label{color:#5c6672!important;font-size:11px!important}
+#t-pos .posTotals .tdel input{height:28px!important;padding:0 6px!important;font-size:15px!important;border:1.5px solid #77828f!important;background:#fff!important;color:#11161c!important}
+#t-pos .posTotals .posFinishBtn{margin:0!important;background:#15803d!important;color:#fff!important;border:1.5px solid #12662f!important;border-radius:999px!important;padding:8px 24px!important;font-size:15px!important;font-weight:800!important;cursor:pointer}
+#t-pos .posTotals .posPrintBtn{margin:0!important;background:#fff!important;color:#1b2027!important;border:1.5px solid #77828f!important;border-radius:999px!important;padding:8px 24px!important;font-size:15px!important;font-weight:800!important;cursor:pointer}
+#t-pos .posTotals .posSaveBtn{margin:0!important;min-width:0!important;padding:8px 24px!important;font-size:15px!important;border-radius:999px!important}
+
+/* زرار «جديد» في هيدر الطلب الحالي */
+#posCart .pcHead .posNewBtn{margin-inline-start:auto;background:#eef1f5!important;color:#1b2027!important;border:1.5px solid #b9c2cc!important;border-radius:999px!important;padding:3px 14px!important;font-size:13px!important;font-weight:800!important;cursor:pointer;line-height:1.5!important}
+
+/* جدول الطلبات المفتوحة: عمدان وسطور باينة + طباعة وإنهاء في كل سطر */
+#posOrders .posOrdersBig{border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important;border:1px solid var(--line)!important;border-radius:8px!important;overflow:hidden!important}
+#posOrders .posOrdersBig th,#posOrders .posOrdersBig td{border:1px solid var(--line)!important;padding:3px 5px!important;background:#fff!important;vertical-align:middle!important}
+#posOrders .posOrdersBig th{background:#f2f4f7!important;color:#4d5762!important;font-weight:800!important;position:sticky;top:0;z-index:2}
+#posOrders .posOrdersBig tbody tr:nth-child(even) td{background:#fafbfc!important}
+#posOrders .posOrdersBig tbody tr.sel td{background:#d7e5ff!important;box-shadow:inset 0 0 0 1.5px var(--accent)!important;font-weight:800!important}
+#posOrders .posOrdersBig th:nth-child(1),#posOrders .posOrdersBig td:nth-child(1){width:44px}
+#posOrders .posOrdersBig th:nth-child(2),#posOrders .posOrdersBig td:nth-child(2){width:54px}
+#posOrders .posOrdersBig th:nth-child(3),#posOrders .posOrdersBig td:nth-child(3){width:60px}
+#posOrders .posOrdersBig th:nth-child(6),#posOrders .posOrdersBig td:nth-child(6){width:44px}
+#posOrders .poactin{display:flex;gap:3px;justify-content:center}
+#posOrders .poactin .btn{font-size:10.5px!important;padding:2px 5px!important;border-radius:7px!important;line-height:1.5!important;white-space:nowrap;min-height:0!important}
+#posOrders .poactin .btn.primary{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+</style>
+
 <style id="uiThemes">
 /* ===== أشكال البرنامج (Themes) =====
    كل شكل = مجموعة ألوان واحدة (خلفية/سطح/حدود/نص/لون تمييز).
@@ -2894,7 +2933,7 @@ function renderPOS() {
   const items = S.menu.filter(i => i.cat === S.cat && !i.off && (!q || String(i.name).indexOf(q) >= 0));
   const catTitle = $('#posCatTitle');
   if (catTitle) catTitle.textContent = S.cat || '';
-  $('#items').innerHTML = !S.menu.length ? '<div class="empty">المنيو لسه فاضي — الأصناف بتتضاف من لوحة التحكم وبتظهر هنا لوحدها.</div>' : items.map(i => {
+  $('#items').innerHTML = !S.menu.length ? '<div class="empty">المنيو فارغ. تُضاف الأصناف من لوحة التحكم وتظهر هنا تلقائياً.</div>' : items.map(i => {
     const q2 = S.cart[i.id] ? S.cart[i.id].q : 0;
     return `<div class="item${i.off ? ' off' : ''}${POS_SEL === i.id ? ' sel' : ''}" role="button" tabindex="0" data-act="add" data-id="${esc(i.id)}"><div class="itop${String(i.name || '').length > 14 ? ' long' : ''}"><b>${esc(i.name)}</b>${q2 ? `<span class="qbadge"><button type="button" class="qbtn" data-act="quickdec" data-id="${esc(i.id)}" aria-label="نقص واحد">−</button><b class="num">×${n0(q2)}</b><button type="button" class="qbtn" data-act="inc" data-id="${esc(i.id)}" aria-label="زيادة واحد">+</button></span>` : ''}</div><span class="itemfoot"><span class="p num">${money(i.price)}</span></span></div>`;
   }).join('');
@@ -2942,7 +2981,7 @@ function posOrdersHTML() {
         '<td class="ad">' + esc(addr) + '</td>' +
         '<td class="num dur" data-t="' + esc(o.t) + '">' + esc(posDur(o.t)) + '</td></tr>';
     }).join('')
-      : '<tr><td colspan="6" class="poEmpty">' + (all.length ? 'مفيش طلبات من النوع ده.' : 'مفيش طلبات مفتوحة — الدليفري والصالة المستحقين بيظهروا هنا لحد ما يتحصلوا.') + '</td></tr>') +
+      : '<tr><td colspan="6" class="poEmpty">' + (all.length ? 'لا توجد طلبات من هذا النوع.' : 'لا توجد طلبات مفتوحة. تظهر هنا طلبات الدليفري والصالة المستحقة حتى يتم تحصيلها.') + '</td></tr>') +
     '</tbody></table></div>';
 }
 function renderPosOrders() {
@@ -3062,14 +3101,14 @@ function renderPosChrome(items) {
   if (cart) {
     const lines = Object.entries(S.cart);
     const tt = cartTotals();
-    cart.innerHTML = '<div class="pcHead"><b>الطلب الحالي</b></div>' +
+    cart.innerHTML = '<div class="pcHead"><b>الطلب الحالي</b><button type="button" class="posNewBtn" data-act="neworder">جديد</button></div>' +
       (lines.length ? '<div class="pcCols"><span>الصنف</span><span style="text-align:center">الكمية</span><span style="text-align:center">السعر</span><span style="text-align:center">الإجمالي</span><span></span></div><div class="pcList">' +
         lines.map(([id, l]) => '<div class="pcline' + (POS_SEL === id ? ' sel' : '') + '" data-id="' + esc(id) + '"><span class="cn' + (String(l.n || '').length > 18 ? ' long' : '') + '">' + esc(l.n) + '</span>' +
           '<span class="cq"><button type="button" data-act="dec" data-id="' + esc(id) + '" aria-label="نقص">−</button><b class="num">' + n0(l.q) + '</b><button type="button" data-act="inc" data-id="' + esc(id) + '" aria-label="زيادة">+</button></span>' +
           '<span class="cp num">' + money(l.p) + '</span>' +
           '<span class="ct num">' + money(l.q * l.p) + '</span>' +
           '<button type="button" class="cx" data-act="rmline" data-id="' + esc(id) + '" aria-label="مسح السطر">✕</button></div>').join('') + '</div>'
-        : '<div class="pcEmpty">مفيش أصناف في الطلب — دوس على أي صنف فوق وهيظهر هنا سطر سطر.</div>') +
+        : '<div class="pcEmpty">لا توجد أصناف في الطلب. اضغط على أي صنف لإضافته.</div>') +
       '';
   }
   const tot = $('#posTotals');
@@ -3079,7 +3118,9 @@ function renderPosChrome(items) {
       '<div class="tbox"><span>مجموع الأصناف</span><b class="num">' + esc(money(t.total)) + '</b></div>' +
       '<div class="tbox tdel"><label for="posDelFee">خدمة توصيل</label><input id="posDelFee" type="number" inputmode="decimal" min="0" step="0.5" value="' + (POS_DEL === '' ? '' : esc(String(POS_DEL))) + '" placeholder="0"></div>' +
       '<div class="tbox tgrand"><span>الإجمالي</span><b class="num" id="posGrand">' + esc(money(t.total + posFee())) + '</b></div>' +
-      '<button type="button" class="posSaveBtn" data-act="cart">حفظ</button>';
+      '<button type="button" class="posSaveBtn" data-act="cart">حفظ</button>' +
+      '<button type="button" class="posPrintBtn" data-act="posprint">طباعة</button>' +
+      '<button type="button" class="posFinishBtn" data-act="posfinish">إنهاء</button>';
   }
   fitMenuRows();
 }
@@ -3476,7 +3517,7 @@ function collectSheet(d, no, print) {
     <div class="chips" role="group" aria-label="الطيار">${S.riders.map(r => `<button class="chip" data-act="collectriderpick" data-v="${esc(r.name)}" aria-pressed="${S.collectRider === r.name}">${esc(r.name)}</button>`).join('')}<button class="chip" data-act="collectriderpick" data-v="" aria-pressed="${!S.collectRider}">بدون طيار</button></div>
   </div>
   <div class="sbody">
-    ${S.riders.length ? '' : '<div class="muted small" style="margin-bottom:8px">مفيش طيارين متسجلين. أضفهم من تبويب الطيارين عشان يتسجل مين وصّل الأوردر.</div>'}
+    ${S.riders.length ? '' : '<div class="muted small" style="margin-bottom:8px">لا يوجد طيارون مسجلون. أضفهم من تبويب الطيارين لتسجيل من وصّل الطلب.</div>'}
     <button class="btn primary full" data-act="collectconfirm">تأكيد التحصيل · ${money(hit.total)}</button>
   </div>`, true);
 }
@@ -3495,7 +3536,7 @@ function collectOrders(list, print) {
     S.days[d] = next; saveDay(d, next);
   });
   render();
-  toast(n ? 'تم إنهاء ' + n0(n) + ' أوردر · ' + money(tot) : 'لا يوجد أوردر مستحق');
+  toast(n ? 'تم إنهاء ' + n0(n) + ' طلب · ' + money(tot) : 'لا يوجد طلب مستحق');
   if (print && last) { if (prIsReady()) customerReceipt(last.u); else printReceipt(last.u, last.d); }
   else if (dineOut.length) dineOut.forEach(u => customerReceipt(u));
 }
@@ -4394,8 +4435,8 @@ function openCart() {
   const fee = posFee();
   openSheet(`<div class="shead">
     <div class="row"><h3 class="grow">${S.editOrder ? ('تعديل أوردر #' + n0(S.editOrder.no)) : 'تأكيد الطلب'}</h3><button class="btn sm" data-act="close">إغلاق</button></div>
-    ${S.editOrder ? '<div class="note" style="margin-top:6px">بتعدّل أوردر محفوظ — الحفظ هيحدّث نفس الأوردر. <button class="linklike" data-act="canceledit" type="button" style="margin-inline-start:6px">إلغاء التعديل</button></div>' : ''}
-    ${(S.onewId && !S.editOrder) ? '<div class="note" style="margin-top:6px">طلب جاي من الموقع — لما تأكد بيبقى فاتورة عادية وبيتشال من «طلبات جديدة».</div>' : ''}
+    ${S.editOrder ? '<div class="note" style="margin-top:6px">أنت تعدّل طلباً محفوظاً. الحفظ سيحدّث الطلب نفسه. <button class="linklike" data-act="canceledit" type="button" style="margin-inline-start:6px">إلغاء التعديل</button></div>' : ''}
+    ${(S.onewId && !S.editOrder) ? '<div class="note" style="margin-top:6px">طلب ورد من الموقع. بعد التأكيد يصبح فاتورة عادية ويُزال من «طلبات جديدة».</div>' : ''}
     <div class="chips" role="group" aria-label="نوع الطلب">${[['dine', 'صالة'], ['takeaway', 'تيك أواي'], ['delivery', 'توصيل']].map(([v, l]) => `<button class="chip" data-act="otype" data-v="${v}" aria-pressed="${S.type === v}">${l}</button>`).join('')}</div>
   </div>
   <div class="sbody">
@@ -4540,7 +4581,7 @@ function openIncoming(id) {
   const o = (ONEW.list || []).find(x => x.id === id);
   if (!o) { toast('الطلب مش موجود — حدّث القائمة'); return; }
   if (!o.items.length) { toast('الطلب وصل بدون أصناف — مش ينفع يتحوّل لأوردر'); return; }
-  if (!openShift()) { toast('مفيش وردية مفتوحة — افتح وردية الأول من تبويب «الوردية»'); return; }
+  if (!openShift()) { toast('لا توجد وردية مفتوحة. افتح وردية من تبويب «الوردية» أولاً.'); return; }
   S.editOrder = null;
   S.cart = {};
   const warn = [];
@@ -4623,14 +4664,15 @@ function renderNew() {
 
 function openOrderForEdit(d, no) {
   const o = (dayOrders(d) || []).find(x => x.no === +no);
-  if (!o) { toast('الأوردر مش موجود'); return; }
-  if (o.x) { toast('الأوردر ده ملغي'); return; }
+  if (!o) { toast('الطلب غير موجود.'); return; }
+  if (o.x) { toast('هذا الطلب ملغى.'); return; }
   S.editOrder = {d, no: o.no};
   S.onewId = '';
   S.cart = {};
+  /* سطر «توصيل» مش صنف — بيتشال من السلة دايماً ورسومه بترجع لخانة خدمة التوصيل */
+  let feeLine = 0;
   (o.items || []).forEach((it, i) => {
-    const isFee = o.cust && o.cust.fee > 0 && it.q === 1 && it.p === o.cust.fee && /^توصيل/.test(String(it.n || ''));
-    if (isFee) return;
+    if (/^توصيل/.test(String(it.n || '').trim())) { feeLine = +it.p || feeLine; return; }
     S.cart['e' + i] = {n: it.n, p: it.p, q: it.q};
   });
   S.type = o.type || 'takeaway';
@@ -4639,9 +4681,12 @@ function openOrderForEdit(d, no) {
   S.rider = o.rider || '';
   S.note = o.note || '';
   S.custName = o.cust ? (o.cust.n || '') : ''; S.custPhone = o.cust ? (o.cust.p || '') : '';
-  S.custAddr = o.cust ? (o.cust.a || '') : ''; S.custArea = o.cust ? (o.cust.area || '') : ''; S.custFee = o.cust ? (o.cust.fee || '') : '';
+  S.custAddr = o.cust ? (o.cust.a || '') : ''; S.custArea = o.cust ? (o.cust.area || '') : '';
+  const feeWas = +((o.cust && o.cust.fee) || 0) || feeLine;
+  S.custFee = (S.type === 'delivery' && feeWas) ? feeWas : '';
+  POS_DEL = (S.type === 'delivery' && feeWas) ? String(feeWas) : '';
   S.tab = 'pos'; render(); window.scrollTo(0, 0);
-  toast('بتعدّل أوردر #' + n0(o.no) + ' — الحفظ هيحدّث نفس الأوردر');
+  toast('جارٍ تعديل الطلب رقم ' + n0(o.no) + '. الحفظ سيحدّث الطلب نفسه.');
 }
 /* ---------- سجل تعديل الأوردر: مين عدّل، وامتى، وإيه اللي اتغير ---------- */
 function orderItemsMap(list) {
@@ -4693,12 +4738,12 @@ function orderLogHTML(list) {
 }
 function saveOrder() {
   const t = cartTotals(); if (!t.count || !db) { if (!db) toast('لا يوجد اتصال بقاعدة البيانات'); return; }
-  if (!S.editOrder && !openShift()) { toast('مفيش وردية مفتوحة — افتح وردية الأول من تبويب «الوردية» وبعدها اطلب'); return; }
+  if (!S.editOrder && !openShift()) { toast('لا توجد وردية مفتوحة. افتح وردية من تبويب «الوردية» ثم ابدأ البيع.'); return; }
   const note = ($('#oNote') || {}).value || '';
   let cust = null;
   if (S.type === 'delivery') {
     const n = ($('#cName') || {}).value || '', p = ($('#cPhone') || {}).value || '', a = ($('#cAddr') || {}).value || '';
-    if (!n.trim() || !p.trim() || !a.trim()) { toast('اكتب اسم العميل ورقمه وعنوانه أولًا'); return; }
+    if (!n.trim() || !p.trim() || !a.trim()) { toast('أدخل اسم العميل ورقمه وعنوانه أولاً.'); return; }
     const areaEl = $('#cArea');
     const areaName = areaEl ? areaEl.value : S.custArea;
     if (S.areas.length && !areaName) { toast('اختر منطقة التوصيل أولًا'); return; }
@@ -4716,7 +4761,7 @@ function saveOrder() {
   if (S.editOrder) {
     const ed = S.editOrder, ecur = dayOrders(ed.d);
     const hit = ecur.find(o => o.no === ed.no);
-    if (!hit) { S.editOrder = null; S.cart = {}; closeSheet(); render(); toast('الأوردر ده مش موجود — يمكن اتقفل أو اتلغى'); return; }
+    if (!hit) { S.editOrder = null; S.cart = {}; closeSheet(); render(); toast('الطلب غير موجود، ربما أُغلق أو أُلغي.'); return; }
     /* تيك أواي مش بيتضاف للطلبات المفتوحة، إلا لو كان أوردر مفتوح أصلاً واتعدّل تيك أواي */
     const wasDue = !isPaid(hit);
     const ps = (S.type === 'takeaway') ? (wasDue ? 'due' : 'paid') : (payLaterNow() ? 'due' : 'paid');
@@ -4731,7 +4776,7 @@ function saveOrder() {
     S.editOrder = null;
     S.cart = {}; S.note = ''; S.custName = ''; S.custPhone = ''; S.custAddr = ''; S.custArea = ''; S.custFee = ''; POS_DEL = ''; S.payM = 'cash'; S.type = 'takeaway'; S.rider = ''; S.payLater = null;
     closeSheet(); render();
-    toast('اتعدّل أوردر #' + n0(upd.no) + ' · ' + money(upd.total) + (ps === 'due' ? ' · لسه مستحق' : ' · محصل'));
+    toast('تم تعديل الطلب رقم ' + n0(upd.no) + ' · ' + money(upd.total) + (ps === 'due' ? ' · ما زال مستحقاً' : ' · تم تحصيله'));
     saveDay(ed.d, S.days[ed.d]);
     return;
   }
@@ -4982,7 +5027,7 @@ document.addEventListener('click', async e => {
     case 'printrep': { printReport(v); break; }
     case 'printrc': case 'printopen': {
       const o = dayOrders(b.dataset.d).find(x => String(x.no) === b.dataset.no);
-      if (!o) { toast('الأوردر مش موجود'); break; }
+      if (!o) { toast('الطلب غير موجود.'); break; }
       if (act === 'printopen') toast('جاري طباعة فاتورة #' + n0(o.no));
       prPrintOrder(o); break;
     }
@@ -5004,16 +5049,61 @@ document.addEventListener('click', async e => {
     case 'addrider': openSheet(`<div class="row"><h3 class="grow">طيار جديد</h3><button class="btn sm" data-act="close">إغلاق</button></div><div><label for="rName">اسم الطيار</label><input id="rName" type="text" maxlength="30"></div><button class="btn primary" data-act="ridersave" style="margin-top:10px;width:100%">إضافة</button>`); break;
     case 'ridersave': { const n = ($('#rName') || {}).value || ''; if (n.trim()) { const r = {id: uid(), name: n.trim()}; S.riders.push(r); if (db) save(() => db.doc('riders/' + r.id).set({name: r.name})); } closeSheet(); render(); break; }
     case 'cat': S.cat = v; render(); break;
-    case 'rmline': { delete S.cart[id]; render(); toast('اتشال من الطلب'); break; }
-    case 'posopen': openOrderForEdit(v, id); break;
+    case 'rmline': { delete S.cart[id]; render(); toast('تم حذف الصنف من الطلب.'); break; }
+    case 'posopen': {
+      const d0 = v, no0 = +id;
+      const o0 = (dayOrders(d0) || []).find(x => String(x.no) === String(no0));
+      if (!o0) { toast('الطلب غير موجود.'); break; }
+      document.querySelectorAll('#posOrders tbody tr').forEach(tr => tr.classList.toggle('sel', String(tr.dataset.id) === String(no0)));
+      if (!confirm('سيتم فتح الطلب رقم ' + n0(o0.no) + ' للتعديل. هل تريد المتابعة؟\nالحفظ بعد التعديل سيحدّث الطلب نفسه.')) {
+        document.querySelectorAll('#posOrders tbody tr').forEach(tr => tr.classList.remove('sel'));
+        break;
+      }
+      openOrderForEdit(d0, no0); break;
+    }
     case 'add': { const i = S.menu.find(x => x.id === id); if (!i) break; const c = S.cart[id] || {n: i.name, p: i.price, q: 0}; c.q++; S.cart[id] = c; render(); break; }
     case 'cart': openCart(); break;
+    case 'posfinish': {
+      let fd = null, fno = null;
+      if (S.editOrder) { fd = S.editOrder.d; fno = S.editOrder.no; }
+      else {
+        const sel = document.querySelector('#posOrders tbody tr.sel');
+        if (sel && sel.dataset.id) { fd = bizDay(); fno = sel.dataset.id; }
+      }
+      if (fno) { collectSheet(fd, fno, false); break; }
+      if (Object.keys(S.cart).length) { toast('الطلب غير محفوظ. احفظه أولاً ثم أنهِ الفاتورة.'); openCart(); break; }
+      toast('اختر طلباً من الطلبات المفتوحة أولاً.');
+      break;
+    }
+    case 'posprint': {
+      const feeP = posFee(), tP = cartTotals();
+      if (Object.keys(S.cart).length) {
+        const its = Object.values(S.cart).map(l => ({n: l.n, q: l.q, p: l.p}));
+        if (feeP > 0) its.push({n: 'توصيل' + (S.custArea ? ' (' + S.custArea + ')' : ''), q: 1, p: feeP});
+        const tmp = {no: posNextNo(), t: new Date().toISOString(), items: its, total: tP.total + feeP, pay: S.payM, type: S.type,
+          ...((S.custName || S.custPhone || S.custAddr) ? {cust: {n: S.custName, p: S.custPhone, a: S.custAddr, area: S.custArea, fee: feeP}} : {}),
+          ...(S.type === 'delivery' && S.rider ? {rider: S.rider} : {}), by: meName() || 'غير مسجل'};
+        toast('جارٍ طباعة الطلب الحالي...');
+        prPrintOrder(tmp); break;
+      }
+      toast('لا توجد أصناف للطباعة. أضف أصنافاً أولاً.');
+      break;
+    }
+    case 'neworder': {
+      if (!Object.keys(S.cart).length && !S.custName && !S.custPhone && !S.custAddr) { toast('لا يوجد طلب حالي. اختر الأصناف أولاً.'); break; }
+      if (!confirm('سيتم إلغاء الطلب الحالي والبدء من جديد. هل تريد المتابعة؟')) break;
+      S.cart = {}; S.editOrder = null; S.onewId = ''; S.note = ''; S.custName = ''; S.custPhone = ''; S.custAddr = ''; S.custArea = ''; S.custFee = ''; POS_DEL = ''; S.payM = 'cash'; S.type = 'takeaway'; S.payLater = null; S.rider = '';
+      render(); toast('تم البدء في طلب جديد.'); break;
+    }
     case 'quickdec': { const c = S.cart[id]; if (c) { c.q--; if (c.q <= 0) delete S.cart[id]; } render(); break; }
     case 'inc': S.cart[id].q++; render(); if (sheetOpen()) openCart(); break;
     case 'dec': S.cart[id].q--; if (S.cart[id].q <= 0) delete S.cart[id]; render(); if (sheetOpen()) openCart(); break;
     case 'otype': S.type = v; S.payLater = null; S.note = ($('#oNote') || {}).value || '';
       /* خدمة التوصيل بتاعة الدليفري بس — لو غيّر النوع لصالة أو تيك أواي بنشيلها عشان ماتتحسبش بالغلط */
-      if (v !== 'delivery') { POS_DEL = ''; S.custFee = ''; }
+      if (v !== 'delivery') {
+        POS_DEL = ''; S.custFee = '';
+        Object.keys(S.cart).forEach(k => { if (/^توصيل/.test(String(S.cart[k].n || '').trim())) delete S.cart[k]; });
+      }
       else if (POS_DEL === '' && S.custArea) { const a0 = (S.areas || []).find(x => x.name === S.custArea); if (a0) { POS_DEL = String(+a0.fee || 0); S.custFee = POS_DEL; } }
       render(); if (sheetOpen()) openCart(); break;
     case 'posordf': POS_ORDF = v; renderPosOrders(); break;
@@ -5030,7 +5120,7 @@ document.addEventListener('click', async e => {
       else if (v === 'x') {
         const n = parseInt(POS_QTY, 10);
         if (POS_QTY === '') { padHead(); return; }
-        if (!n) { delete S.cart[POS_SEL]; POS_SEL = null; POS_QTY = ''; toast('اتشال من الطلب'); render(); return; }
+        if (!n) { delete S.cart[POS_SEL]; POS_SEL = null; POS_QTY = ''; toast('تم حذف الصنف من الطلب.'); render(); return; }
         S.cart[POS_SEL].q = n; POS_QTY = ''; toast('الكمية بقت ' + n0(n)); render(); return;
       } else if (POS_QTY.length < 3) POS_QTY += v;
       padHead(); return;
